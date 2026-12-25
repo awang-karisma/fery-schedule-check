@@ -257,12 +257,13 @@
       d.trips.forEach(function (t) {
         if (t && t.id != null) list.push({ id: String(t.id), label: t.label || (t.origin || '?') + ' → ' + (t.destination || '?'),
           routes: Array.isArray(t.routes) ? t.routes.filter(Boolean) : [],
-          errors: t.errors && typeof t.errors === 'object' ? t.errors : {} });
+          errors: t.errors && typeof t.errors === 'object' ? t.errors : {},
+          notes: t.notes && typeof t.notes === 'object' ? t.notes : {} });
       });
       var known = {};
       list.forEach(function (t) { known[t.id] = true; });
       var orphan = (d.schedules || []).some(function (s) { return !known[String(s.trip)]; });
-      if (orphan) list.push({ id: OTHER_TRIP, label: 'Other departures', routes: [], errors: {} });
+      if (orphan) list.push({ id: OTHER_TRIP, label: 'Other departures', routes: [], errors: {}, notes: {} });
       return list;
     }
     var q = d.query || {};
@@ -270,7 +271,7 @@
     var routes = Object.keys(provs).filter(function (k) { return provs[k] && provs[k].route; })
       .map(function (k) { return { provider: k, label: provs[k].route }; });
     return [{ id: DEFAULT_TRIP, label: q.origin || q.destination ? (q.origin || '?') + ' → ' + (q.destination || '?') : 'All departures',
-      routes: routes, errors: {}, legacy: true }];
+      routes: routes, errors: {}, notes: {}, legacy: true }];
   }
   function tripOf(s, trips) {
     if (trips.length === 1 && trips[0].legacy) return DEFAULT_TRIP;
@@ -289,6 +290,17 @@
     return Object.keys(trip.errors || {}).filter(function (k) {
       return trip.errors[k] != null && trip.errors[k] !== '' && (!honourFilter || f === 'all' || f === k);
     });
+  }
+  // Providers that checked this trip fine but whose route does not sell the requested ticket.
+  function tripNoteKeys(trip, honourFilter) {
+    var f = state.filters.provider;
+    return Object.keys(trip.notes || {}).filter(function (k) {
+      return trip.notes[k] != null && trip.notes[k] !== '' && (!honourFilter || f === 'all' || f === k);
+    });
+  }
+  // "Route: vehicle class II not offered (only …)" -> ["Route: vehicle class II not offered", …]
+  function noteParts(text, brief) {
+    return String(text).split('; ').map(function (p) { return brief ? p.replace(/\s*\(.*\)\s*$/, '') : p; });
   }
   function routesText(trip) {
     return trip.routes.map(function (r) { return shortName(r.provider) + ': ' + (r.label || '?'); }).join(' · ');
@@ -497,6 +509,7 @@
       }
       var selected = multi && f.trip === t.id;
       var errKeys = tripErrorKeys(t, false);
+      var noteKeys = tripNoteKeys(t, false);
 
       var strip = h('ol', { class: 'strip', 'aria-label': 'Departures per day for ' + t.label });
       days.forEach(function (day) {
@@ -541,6 +554,10 @@
         errKeys.length ? h('p', { class: 'ov-warn' }, errKeys.map(function (k, i) {
           return [i ? ' · ' : '', h('span', { 'aria-hidden': 'true', text: '⚠ ' }),
             h('span', { title: String(t.errors[k]), text: shortName(k) + ' check failed' })];
+        })) : null,
+        noteKeys.length ? h('p', { class: 'ov-note muted' }, noteKeys.map(function (k, i) {
+          return [i ? ' · ' : '', h('span', { title: String(t.notes[k]),
+            text: shortName(k) + ': ' + noteParts(t.notes[k], true).join(', ') })];
         })) : null,
         strip));
     });
@@ -651,6 +668,16 @@
     }));
   }
 
+  function infoNote(trip) {
+    var keys = tripNoteKeys(trip, true);
+    if (!keys.length) return null;
+    return h('div', { class: 'trip-note', role: 'note' }, keys.map(function (k) {
+      return noteParts(trip.notes[k], false).map(function (part) {
+        return h('p', null, h('strong', { text: shortName(k) + ' · ' }), h('span', { text: part }));
+      });
+    }));
+  }
+
   function renderTripResults(trip, list, showHead) {
     var f = state.filters;
     var headId = 'trip-' + trip.id;
@@ -662,7 +689,7 @@
         trip.routes.length ? h('span', { class: 'muted small', text: routesText(trip) }) : null,
         h('span', { class: 'trip-meta muted small', text: plural(base.length, 'departure') + ' · ' + nb + ' bookable' }))
         : (trip.routes.length ? h('p', { class: 'muted small', text: routesText(trip) }) : null),
-      errorNote(trip));
+      errorNote(trip), infoNote(trip));
 
     // Provider filter for a provider that does not serve this trip: say so once.
     var tripProviders = trip.legacy ? [] : trip.routes.map(function (r) { return r.provider; });

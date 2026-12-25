@@ -68,6 +68,7 @@ class ProviderResult:
     schedules: list[Schedule] = field(default_factory=list)
     ok_trips: set[str] = field(default_factory=set)  # trip ids fetched successfully
     trip_errors: dict[str, str] = field(default_factory=dict)  # trip id -> error
+    trip_notes: dict[str, str] = field(default_factory=dict)  # trip id -> ticket not offered on its route
 
     @property
     def ok(self) -> bool:

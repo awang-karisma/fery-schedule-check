@@ -99,10 +99,12 @@ def test_foot_passengers(monkeypatch, make_config):
     assert [c.name for c in result.schedules[0].classes] == ["Pejalan Kaki"]
 
 
-def test_class_not_carried_fails_only_that_trip(monkeypatch, make_config):
+def test_class_not_carried_is_a_trip_note(monkeypatch, make_config):
     result, api = run(monkeypatch, make_config, api=FakeApi(fare="fare_rejected.json"), VEHICLE_CLASS="VB")
-    assert result.status == "error" and result.schedules == []
-    assert "does not sell GOLONGAN VB on Ketapang → Gilimanuk (Reguler)" in result.trip_errors["banyuwangi-bali"]
+    assert result.status == "ok" and result.error is None and result.schedules == []
+    assert result.trip_errors == {} and "banyuwangi-bali" in result.ok_trips
+    assert result.trip_notes["banyuwangi-bali"] == ("Ketapang → Gilimanuk: GOLONGAN VB not offered "
+                                                    "(Reguler: JADWAL TIDAK TERSEDIA)")
     assert len(api.fare_calls) == fc.FARE_PROBES
 
 

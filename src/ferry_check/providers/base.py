@@ -17,6 +17,13 @@ class ProviderError(RuntimeError):
     """A provider could not produce a result (network, parsing, unknown route...)."""
 
 
+class NotOffered(ProviderError):
+    """The route was checked fine but does not sell the requested ticket (e.g. the vehicle class).
+
+    Reported as a trip note, not an error: the trip counts as checked, with no schedules.
+    """
+
+
 class Provider(ABC):
     key: str
     name: str
@@ -51,6 +58,13 @@ class Provider(ABC):
         for trip, route in pairs:
             try:
                 found = self.fetch_route(ctx, trip, route)
+            except NotOffered as exc:
+                log.info("%s %s: %s", self.key, route.label, exc)
+                note = f"{route.label}: {exc}"
+                old = result.trip_notes.get(trip.id)
+                result.trip_notes[trip.id] = f"{old}; {note}" if old else note
+                result.ok_trips.add(trip.id)
+                continue
             except Exception as exc:
                 log.exception("%s %s failed", self.key, route.label)
                 result.trip_errors[trip.id] = f"{route.label}: {_describe(exc)}"

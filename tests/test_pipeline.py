@@ -153,3 +153,17 @@ def test_one_failing_trip_does_not_affect_the_other(tmp_path, make_config):
     trips = {t["id"]: t for t in out.snapshot["trips"]}
     assert trips["banyuwangi-bali"]["errors"] == {"ferizy": "Tanjung Wangi → Celukan Bawang: no IVA"}
     assert trips["bali-lombok"]["errors"] == {}
+
+
+def test_class_not_offered_is_a_note_not_an_error(tmp_path, make_config):
+    store = DataStore(tmp_path)
+    cfg = make_config(TRIPS="Banyuwangi > Bali; Bali > Lombok", PROVIDERS="ferizy")
+    noted = result("ferizy", [sched("f:2", "2026-12-26T12:00:00+08:00", provider="ferizy", trip="bali-lombok")])
+    noted.ok_trips = {"bali-lombok", "banyuwangi-bali"}
+    noted.trip_notes = {"banyuwangi-bali": "Tanjung Wangi → Celukan Bawang: vehicle class II not offered"}
+    out, _ = run(cfg, store, [noted])
+    trips = {t["id"]: t for t in out.snapshot["trips"]}
+    assert trips["banyuwangi-bali"]["errors"] == {}
+    assert trips["banyuwangi-bali"]["notes"] == {"ferizy": "Tanjung Wangi → Celukan Bawang: vehicle class II not offered"}
+    assert trips["bali-lombok"]["notes"] == {}
+    assert out.snapshot["providers"]["ferizy"]["error"] is None

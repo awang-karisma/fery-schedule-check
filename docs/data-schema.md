@@ -19,9 +19,10 @@ The `data` branch holds only scraped data. The GitHub Pages site reads these fil
     { "id": "banyuwangi-bali", "label": "Banyuwangi → Bali", "origin": "Banyuwangi", "destination": "Bali",
       "routes": [ { "provider": "ferizycom", "label": "Ketapang → Gilimanuk" },
                   { "provider": "ferizy", "label": "Tanjung Wangi → Celukan Bawang" } ],
-      "errors": { "ferizy": "Tanjung Wangi → Celukan Bawang: ProviderError: Vehicle class 'IVA' not on this Ferizy route…" } },
+      "errors": {},
+      "notes": { "ferizy": "Tanjung Wangi → Celukan Bawang: vehicle class IVA not offered (only GOL V B (Golongan V - Barang))" } },
     { "id": "bali-lombok", "label": "Bali → Lombok", "origin": "Bali", "destination": "Lombok",
-      "routes": [ { "provider": "ferizy", "label": "Padang Bai → Lembar" } ], "errors": {} }
+      "routes": [ { "provider": "ferizy", "label": "Padang Bai → Lembar" } ], "errors": {}, "notes": {} }
   ],
   "providers": {
     "alp":    { "name": "ALP (alp.co.id)", "status": "ok", "error": null,
@@ -71,6 +72,9 @@ The `data` branch holds only scraped data. The GitHub Pages site reads these fil
 - `last_run` is the run that last wrote data. Runs that find no data change write and deploy nothing.
 - `trips` lists the configured trips in order. Every schedule has `trip` (a trip `id`).
   `trips[*].errors` maps provider → error for routes of that trip that failed this run.
+  `trips[*].notes` maps provider → routes of that trip that were checked fine but do not sell
+  the requested ticket (e.g. a trucks-only route for `VEHICLE_CLASS=II`). Several are joined with `; `.
+  A note is not a failure: the provider stays `ok` and no error notification is sent.
 - Provider keys: `alp` (alp.co.id), `ferizycom` (ferizy.com: Ketapang, Gilimanuk, Merak,
   Bakauheni, Ciwandan) and `ferizy` (trip.ferizy.com: every other ASDP port). ferizy.com
   schedules are hourly check-in slots; `ship` holds the service (`Reguler`, `Express`) and

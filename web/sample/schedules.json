@@ -40,8 +40,9 @@
           "label": "Tanjung Wangi → Celukan Bawang"
         }
       ],
-      "errors": {
-        "ferizy": "Tanjung Wangi → Celukan Bawang: ProviderError: Vehicle class 'IVA' not on this Ferizy route. Available: GOL V B (Golongan V - Barang)"
+      "errors": {},
+      "notes": {
+        "ferizy": "Tanjung Wangi → Celukan Bawang: vehicle class IVA not offered (only GOL V B (Golongan V - Barang))"
       }
     },
     {
@@ -55,7 +56,8 @@
           "label": "Padang Bai → Lembar"
         }
       ],
-      "errors": {}
+      "errors": {},
+      "notes": {}
     },
     {
       "id": "banyuwangi-lombok",
@@ -68,7 +70,8 @@
           "label": "Banyuwangi ke Lombok"
         }
       ],
-      "errors": {}
+      "errors": {},
+      "notes": {}
     }
   ],
   "pages_note": "Sample data for local development: not real availability.",
@@ -86,7 +89,7 @@
     "ferizy": {
       "name": "Ferizy Trip (trip.ferizy.com)",
       "status": "ok",
-      "error": "Tanjung Wangi → Celukan Bawang: ProviderError: Vehicle class 'IVA' not on this Ferizy route. Available: GOL V B (Golongan V - Barang)",
+      "error": null,
       "fetched_at": "2026-12-25T15:00:12+07:00",
       "route": null,
       "url": "https://trip.ferizy.com/",

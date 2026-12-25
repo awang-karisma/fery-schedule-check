@@ -8,7 +8,7 @@ from datetime import datetime
 from ferry_check.config import Query
 from ferry_check.matching import vehicle_matches
 from ferry_check.models import Schedule, TicketClass
-from ferry_check.providers.base import Provider, ProviderError
+from ferry_check.providers.base import NotOffered, Provider, ProviderError
 from ferry_check.providers.ferizy_api import FerizyApi
 from ferry_check.timeutil import format_id, iso, zone_for_province
 
@@ -34,7 +34,7 @@ def build_services(service_types: list[dict], query: Query) -> tuple[list[dict],
             continue
         svc = by_code.get(code)
         if not svc:
-            raise ProviderError(f"Ferizy route has no {code} passenger service")
+            raise NotOffered(f"no {code.lower()} passenger tickets on this route")
         passengers.append({"serviceId": str(svc["serviceId"]), "capacity": count})
 
     vehicle_id, label = "", "Pejalan Kaki"
@@ -48,7 +48,7 @@ def build_services(service_types: list[dict], query: Query) -> tuple[list[dict],
         )
         if not match:
             names = ", ".join(f"{v.get('serviceCode')} ({v.get('serviceName', '').strip()})" for v in vehicles)
-            raise ProviderError(f"Vehicle class {query.vehicle_class!r} not on this Ferizy route. Available: {names}")
+            raise NotOffered(f"vehicle class {query.vehicle_class} not offered (only {names or 'no vehicles'})")
         vehicle_id, label = str(match["serviceId"]), match.get("serviceName", "").strip()
     return passengers, vehicle_id, label
 

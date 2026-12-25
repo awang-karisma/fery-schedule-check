@@ -5,7 +5,7 @@ import pytest
 
 from ferry_check.config import Passengers, Query
 from ferry_check.providers import ferizy as fz
-from ferry_check.providers.base import ProviderError
+from ferry_check.providers.base import NotOffered, ProviderError
 from ferry_check.providers.ferizy_api import aes_decrypt, aes_encrypt, sign
 
 from conftest import fixture_json
@@ -50,7 +50,7 @@ def test_build_services_vehicle():
     types = FakeApi().service_types("26")
     for group in types:
         group["detail"] = [d for d in group["detail"] if d.get("serviceCode") != "GOL IX"]
-    with pytest.raises(ProviderError, match="not on this Ferizy route"):
+    with pytest.raises(NotOffered, match="vehicle class IX not offered"):
         fz.build_services(types, Query(Passengers(), vehicle_class="IX"))
 
 

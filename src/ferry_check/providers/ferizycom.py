@@ -8,7 +8,7 @@ from datetime import date, datetime, timedelta
 
 from ferry_check.matching import vehicle_matches
 from ferry_check.models import Schedule, TicketClass
-from ferry_check.providers.base import Provider, ProviderError
+from ferry_check.providers.base import NotOffered, Provider, ProviderError
 from ferry_check.providers.ferizycom_api import INVALID_DATE, NOT_AVAILABLE, OK, FerizyComApi
 from ferry_check.timeutil import format_id, iso, zone_for_province
 
@@ -151,8 +151,7 @@ class FerizyComProvider(Provider):
             schedules += [self._schedule(route, cls_id, cls_name, s, fare, vehicle) for s in slots]
         if rejected_services and not schedules:
             what = vehicle[1] if vehicle else "foot passengers"
-            raise ProviderError(f"ferizy.com does not sell {what} on {route.label} "
-                                f"({', '.join(rejected_services)}): GAGAL. JADWAL TIDAK TERSEDIA")
+            raise NotOffered(f"{what} not offered ({', '.join(rejected_services)}: JADWAL TIDAK TERSEDIA)")
         return schedules
 
     def _schedule(self, route, cls_id, cls_name, s: Slot, fare: Fare | None, vehicle) -> Schedule:

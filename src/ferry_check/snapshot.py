@@ -84,7 +84,9 @@ def build_snapshot(config: Config, results: list[ProviderResult], schedules: lis
         "last_run": last_run or run_info(config),
         "window": {"from": start.isoformat(), "to": end.isoformat(), "days": config.window_days},
         "query": config.query.as_dict(config.trips),
-        "trips": [{**t.as_dict(), "errors": {r.key: r.trip_errors[t.id] for r in results if t.id in r.trip_errors}}
+        "trips": [{**t.as_dict(),
+                   "errors": {r.key: r.trip_errors[t.id] for r in results if t.id in r.trip_errors},
+                   "notes": {r.key: r.trip_notes[t.id] for r in results if t.id in r.trip_notes}}
                   for t in config.trips],
         "providers": providers if providers is not None else {r.key: r.info() for r in results},
         "schedules": [s.to_dict() for s in schedules],
