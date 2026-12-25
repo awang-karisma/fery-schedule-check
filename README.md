@@ -239,6 +239,9 @@ off. Notifications are only sent when the schedule differs from the stored one.
 
 Other variables:
 - `NOTIFY_ON_PROVIDER_ERROR`: also notify when a provider starts or stops failing (default `false`).
+- `NOTIFY_QUOTA_BELOW`: also notify when a departure's remaining quota (Ferizy, Ferizy Trip) drops
+  below this number, e.g. `20`. Once per drop: it notifies again only after the quota has gone back
+  up to the number or above. Quota changes are otherwise never notified (default `0`, off).
 - `PAGES_URL`: the link in notifications (default `https://<owner>.github.io/<repo>/`).
 
 **Message wording and payloads are files, not secrets:** edit `templates/notify/*.json` and push.

@@ -62,7 +62,7 @@ def run_check(config: Config, store: DataStore, notifier: Dispatcher | None = No
 
     scopes = ok_scopes(results)
     schedules = merge_schedules(results, previous, config)
-    diff = diff_schedules(previous, schedules, scopes, config.now, config.window)
+    diff = diff_schedules(previous, schedules, scopes, config.now, config.window, config.notify_quota_below)
     infos = provider_infos(results, old_snapshot, schedules, iso(config.now))
     snapshot = build_snapshot(config, results, schedules, infos)
     status_changes = provider_status_changes(old_snapshot, results)

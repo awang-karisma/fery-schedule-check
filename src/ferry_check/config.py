@@ -221,6 +221,7 @@ class Config:
     ferizy: FerizySettings
     notify: NotifySettings
     notify_on_provider_error: bool = False
+    notify_quota_below: int = 0  # 0 = off; else notify when a class's quota drops below this
     pages_url: str = ""
     templates_dir: str = "templates/notify"
     timeout: float = 30.0
@@ -331,6 +332,7 @@ def load_config(env: Mapping[str, str] | None = None) -> Config:
         ferizy=ferizy,
         notify=notify,
         notify_on_provider_error=_bool(env, "NOTIFY_ON_PROVIDER_ERROR", False),
+        notify_quota_below=max(0, _int(env, "NOTIFY_QUOTA_BELOW", 0)),
         pages_url=pages_url,
         templates_dir=_str(env, "TEMPLATES_DIR", "templates/notify"),
         timeout=_float(env, "HTTP_TIMEOUT", 30.0),

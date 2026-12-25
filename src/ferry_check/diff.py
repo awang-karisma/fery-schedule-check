@@ -9,7 +9,9 @@ Only meaningful differences count, so notifications fire when the schedule reall
 - the overall "your party can book this" flag flips.
 
 Raw quota numbers (Ferizy) change constantly and are deliberately not compared; only
-whether the quota covers the party is.
+whether the quota covers the party is. With ``quota_below`` (``NOTIFY_QUOTA_BELOW``) set,
+a class whose quota drops from at least that number to below it also counts, once per
+crossing: it counts again only after the quota has gone back up to the number or above.
 """
 
 from __future__ import annotations
@@ -54,8 +56,11 @@ def _relevant(classes: list[TicketClass]) -> list[TicketClass]:
     return matching or classes
 
 
-def _class_state(c: TicketClass) -> tuple:
-    return (c.available, c.price, c.status if c.quota is None else None)
+def _same_state(a: TicketClass, b: TicketClass) -> bool:
+    """Availability and price match; the status text counts only when neither side has a quota
+    (it then carries the quota number, e.g. "Kuota 395")."""
+    return (a.available == b.available and a.price == b.price
+            and (a.status == b.status or a.quota is not None or b.quota is not None))
 
 
 def _describe(c: TicketClass | None) -> str:
@@ -66,7 +71,12 @@ def _describe(c: TicketClass | None) -> str:
     return c.status
 
 
-def compare_schedule(old: Schedule, new: Schedule) -> list[str]:
+def _quota_dropped(a: TicketClass, b: TicketClass, below: int) -> bool:
+    return (below > 0 and b.available and a.quota is not None and b.quota is not None
+            and a.quota >= below > b.quota)
+
+
+def compare_schedule(old: Schedule, new: Schedule, quota_below: int = 0) -> list[str]:
     details = []
     if old.departure != new.departure:
         details.append(f"departure {old.departure_text} → {new.departure_text}")
@@ -76,7 +86,9 @@ def compare_schedule(old: Schedule, new: Schedule) -> list[str]:
     new_classes = {c.name: c for c in _relevant(new.classes)}
     for name in sorted(set(old_classes) | set(new_classes)):
         a, b = old_classes.get(name), new_classes.get(name)
-        if a is not None and b is not None and _class_state(a) == _class_state(b):
+        if a is not None and b is not None and _same_state(a, b):
+            if _quota_dropped(a, b, quota_below):
+                details.append(f"{name}: kuota {a.quota} → {b.quota} (below {quota_below})")
             continue
         if a is not None and b is not None and a.available == b.available and a.price != b.price \
                 and (a.quota is not None or a.status == b.status):
@@ -94,6 +106,7 @@ def diff_schedules(
     scopes: set[tuple[str, str | None]],
     now: datetime,
     window: tuple[date, date],
+    quota_below: int = 0,
 ) -> Diff:
     """Diff the ``(provider, trip)`` scopes fetched successfully this run; others are left alone."""
     def live(s: Schedule) -> bool:
@@ -106,7 +119,7 @@ def diff_schedules(
         if sid not in old:
             result.added.append(s)
         else:
-            details = compare_schedule(old[sid], s)
+            details = compare_schedule(old[sid], s, quota_below)
             if details:
                 result.changed.append(Change(s, details))
     result.removed = [s for sid, s in old.items() if sid not in new]

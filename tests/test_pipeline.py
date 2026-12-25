@@ -167,3 +167,27 @@ def test_class_not_offered_is_a_note_not_an_error(tmp_path, make_config):
     assert trips["banyuwangi-bali"]["notes"] == {"ferizy": "Tanjung Wangi → Celukan Bawang: vehicle class II not offered"}
     assert trips["bali-lombok"]["notes"] == {}
     assert out.snapshot["providers"]["ferizy"]["error"] is None
+
+
+def test_quota_drop_below_threshold_notifies_once_per_crossing(tmp_path, make_config):
+    store = DataStore(tmp_path)
+    cfg = make_config(PROVIDERS="ferizy", NOTIFY_QUOTA_BELOW="20")
+    dep = "2026-12-26T10:00:00+08:00"
+    sent = []
+    for quota in (150, 40, 19, 5, 25, 12):
+        _, n = run(cfg, store, [result("ferizy", [sched("f:1", dep, provider="ferizy", quota=quota)])])
+        sent.append(n.sent[0][1] if n.sent else None)
+    assert sent[0] is not None          # first run lists everything
+    assert sent[1] is None              # 150 -> 40: quota noise
+    assert "kuota 40 → 19 (below 20)" in sent[2]
+    assert sent[3] is None              # 19 -> 5: already below
+    assert sent[4] is None              # 5 -> 25: back up, not notified
+    assert "kuota 25 → 12 (below 20)" in sent[5]
+
+
+def test_quota_threshold_off_by_default(tmp_path, make_config):
+    store = DataStore(tmp_path)
+    cfg = make_config(PROVIDERS="ferizy")
+    run(cfg, store, [result("ferizy", [sched("f:1", "2026-12-26T10:00:00+08:00", provider="ferizy", quota=30)])])
+    out, n = run(cfg, store, [result("ferizy", [sched("f:1", "2026-12-26T10:00:00+08:00", provider="ferizy", quota=2)])])
+    assert out.diff.empty and n.sent == []

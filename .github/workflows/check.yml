@@ -63,6 +63,7 @@ jobs:
           WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
           WEBHOOK_HEADERS: ${{ secrets.WEBHOOK_HEADERS }}
           NOTIFY_ON_PROVIDER_ERROR: ${{ vars.NOTIFY_ON_PROVIDER_ERROR || secrets.NOTIFY_ON_PROVIDER_ERROR }}
+          NOTIFY_QUOTA_BELOW: ${{ vars.NOTIFY_QUOTA_BELOW || secrets.NOTIFY_QUOTA_BELOW }}
           PAGES_URL: ${{ vars.PAGES_URL || secrets.PAGES_URL }}
 
       - name: Upload Pages artifact

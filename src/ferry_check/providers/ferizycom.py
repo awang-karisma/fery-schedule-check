@@ -162,7 +162,7 @@ class FerizyComProvider(Provider):
         classes = [TicketClass(name=main, status=status, available=ok, price=price, quota=s.quota, matches=True)]
         if vehicle and fare and fare.adult is not None:
             classes.append(TicketClass(name=fare.adult_label, status=status, available=ok, price=fare.adult,
-                                       matches=True))
+                                       quota=s.quota, matches=True))
         return Schedule(
             id=f"ferizycom:{route.route_id}:{cls_id}:{s.dt.date().isoformat()}T{s.start[:5]}",
             provider=self.key,

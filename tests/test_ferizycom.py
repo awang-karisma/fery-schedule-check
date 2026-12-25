@@ -85,7 +85,7 @@ def test_car_slots_over_the_window(monkeypatch, make_config):
     assert first.route == "Ketapang → Gilimanuk" and first.match_available and first.trip == "banyuwangi-bali"
     car, adult = first.classes
     assert (car.name, car.price, car.quota, car.status) == ("GOLONGAN IVA", 171400, 596, "Kuota 596")
-    assert (adult.name, adult.price) == ("Dewasa", 0)
+    assert (adult.name, adult.price, adult.quota) == ("Dewasa", 0, 596)
     # one fare check per service, with the party from the config
     [q] = api.fare_calls
     assert (q["vehicle_class"], q["adult"], q["depart_date"], q["depart_time"]) == ("9", "2", "2026-12-25",
