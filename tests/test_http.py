@@ -19,8 +19,8 @@ def fake_parent(monkeypatch, outcomes):
     return calls
 
 
-def session(sleeps):
-    return RetrySession(retries=2, backoff=(2, 5), sleep=sleeps.append)
+def session(sleeps, **kw):
+    return RetrySession(**{"retries": 2, "backoff": (2, 5), "jitter": 0, "sleep": sleeps.append, **kw})
 
 
 def test_retries_connection_error_then_succeeds(monkeypatch):
@@ -84,3 +84,37 @@ def test_caps_connect_timeout(monkeypatch):
     s.get("https://ferizy.com/", timeout=5)
     s.get("https://ferizy.com/", timeout=(3, 20))
     assert seen == [(10.0, 30.0), 5, (3, 20)]
+
+
+def test_default_backoff_is_longer_and_exponential():
+    from ferry_check import http
+    assert http.RETRIES == 4
+    assert list(http.RETRY_BACKOFF) == sorted(http.RETRY_BACKOFF)
+    assert sum(http.RETRY_BACKOFF) >= 45   # rides out a blip of most of a minute
+
+
+def test_jitter_spreads_waits(monkeypatch):
+    fake_parent(monkeypatch, [CurlConnectionError("reset")] * 3 + ["ok"])
+    sleeps = []
+    rolls = iter([0.0, 1.0, 0.5])   # random() draws: lowest, highest, middle
+    s = session(sleeps, retries=3, backoff=(4, 8, 16), jitter=0.25, rand=lambda: next(rolls))
+    assert s.get("https://ferizy.com/") == "ok"
+    assert sleeps == [3.0, 10.0, 16.0]
+
+
+def test_retry_budget_stops_retrying(monkeypatch):
+    calls = fake_parent(monkeypatch, [CurlConnectionError("reset")] * 10)
+    sleeps = []
+    s = session(sleeps, retries=4, backoff=(2, 5, 15, 30), budget=10)
+    with pytest.raises(CurlConnectionError):
+        s.get("https://ferizy.com/a")
+    assert sleeps == [2, 5]          # the 15 s wait would exceed the 10 s budget
+    assert len(calls) == 3
+    with pytest.raises(CurlConnectionError):
+        s.get("https://ferizy.com/b")   # 3 s left: one 2 s retry, then the 5 s wait is over budget
+    assert len(calls) == 5
+    assert sleeps == [2, 5, 2]
+    with pytest.raises(CurlConnectionError):
+        s.get("https://ferizy.com/c")   # 1 s left: fails at once
+    assert len(calls) == 6
+    assert sleeps == [2, 5, 2]
