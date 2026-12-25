@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-25T14:43:09+07:00",
+  "generated_at": "2026-12-25T16:24:42+07:00",
   "last_run": {
-    "at": "2026-12-25T14:43:09+07:00",
-    "run_number": "1",
-    "url": "https://github.com/awang-karisma/fery-schedule-check/actions/runs/51746743697"
+    "at": "2026-12-25T16:24:42+07:00",
+    "run_number": "2",
+    "url": "https://github.com/awang-karisma/fery-schedule-check/actions/runs/51762493938"
   },
   "window": {
     "from": "2026-12-25",
@@ -11,64 +11,139 @@
     "days": 7
   },
   "query": {
-    "origin": "Lembar",
-    "destination": "Padang Bai",
+    "trips": [
+      "Lombok → Bali",
+      "Bali → Banyuwangi",
+      "Bali → Situbondo",
+      "Lombok → Banyuwangi",
+      "Lombok → Situbondo"
+    ],
     "passengers": {
       "adult": 1,
       "child": 0,
       "infant": 0
     },
-    "vehicle_class": null,
+    "vehicle_class": "II",
     "passenger_class": null
   },
+  "trips": [
+    {
+      "id": "lombok-bali",
+      "label": "Lombok → Bali",
+      "origin": "Lombok",
+      "destination": "Bali",
+      "routes": [
+        {
+          "provider": "ferizy",
+          "label": "Lembar → Padang Bai"
+        }
+      ],
+      "errors": {
+        "ferizy": "Lembar → Padang Bai: HttpError: Ferizy /ferizy/ticket/ship/schedule: HTTP 401: {\"error\":\"Unauthorized\",\"message\":\"The Token has expired on 2026-12-25T09:24:46Z.\",\"status\":401}"
+      }
+    },
+    {
+      "id": "bali-banyuwangi",
+      "label": "Bali → Banyuwangi",
+      "origin": "Bali",
+      "destination": "Banyuwangi",
+      "routes": [
+        {
+          "provider": "ferizy",
+          "label": "Celukan Bawang → Tanjung Wangi"
+        },
+        {
+          "provider": "ferizycom",
+          "label": "Gilimanuk → Ketapang"
+        }
+      ],
+      "errors": {
+        "ferizy": "Celukan Bawang → Tanjung Wangi: HttpError: Ferizy /ferizy/ticket/schedule/check_in: HTTP 401: {\"responseCode\":\"401\",\"responseMessage\":\"Invalid Token\",\"responseReferenceNo\":\"d306af1fcbcb4cc6b3dcb225abc7ac0e\"}"
+      }
+    },
+    {
+      "id": "bali-situbondo",
+      "label": "Bali → Situbondo",
+      "origin": "Bali",
+      "destination": "Situbondo",
+      "routes": [
+        {
+          "provider": "ferizy",
+          "label": "Celukan Bawang → Jangkar"
+        }
+      ],
+      "errors": {
+        "ferizy": "Celukan Bawang → Jangkar: HttpError: Ferizy /ferizy/ticket/schedule/check_in: HTTP 401: {\"responseCode\":\"401\",\"responseMessage\":\"Invalid Token\",\"responseReferenceNo\":\"2358c525cee5486aa79adfa7ac8c8562\"}"
+      }
+    },
+    {
+      "id": "lombok-banyuwangi",
+      "label": "Lombok → Banyuwangi",
+      "origin": "Lombok",
+      "destination": "Banyuwangi",
+      "routes": [
+        {
+          "provider": "alp",
+          "label": "Lombok → Banyuwangi"
+        },
+        {
+          "provider": "ferizy",
+          "label": "Peltra Lembar → Tanjung Wangi"
+        }
+      ],
+      "errors": {
+        "ferizy": "Peltra Lembar → Tanjung Wangi: HttpError: Ferizy /ferizy/ticket/schedule/check_in: HTTP 401: {\"responseCode\":\"401\",\"responseMessage\":\"Invalid Token\",\"responseReferenceNo\":\"2277e1a149f1461ab009b4abc6cf6524\"}"
+      }
+    },
+    {
+      "id": "lombok-situbondo",
+      "label": "Lombok → Situbondo",
+      "origin": "Lombok",
+      "destination": "Situbondo",
+      "routes": [
+        {
+          "provider": "ferizy",
+          "label": "Lembar → Jangkar"
+        }
+      ],
+      "errors": {
+        "ferizy": "Lembar → Jangkar: HttpError: Ferizy /ferizy/ticket/schedule/check_in: HTTP 401: {\"responseCode\":\"401\",\"responseMessage\":\"Invalid Token\",\"responseReferenceNo\":\"ebd49d3dc6ab4420b5e1b6935a36429c\"}"
+      }
+    }
+  ],
   "providers": {
     "alp": {
       "name": "ALP (alp.co.id)",
-      "status": "error",
-      "error": "ProviderError: No ALP route for Lembar → Padang Bai. Available: banyuwangi → lombok, bitung → sofifi, bitung → ternate, cilegon → lampung, lampung → cilegon, lombok → banyuwangi, lombok → surabaya, makassar → surabaya, sofifi → bitung, surabaya → lombok, surabaya → makassar, ternate → bitung",
-      "fetched_at": "2026-12-25T14:43:09+07:00",
-      "route": null,
-      "url": "https://alp.co.id/",
-      "last_success_at": null,
-      "last_changed_at": null
-    },
-    "ferizy": {
-      "name": "Ferizy (trip.ferizy.com)",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-25T14:43:09+07:00",
-      "route": "Lembar → Padang Bai",
+      "fetched_at": "2026-12-25T16:24:42+07:00",
+      "route": "Lombok → Banyuwangi",
+      "url": "https://alp.co.id/",
+      "last_success_at": "2026-12-25T16:24:42+07:00",
+      "last_changed_at": "2026-12-25T16:24:42+07:00"
+    },
+    "ferizy": {
+      "name": "Ferizy Trip (trip.ferizy.com)",
+      "status": "error",
+      "error": "Lembar → Padang Bai: HttpError: Ferizy /ferizy/ticket/ship/schedule: HTTP 401: {\"error\":\"Unauthorized\",\"message\":\"The Token has expired on 2026-12-25T09:24:46Z.\",\"status\":401}; Celukan Bawang → Tanjung Wangi: HttpError: Ferizy /ferizy/ticket/schedule/check_in: HTTP 401: {\"responseCode\":\"401\",\"responseMessage\":\"Invalid Token\",\"responseReferenceNo\":\"d306af1fcbcb4cc6b3dcb225abc7ac0e\"}; Celukan Bawang → Jangkar: HttpError: Ferizy /ferizy/ticket/schedule/check_in: HTTP 401: {\"responseCode\":\"401\",\"res",
+      "fetched_at": "2026-12-25T16:24:42+07:00",
+      "route": "Lembar → Padang Bai, Celukan Bawang → Tanjung Wangi, Celukan Bawang → Jangkar, Peltra Lembar → Tanjung Wangi, Lembar → Jangkar",
       "url": "https://trip.ferizy.com/",
       "last_success_at": "2026-12-25T14:43:09+07:00",
       "last_changed_at": "2026-12-25T14:43:09+07:00"
+    },
+    "ferizycom": {
+      "name": "Ferizy (ferizy.com)",
+      "status": "ok",
+      "error": null,
+      "fetched_at": "2026-12-25T16:24:42+07:00",
+      "route": "Gilimanuk → Ketapang",
+      "url": "https://ferizy.com/",
+      "last_success_at": "2026-12-25T16:24:42+07:00",
+      "last_changed_at": "2026-12-25T16:24:42+07:00"
     }
   },
   "schedules": [
-    {
-      "id": "ferizy:25:2627160930380793614",
-      "provider": "ferizy",
-      "route": "Lembar → Padang Bai",
-      "departure": "2026-12-25T16:30:00+08:00",
-      "departure_text": "25 Des 2026 16:30 WITA",
-      "classes": [
-        {
-          "name": "Dewasa Ekonomi",
-          "status": "Kuota 25",
-          "available": true,
-          "price": 59800,
-          "quota": 25,
-          "matches": true
-        }
-      ],
-      "origin_port": "Lembar",
-      "destination_port": "Padang Bai",
-      "ship": null,
-      "arrival": null,
-      "arrival_text": null,
-      "booking_url": "https://trip.ferizy.com/",
-      "stale": false,
-      "match_available": true
-    },
     {
       "id": "ferizy:25:2627160930380793615",
       "provider": "ferizy",
@@ -91,8 +166,77 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-25T18:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-25T18:00:00+08:00",
+      "departure_text": "25 Des 2026 18:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 189",
+          "available": true,
+          "price": 18900,
+          "quota": 189,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 189",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-25T19:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-25T19:00:00+08:00",
+      "departure_text": "25 Des 2026 19:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 307",
+          "available": true,
+          "price": 18900,
+          "quota": 307,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 307",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793616",
@@ -116,8 +260,43 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-25T20:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-25T20:00:00+08:00",
+      "departure_text": "25 Des 2026 20:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 351",
+          "available": true,
+          "price": 18900,
+          "quota": 351,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 351",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793617",
@@ -141,8 +320,77 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-25T21:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-25T21:00:00+08:00",
+      "departure_text": "25 Des 2026 21:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 378",
+          "available": true,
+          "price": 18900,
+          "quota": 378,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 378",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-25T22:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-25T22:00:00+08:00",
+      "departure_text": "25 Des 2026 22:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 395",
+          "available": true,
+          "price": 18900,
+          "quota": 395,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 395",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793618",
@@ -166,8 +414,43 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-25T23:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-25T23:00:00+08:00",
+      "departure_text": "25 Des 2026 23:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 397",
+          "available": true,
+          "price": 18900,
+          "quota": 397,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 397",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793619",
@@ -191,8 +474,77 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-26T00:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-26T00:00:00+08:00",
+      "departure_text": "26 Des 2026 00:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 18900,
+          "quota": 399,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-26T01:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-26T01:00:00+08:00",
+      "departure_text": "26 Des 2026 01:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793620",
@@ -216,8 +568,77 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-26T02:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-26T02:00:00+08:00",
+      "departure_text": "26 Des 2026 02:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 18900,
+          "quota": 398,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-26T03:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-26T03:00:00+08:00",
+      "departure_text": "26 Des 2026 03:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 396",
+          "available": true,
+          "price": 18900,
+          "quota": 396,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 396",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793621",
@@ -241,8 +662,111 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-26T04:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-26T04:00:00+08:00",
+      "departure_text": "26 Des 2026 04:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 18900,
+          "quota": 398,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-26T05:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-26T05:00:00+08:00",
+      "departure_text": "26 Des 2026 05:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-26T06:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-26T06:00:00+08:00",
+      "departure_text": "26 Des 2026 06:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 18900,
+          "quota": 398,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793622",
@@ -266,8 +790,77 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-26T07:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-26T07:00:00+08:00",
+      "departure_text": "26 Des 2026 07:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 18900,
+          "quota": 399,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-26T08:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-26T08:00:00+08:00",
+      "departure_text": "26 Des 2026 08:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 392",
+          "available": true,
+          "price": 18900,
+          "quota": 392,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 392",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793623",
@@ -291,8 +884,111 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-26T09:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-26T09:00:00+08:00",
+      "departure_text": "26 Des 2026 09:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 397",
+          "available": true,
+          "price": 18900,
+          "quota": 397,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 397",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-26T10:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-26T10:00:00+08:00",
+      "departure_text": "26 Des 2026 10:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 394",
+          "available": true,
+          "price": 18900,
+          "quota": 394,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 394",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-26T11:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-26T11:00:00+08:00",
+      "departure_text": "26 Des 2026 11:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 386",
+          "available": true,
+          "price": 18900,
+          "quota": 386,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 386",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793624",
@@ -316,8 +1012,151 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-26T12:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-26T12:00:00+08:00",
+      "departure_text": "26 Des 2026 12:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 394",
+          "available": true,
+          "price": 18900,
+          "quota": 394,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 394",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "alp:01maecqddmh17nx53ae3es631f",
+      "provider": "alp",
+      "route": "Lombok ke Banyuwangi",
+      "departure": "2026-12-26T13:00:00+08:00",
+      "departure_text": "26 Des 2026 13:00 WITA",
+      "classes": [
+        {
+          "name": "Gol I: Sepeda",
+          "status": "Tersedia",
+          "available": true,
+          "price": 126000,
+          "quota": null,
+          "matches": false
+        },
+        {
+          "name": "Gol II: Sepeda Motor",
+          "status": "Tersedia",
+          "available": true,
+          "price": 268000,
+          "quota": null,
+          "matches": true
+        },
+        {
+          "name": "Motor roda 2 diatas 250cc",
+          "status": "Tersedia",
+          "available": true,
+          "price": 400000,
+          "quota": null,
+          "matches": false
+        },
+        {
+          "name": "Gol IV A: Sedan, Jeep dan sejenisnya",
+          "status": "Tersedia",
+          "available": true,
+          "price": 1308000,
+          "quota": null,
+          "matches": false
+        },
+        {
+          "name": "Gol IV B: Kendaraan Kecil Barang",
+          "status": "Tersedia",
+          "available": true,
+          "price": 1199000,
+          "quota": null,
+          "matches": false
+        },
+        {
+          "name": "Penumpang Bayi Eco",
+          "status": "Tersedia",
+          "available": true,
+          "price": 20000,
+          "quota": null,
+          "matches": false
+        },
+        {
+          "name": "Penumpang Dewasa Eco",
+          "status": "Tersedia",
+          "available": true,
+          "price": 135000,
+          "quota": null,
+          "matches": false
+        }
+      ],
+      "origin_port": "Gili Mas",
+      "destination_port": "Tanjung Wangi",
+      "ship": "KM MUTIARA FERINDO II",
+      "arrival": "2026-12-26T22:00:00+07:00",
+      "arrival_text": "26 Des 2026 22:00 WIB",
+      "booking_url": "https://alp.co.id/ticket?action=add&schedule_uid=01maecqddmh17nx53ae3es631f",
+      "stale": false,
+      "match_available": true,
+      "trip": "lombok-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-26T13:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-26T13:00:00+08:00",
+      "departure_text": "26 Des 2026 13:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 394",
+          "available": true,
+          "price": 18900,
+          "quota": 394,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 394",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793625",
@@ -341,8 +1180,43 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-26T14:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-26T14:00:00+08:00",
+      "departure_text": "26 Des 2026 14:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 397",
+          "available": true,
+          "price": 18900,
+          "quota": 397,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 397",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793626",
@@ -366,8 +1240,77 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-26T15:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-26T15:00:00+08:00",
+      "departure_text": "26 Des 2026 15:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 393",
+          "available": true,
+          "price": 18900,
+          "quota": 393,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 393",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-26T16:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-26T16:00:00+08:00",
+      "departure_text": "26 Des 2026 16:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 394",
+          "available": true,
+          "price": 18900,
+          "quota": 394,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 394",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793627",
@@ -391,8 +1334,43 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-26T17:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-26T17:00:00+08:00",
+      "departure_text": "26 Des 2026 17:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 18900,
+          "quota": 398,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793628",
@@ -416,8 +1394,77 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-26T18:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-26T18:00:00+08:00",
+      "departure_text": "26 Des 2026 18:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-26T19:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-26T19:00:00+08:00",
+      "departure_text": "26 Des 2026 19:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 395",
+          "available": true,
+          "price": 18900,
+          "quota": 395,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 395",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793629",
@@ -441,8 +1488,117 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-26T20:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-26T20:00:00+08:00",
+      "departure_text": "26 Des 2026 20:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 18900,
+          "quota": 398,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "alp:01manf52wq6gmxdqqxwsr4a6gh",
+      "provider": "alp",
+      "route": "Lombok ke Banyuwangi",
+      "departure": "2026-12-26T21:00:00+08:00",
+      "departure_text": "26 Des 2026 21:00 WITA",
+      "classes": [
+        {
+          "name": "Gol I: Sepeda",
+          "status": "Tersedia",
+          "available": true,
+          "price": 126000,
+          "quota": null,
+          "matches": false
+        },
+        {
+          "name": "Gol II: Sepeda Motor",
+          "status": "Tersedia",
+          "available": true,
+          "price": 268000,
+          "quota": null,
+          "matches": true
+        },
+        {
+          "name": "Motor roda 2 diatas 250cc",
+          "status": "Tersedia",
+          "available": true,
+          "price": 400000,
+          "quota": null,
+          "matches": false
+        },
+        {
+          "name": "Gol IV A: Sedan, Jeep dan sejenisnya",
+          "status": "Tersedia",
+          "available": true,
+          "price": 1308000,
+          "quota": null,
+          "matches": false
+        },
+        {
+          "name": "Gol IV B: Kendaraan Kecil Barang",
+          "status": "Tersedia",
+          "available": true,
+          "price": 1199000,
+          "quota": null,
+          "matches": false
+        },
+        {
+          "name": "Penumpang Bayi Eco",
+          "status": "Tersedia",
+          "available": true,
+          "price": 20000,
+          "quota": null,
+          "matches": false
+        },
+        {
+          "name": "Penumpang Dewasa Eco",
+          "status": "Tersedia",
+          "available": true,
+          "price": 135000,
+          "quota": null,
+          "matches": false
+        }
+      ],
+      "origin_port": "Gili Mas",
+      "destination_port": "Tanjung Wangi",
+      "ship": "KM MUTIARA BARAT",
+      "arrival": "2026-12-27T06:00:00+07:00",
+      "arrival_text": "27 Des 2026 06:00 WIB",
+      "booking_url": "https://alp.co.id/ticket?action=add&schedule_uid=01manf52wq6gmxdqqxwsr4a6gh",
+      "stale": false,
+      "match_available": true,
+      "trip": "lombok-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793630",
@@ -466,8 +1622,77 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-26T21:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-26T21:00:00+08:00",
+      "departure_text": "26 Des 2026 21:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 18900,
+          "quota": 399,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-26T22:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-26T22:00:00+08:00",
+      "departure_text": "26 Des 2026 22:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 18900,
+          "quota": 399,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793631",
@@ -491,8 +1716,43 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-26T23:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-26T23:00:00+08:00",
+      "departure_text": "26 Des 2026 23:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 18900,
+          "quota": 399,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793632",
@@ -516,8 +1776,77 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-27T00:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-27T00:00:00+08:00",
+      "departure_text": "27 Des 2026 00:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-27T01:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-27T01:00:00+08:00",
+      "departure_text": "27 Des 2026 01:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793633",
@@ -541,8 +1870,77 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-27T02:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-27T02:00:00+08:00",
+      "departure_text": "27 Des 2026 02:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-27T03:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-27T03:00:00+08:00",
+      "departure_text": "27 Des 2026 03:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 18900,
+          "quota": 399,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793634",
@@ -566,8 +1964,111 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-27T04:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-27T04:00:00+08:00",
+      "departure_text": "27 Des 2026 04:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-27T05:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-27T05:00:00+08:00",
+      "departure_text": "27 Des 2026 05:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 18900,
+          "quota": 399,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-27T06:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-27T06:00:00+08:00",
+      "departure_text": "27 Des 2026 06:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 18900,
+          "quota": 398,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793635",
@@ -591,8 +2092,77 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-27T07:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-27T07:00:00+08:00",
+      "departure_text": "27 Des 2026 07:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 397",
+          "available": true,
+          "price": 18900,
+          "quota": 397,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 397",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-27T08:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-27T08:00:00+08:00",
+      "departure_text": "27 Des 2026 08:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 18900,
+          "quota": 399,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793636",
@@ -616,8 +2186,111 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-27T09:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-27T09:00:00+08:00",
+      "departure_text": "27 Des 2026 09:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 18900,
+          "quota": 399,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-27T10:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-27T10:00:00+08:00",
+      "departure_text": "27 Des 2026 10:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 18900,
+          "quota": 398,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-27T11:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-27T11:00:00+08:00",
+      "departure_text": "27 Des 2026 11:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 18900,
+          "quota": 399,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793637",
@@ -641,8 +2314,77 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-27T12:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-27T12:00:00+08:00",
+      "departure_text": "27 Des 2026 12:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 396",
+          "available": true,
+          "price": 18900,
+          "quota": 396,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 396",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-27T13:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-27T13:00:00+08:00",
+      "departure_text": "27 Des 2026 13:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 18900,
+          "quota": 398,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793638",
@@ -666,8 +2408,43 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-27T14:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-27T14:00:00+08:00",
+      "departure_text": "27 Des 2026 14:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 18900,
+          "quota": 398,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793639",
@@ -691,8 +2468,77 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-27T15:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-27T15:00:00+08:00",
+      "departure_text": "27 Des 2026 15:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 18900,
+          "quota": 399,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-27T16:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-27T16:00:00+08:00",
+      "departure_text": "27 Des 2026 16:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 395",
+          "available": true,
+          "price": 18900,
+          "quota": 395,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 395",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793640",
@@ -716,8 +2562,43 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-27T17:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-27T17:00:00+08:00",
+      "departure_text": "27 Des 2026 17:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 396",
+          "available": true,
+          "price": 18900,
+          "quota": 396,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 396",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793641",
@@ -741,8 +2622,77 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-27T18:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-27T18:00:00+08:00",
+      "departure_text": "27 Des 2026 18:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-27T19:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-27T19:00:00+08:00",
+      "departure_text": "27 Des 2026 19:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 18900,
+          "quota": 398,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793642",
@@ -766,8 +2716,43 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-27T20:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-27T20:00:00+08:00",
+      "departure_text": "27 Des 2026 20:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 18900,
+          "quota": 398,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793643",
@@ -791,8 +2776,77 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-27T21:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-27T21:00:00+08:00",
+      "departure_text": "27 Des 2026 21:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 18900,
+          "quota": 398,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-27T22:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-27T22:00:00+08:00",
+      "departure_text": "27 Des 2026 22:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 18900,
+          "quota": 398,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793644",
@@ -816,8 +2870,43 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-27T23:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-27T23:00:00+08:00",
+      "departure_text": "27 Des 2026 23:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793645",
@@ -841,8 +2930,77 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-28T00:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-28T00:00:00+08:00",
+      "departure_text": "28 Des 2026 00:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 18900,
+          "quota": 399,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-28T01:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-28T01:00:00+08:00",
+      "departure_text": "28 Des 2026 01:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793646",
@@ -866,8 +3024,77 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-28T02:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-28T02:00:00+08:00",
+      "departure_text": "28 Des 2026 02:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-28T03:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-28T03:00:00+08:00",
+      "departure_text": "28 Des 2026 03:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793647",
@@ -891,8 +3118,111 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-28T04:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-28T04:00:00+08:00",
+      "departure_text": "28 Des 2026 04:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-28T05:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-28T05:00:00+08:00",
+      "departure_text": "28 Des 2026 05:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 397",
+          "available": true,
+          "price": 18900,
+          "quota": 397,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 397",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-28T06:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-28T06:00:00+08:00",
+      "departure_text": "28 Des 2026 06:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793648",
@@ -916,8 +3246,77 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-28T07:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-28T07:00:00+08:00",
+      "departure_text": "28 Des 2026 07:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-28T08:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-28T08:00:00+08:00",
+      "departure_text": "28 Des 2026 08:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 18900,
+          "quota": 399,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793649",
@@ -941,8 +3340,111 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-28T09:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-28T09:00:00+08:00",
+      "departure_text": "28 Des 2026 09:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 18900,
+          "quota": 398,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-28T10:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-28T10:00:00+08:00",
+      "departure_text": "28 Des 2026 10:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 18900,
+          "quota": 399,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-28T11:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-28T11:00:00+08:00",
+      "departure_text": "28 Des 2026 11:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 18900,
+          "quota": 399,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793650",
@@ -966,8 +3468,77 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-28T12:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-28T12:00:00+08:00",
+      "departure_text": "28 Des 2026 12:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 18900,
+          "quota": 398,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-28T13:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-28T13:00:00+08:00",
+      "departure_text": "28 Des 2026 13:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 18900,
+          "quota": 398,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793651",
@@ -991,8 +3562,43 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-28T14:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-28T14:00:00+08:00",
+      "departure_text": "28 Des 2026 14:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 18900,
+          "quota": 399,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793652",
@@ -1016,8 +3622,77 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-28T15:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-28T15:00:00+08:00",
+      "departure_text": "28 Des 2026 15:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 18900,
+          "quota": 398,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-28T16:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-28T16:00:00+08:00",
+      "departure_text": "28 Des 2026 16:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 18900,
+          "quota": 399,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793653",
@@ -1041,8 +3716,43 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-28T17:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-28T17:00:00+08:00",
+      "departure_text": "28 Des 2026 17:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 18900,
+          "quota": 399,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793654",
@@ -1066,8 +3776,77 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-28T18:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-28T18:00:00+08:00",
+      "departure_text": "28 Des 2026 18:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-28T19:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-28T19:00:00+08:00",
+      "departure_text": "28 Des 2026 19:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793655",
@@ -1091,8 +3870,43 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-28T20:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-28T20:00:00+08:00",
+      "departure_text": "28 Des 2026 20:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793656",
@@ -1116,8 +3930,77 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-28T21:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-28T21:00:00+08:00",
+      "departure_text": "28 Des 2026 21:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 18900,
+          "quota": 399,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-28T22:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-28T22:00:00+08:00",
+      "departure_text": "28 Des 2026 22:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793657",
@@ -1141,8 +4024,43 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-28T23:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-28T23:00:00+08:00",
+      "departure_text": "28 Des 2026 23:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 18900,
+          "quota": 399,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793658",
@@ -1166,8 +4084,77 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-29T00:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-29T00:00:00+08:00",
+      "departure_text": "29 Des 2026 00:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 18900,
+          "quota": 399,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-29T01:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-29T01:00:00+08:00",
+      "departure_text": "29 Des 2026 01:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793659",
@@ -1191,8 +4178,77 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-29T02:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-29T02:00:00+08:00",
+      "departure_text": "29 Des 2026 02:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-29T03:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-29T03:00:00+08:00",
+      "departure_text": "29 Des 2026 03:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793660",
@@ -1216,8 +4272,111 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-29T04:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-29T04:00:00+08:00",
+      "departure_text": "29 Des 2026 04:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-29T05:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-29T05:00:00+08:00",
+      "departure_text": "29 Des 2026 05:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 18900,
+          "quota": 399,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-29T06:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-29T06:00:00+08:00",
+      "departure_text": "29 Des 2026 06:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793661",
@@ -1241,8 +4400,77 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-29T07:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-29T07:00:00+08:00",
+      "departure_text": "29 Des 2026 07:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-29T08:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-29T08:00:00+08:00",
+      "departure_text": "29 Des 2026 08:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 18900,
+          "quota": 398,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793662",
@@ -1266,8 +4494,111 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-29T09:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-29T09:00:00+08:00",
+      "departure_text": "29 Des 2026 09:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-29T10:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-29T10:00:00+08:00",
+      "departure_text": "29 Des 2026 10:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 18900,
+          "quota": 399,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-29T11:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-29T11:00:00+08:00",
+      "departure_text": "29 Des 2026 11:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793663",
@@ -1291,8 +4622,77 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-29T12:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-29T12:00:00+08:00",
+      "departure_text": "29 Des 2026 12:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 18900,
+          "quota": 398,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-29T13:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-29T13:00:00+08:00",
+      "departure_text": "29 Des 2026 13:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793664",
@@ -1316,8 +4716,43 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-29T14:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-29T14:00:00+08:00",
+      "departure_text": "29 Des 2026 14:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793665",
@@ -1341,8 +4776,77 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-29T15:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-29T15:00:00+08:00",
+      "departure_text": "29 Des 2026 15:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 18900,
+          "quota": 398,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-29T16:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-29T16:00:00+08:00",
+      "departure_text": "29 Des 2026 16:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 18900,
+          "quota": 399,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793666",
@@ -1366,8 +4870,43 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-29T17:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-29T17:00:00+08:00",
+      "departure_text": "29 Des 2026 17:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793667",
@@ -1391,8 +4930,77 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-29T18:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-29T18:00:00+08:00",
+      "departure_text": "29 Des 2026 18:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 18900,
+          "quota": 399,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-29T19:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-29T19:00:00+08:00",
+      "departure_text": "29 Des 2026 19:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793668",
@@ -1416,8 +5024,43 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-29T20:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-29T20:00:00+08:00",
+      "departure_text": "29 Des 2026 20:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793669",
@@ -1441,8 +5084,77 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-29T21:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-29T21:00:00+08:00",
+      "departure_text": "29 Des 2026 21:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 18900,
+          "quota": 399,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-29T22:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-29T22:00:00+08:00",
+      "departure_text": "29 Des 2026 22:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793670",
@@ -1466,8 +5178,43 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-29T23:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-29T23:00:00+08:00",
+      "departure_text": "29 Des 2026 23:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 18900,
+          "quota": 399,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793671",
@@ -1491,8 +5238,77 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-30T00:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-30T00:00:00+08:00",
+      "departure_text": "30 Des 2026 00:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-30T01:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-30T01:00:00+08:00",
+      "departure_text": "30 Des 2026 01:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 18900,
+          "quota": 398,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793672",
@@ -1516,8 +5332,77 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-30T02:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-30T02:00:00+08:00",
+      "departure_text": "30 Des 2026 02:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-30T03:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-30T03:00:00+08:00",
+      "departure_text": "30 Des 2026 03:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793673",
@@ -1541,8 +5426,111 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-30T04:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-30T04:00:00+08:00",
+      "departure_text": "30 Des 2026 04:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-30T05:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-30T05:00:00+08:00",
+      "departure_text": "30 Des 2026 05:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-30T06:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-30T06:00:00+08:00",
+      "departure_text": "30 Des 2026 06:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793674",
@@ -1566,8 +5554,77 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-30T07:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-30T07:00:00+08:00",
+      "departure_text": "30 Des 2026 07:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-30T08:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-30T08:00:00+08:00",
+      "departure_text": "30 Des 2026 08:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793675",
@@ -1591,8 +5648,111 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-30T09:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-30T09:00:00+08:00",
+      "departure_text": "30 Des 2026 09:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 18900,
+          "quota": 398,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-30T10:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-30T10:00:00+08:00",
+      "departure_text": "30 Des 2026 10:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-30T11:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-30T11:00:00+08:00",
+      "departure_text": "30 Des 2026 11:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 397",
+          "available": true,
+          "price": 18900,
+          "quota": 397,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 397",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793676",
@@ -1616,8 +5776,77 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-30T12:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-30T12:00:00+08:00",
+      "departure_text": "30 Des 2026 12:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 18900,
+          "quota": 398,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-30T13:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-30T13:00:00+08:00",
+      "departure_text": "30 Des 2026 13:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 18900,
+          "quota": 399,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793677",
@@ -1641,8 +5870,43 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-30T14:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-30T14:00:00+08:00",
+      "departure_text": "30 Des 2026 14:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 18900,
+          "quota": 399,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793678",
@@ -1666,8 +5930,77 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-30T15:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-30T15:00:00+08:00",
+      "departure_text": "30 Des 2026 15:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 18900,
+          "quota": 398,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-30T16:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-30T16:00:00+08:00",
+      "departure_text": "30 Des 2026 16:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 18900,
+          "quota": 398,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793679",
@@ -1691,8 +6024,43 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-30T17:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-30T17:00:00+08:00",
+      "departure_text": "30 Des 2026 17:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 18900,
+          "quota": 398,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793680",
@@ -1716,8 +6084,77 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-30T18:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-30T18:00:00+08:00",
+      "departure_text": "30 Des 2026 18:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-30T19:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-30T19:00:00+08:00",
+      "departure_text": "30 Des 2026 19:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 18900,
+          "quota": 399,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793681",
@@ -1741,8 +6178,43 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-30T20:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-30T20:00:00+08:00",
+      "departure_text": "30 Des 2026 20:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793682",
@@ -1766,8 +6238,77 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-30T21:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-30T21:00:00+08:00",
+      "departure_text": "30 Des 2026 21:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-30T22:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-30T22:00:00+08:00",
+      "departure_text": "30 Des 2026 22:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 18900,
+          "quota": 399,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793683",
@@ -1791,8 +6332,43 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-30T23:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-30T23:00:00+08:00",
+      "departure_text": "30 Des 2026 23:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793684",
@@ -1816,8 +6392,77 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-31T00:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-31T00:00:00+08:00",
+      "departure_text": "31 Des 2026 00:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-31T01:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-31T01:00:00+08:00",
+      "departure_text": "31 Des 2026 01:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 18900,
+          "quota": 399,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793685",
@@ -1841,8 +6486,77 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-31T02:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-31T02:00:00+08:00",
+      "departure_text": "31 Des 2026 02:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-31T03:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-31T03:00:00+08:00",
+      "departure_text": "31 Des 2026 03:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793686",
@@ -1866,8 +6580,111 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-31T04:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-31T04:00:00+08:00",
+      "departure_text": "31 Des 2026 04:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-31T05:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-31T05:00:00+08:00",
+      "departure_text": "31 Des 2026 05:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 397",
+          "available": true,
+          "price": 18900,
+          "quota": 397,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 397",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-31T06:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-31T06:00:00+08:00",
+      "departure_text": "31 Des 2026 06:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793687",
@@ -1891,8 +6708,77 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-31T07:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-31T07:00:00+08:00",
+      "departure_text": "31 Des 2026 07:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-31T08:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-31T08:00:00+08:00",
+      "departure_text": "31 Des 2026 08:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793688",
@@ -1916,8 +6802,111 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-31T09:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-31T09:00:00+08:00",
+      "departure_text": "31 Des 2026 09:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 397",
+          "available": true,
+          "price": 18900,
+          "quota": 397,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 397",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-31T10:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-31T10:00:00+08:00",
+      "departure_text": "31 Des 2026 10:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 18900,
+          "quota": 398,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-31T11:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-31T11:00:00+08:00",
+      "departure_text": "31 Des 2026 11:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 18900,
+          "quota": 399,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793689",
@@ -1941,8 +6930,77 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-31T12:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-31T12:00:00+08:00",
+      "departure_text": "31 Des 2026 12:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-31T13:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-31T13:00:00+08:00",
+      "departure_text": "31 Des 2026 13:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 18900,
+          "quota": 399,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793690",
@@ -1966,8 +7024,43 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-31T14:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-31T14:00:00+08:00",
+      "departure_text": "31 Des 2026 14:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793691",
@@ -1991,8 +7084,77 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-31T15:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-31T15:00:00+08:00",
+      "departure_text": "31 Des 2026 15:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-31T16:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-31T16:00:00+08:00",
+      "departure_text": "31 Des 2026 16:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 18900,
+          "quota": 399,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793692",
@@ -2016,8 +7178,43 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-31T17:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-31T17:00:00+08:00",
+      "departure_text": "31 Des 2026 17:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 18900,
+          "quota": 399,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793693",
@@ -2041,8 +7238,77 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-31T18:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-31T18:00:00+08:00",
+      "departure_text": "31 Des 2026 18:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 18900,
+          "quota": 399,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-31T19:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-31T19:00:00+08:00",
+      "departure_text": "31 Des 2026 19:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 18900,
+          "quota": 398,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793694",
@@ -2066,8 +7332,43 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-31T20:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-31T20:00:00+08:00",
+      "departure_text": "31 Des 2026 20:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793695",
@@ -2091,8 +7392,77 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-31T21:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-31T21:00:00+08:00",
+      "departure_text": "31 Des 2026 21:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 18900,
+          "quota": 399,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 399",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-31T22:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-31T22:00:00+08:00",
+      "departure_text": "31 Des 2026 22:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 18900,
+          "quota": 398,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 398",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
+      "stale": false,
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     },
     {
       "id": "ferizy:25:2627160930380793696",
@@ -2116,8 +7486,43 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "match_available": true,
+      "trip": "lombok-bali"
+    },
+    {
+      "id": "ferizycom:4-5:1:2026-12-31T23:00",
+      "provider": "ferizycom",
+      "route": "Gilimanuk → Ketapang",
+      "departure": "2026-12-31T23:00:00+08:00",
+      "departure_text": "31 Des 2026 23:00 WITA",
+      "classes": [
+        {
+          "name": "GOLONGAN II",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 18900,
+          "quota": 400,
+          "matches": true
+        },
+        {
+          "name": "Dewasa",
+          "status": "Kuota 400",
+          "available": true,
+          "price": 0,
+          "quota": null,
+          "matches": true
+        }
+      ],
+      "origin_port": "Gilimanuk",
+      "destination_port": "Ketapang",
+      "ship": "Reguler",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://ferizy.com/",
       "stale": false,
-      "match_available": true
+      "match_available": true,
+      "trip": "bali-banyuwangi"
     }
   ],
   "pages_note": null
