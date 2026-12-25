@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-26T05:00:41+07:00",
+  "generated_at": "2026-12-26T05:10:49+07:00",
   "last_run": {
-    "at": "2026-12-26T05:00:41+07:00",
-    "run_number": "53",
-    "url": "https://github.com/awang-karisma/fery-schedule-check/actions/runs/51854241116"
+    "at": "2026-12-26T05:10:49+07:00",
+    "run_number": "54",
+    "url": "https://github.com/awang-karisma/fery-schedule-check/actions/runs/51855423255"
   },
   "window": {
     "from": "2026-12-26",
@@ -115,60 +115,34 @@
       "name": "ALP (alp.co.id)",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-26T05:00:41+07:00",
+      "fetched_at": "2026-12-26T05:10:49+07:00",
       "route": "Lombok → Banyuwangi",
       "url": "https://alp.co.id/",
-      "last_success_at": "2026-12-26T05:00:41+07:00",
+      "last_success_at": "2026-12-26T05:10:49+07:00",
       "last_changed_at": "2026-12-25T20:45:52+07:00"
     },
     "ferizy": {
       "name": "Ferizy Trip (trip.ferizy.com)",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-26T05:00:41+07:00",
+      "fetched_at": "2026-12-26T05:10:49+07:00",
       "route": "Lembar → Padang Bai, Celukan Bawang → Tanjung Wangi, Celukan Bawang → Jangkar, Peltra Lembar → Tanjung Wangi, Lembar → Jangkar",
       "url": "https://trip.ferizy.com/",
-      "last_success_at": "2026-12-26T05:00:41+07:00",
-      "last_changed_at": "2026-12-26T04:50:46+07:00"
+      "last_success_at": "2026-12-26T05:10:49+07:00",
+      "last_changed_at": "2026-12-26T05:10:49+07:00"
     },
     "ferizycom": {
       "name": "Ferizy (ferizy.com)",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-26T05:00:41+07:00",
+      "fetched_at": "2026-12-26T05:10:49+07:00",
       "route": "Gilimanuk → Ketapang",
       "url": "https://ferizy.com/",
-      "last_success_at": "2026-12-26T05:00:41+07:00",
-      "last_changed_at": "2026-12-26T05:00:41+07:00"
+      "last_success_at": "2026-12-26T05:10:49+07:00",
+      "last_changed_at": "2026-12-26T05:10:49+07:00"
     }
   },
   "schedules": [
-    {
-      "id": "ferizy:25:2627160930380793622",
-      "provider": "ferizy",
-      "route": "Lembar → Padang Bai",
-      "departure": "2026-12-26T06:30:00+08:00",
-      "departure_text": "26 Des 2026 06:30 WITA",
-      "classes": [
-        {
-          "name": "Golongan II",
-          "status": "Kuota 134",
-          "available": true,
-          "price": 148400,
-          "quota": 134,
-          "matches": true
-        }
-      ],
-      "origin_port": "Lembar",
-      "destination_port": "Padang Bai",
-      "ship": null,
-      "arrival": null,
-      "arrival_text": null,
-      "booking_url": "https://trip.ferizy.com/",
-      "stale": false,
-      "match_available": true,
-      "trip": "lombok-bali"
-    },
     {
       "id": "ferizycom:4-5:1:2026-12-26T07:00",
       "provider": "ferizycom",
@@ -178,18 +152,18 @@
       "classes": [
         {
           "name": "GOLONGAN II",
-          "status": "Kuota 294",
+          "status": "Kuota 284",
           "available": true,
           "price": 18900,
-          "quota": 294,
+          "quota": 284,
           "matches": true
         },
         {
           "name": "Dewasa",
-          "status": "Kuota 294",
+          "status": "Kuota 284",
           "available": true,
           "price": 0,
-          "quota": 294,
+          "quota": 284,
           "matches": true
         }
       ],
@@ -212,18 +186,18 @@
       "classes": [
         {
           "name": "GOLONGAN II",
-          "status": "Kuota 343",
+          "status": "Kuota 333",
           "available": true,
           "price": 18900,
-          "quota": 343,
+          "quota": 333,
           "matches": true
         },
         {
           "name": "Dewasa",
-          "status": "Kuota 343",
+          "status": "Kuota 333",
           "available": true,
           "price": 0,
-          "quota": 343,
+          "quota": 333,
           "matches": true
         }
       ],
@@ -272,18 +246,18 @@
       "classes": [
         {
           "name": "GOLONGAN II",
-          "status": "Kuota 387",
+          "status": "Kuota 381",
           "available": true,
           "price": 18900,
-          "quota": 387,
+          "quota": 381,
           "matches": true
         },
         {
           "name": "Dewasa",
-          "status": "Kuota 387",
+          "status": "Kuota 381",
           "available": true,
           "price": 0,
-          "quota": 387,
+          "quota": 381,
           "matches": true
         }
       ],
@@ -306,18 +280,18 @@
       "classes": [
         {
           "name": "GOLONGAN II",
-          "status": "Kuota 392",
+          "status": "Kuota 390",
           "available": true,
           "price": 18900,
-          "quota": 392,
+          "quota": 390,
           "matches": true
         },
         {
           "name": "Dewasa",
-          "status": "Kuota 392",
+          "status": "Kuota 390",
           "available": true,
           "price": 0,
-          "quota": 392,
+          "quota": 390,
           "matches": true
         }
       ],
@@ -340,18 +314,18 @@
       "classes": [
         {
           "name": "GOLONGAN II",
-          "status": "Kuota 386",
+          "status": "Kuota 385",
           "available": true,
           "price": 18900,
-          "quota": 386,
+          "quota": 385,
           "matches": true
         },
         {
           "name": "Dewasa",
-          "status": "Kuota 386",
+          "status": "Kuota 385",
           "available": true,
           "price": 0,
-          "quota": 386,
+          "quota": 385,
           "matches": true
         }
       ],
@@ -400,18 +374,18 @@
       "classes": [
         {
           "name": "GOLONGAN II",
-          "status": "Kuota 389",
+          "status": "Kuota 388",
           "available": true,
           "price": 18900,
-          "quota": 389,
+          "quota": 388,
           "matches": true
         },
         {
           "name": "Dewasa",
-          "status": "Kuota 389",
+          "status": "Kuota 388",
           "available": true,
           "price": 0,
-          "quota": 389,
+          "quota": 388,
           "matches": true
         }
       ],
