@@ -40,17 +40,26 @@ fingerprint.
    token. Exclude `data` from any ruleset or branch protection that matches it. In an
    organization that forces read-only workflow permissions, an admin must allow write under
    **Settings → Actions → General → Workflow permissions**.
-4. Add the secrets below under **Settings → Secrets and variables → Actions**.
+4. Add the settings below under **Settings → Secrets and variables → Actions**. Plain
+   settings (marked *variable*) go on the **Variables** tab, where you can see their current
+   values. Sensitive ones (marked *secret*) go on the **Secrets** tab. Use the repository
+   tabs, not an environment: the check job declares no environment.
 5. Run **Actions → Ferry ticket check → Run workflow** once. The first run creates the `data`
    branch and sends one notification listing everything it found.
 
-A minimal setup is three secrets: `TRIPS` (e.g. `Banyuwangi - Bali; Bali - Lombok`),
-`VEHICLE_CLASS` (or none for foot passengers) and one notification URL such as
+A minimal setup is two variables, `TRIPS` (e.g. `Banyuwangi - Bali; Bali - Lombok`) and
+`VEHICLE_CLASS` (or none for foot passengers), plus one notification secret such as
 `DISCORD_WEBHOOK_URL`.
 
-### Secrets: trip
+Every *variable* setting is also read from a secret of the same name, so older setups that
+keep everything in secrets still work. When both exist, the variable wins. Variable values
+appear in the run log; secrets are masked.
 
-| Secret | Example | Notes |
+### Settings: trip
+
+All are *variables* except `FERIZY_EMAIL`, which is a *secret*.
+
+| Name | Example | Notes |
 | --- | --- | --- |
 | `TRIPS` | `Banyuwangi - Bali; Bali - Lombok` | One or more trips, separated by `,`, `;` or new lines. Write each as `Origin - Destination` (`>`, `->`, `→` and `to` work too), using locations from the list below. The checker maps each one to every provider's own routes. |
 | `ORIGIN`, `DESTINATION` | `Banyuwangi`, `Lombok` | Shortcut for a single trip, used when `TRIPS` is empty |
@@ -59,7 +68,7 @@ A minimal setup is three secrets: `TRIPS` (e.g. `Banyuwangi - Bali; Bali - Lombo
 | `PASSENGER_CLASS` | `Eco` | Optional: only adult ticket types whose name contains this text |
 | `PROVIDERS` | `alp,ferizycom,ferizy` | Default: all three (`alp`, `ferizycom` = ferizy.com, `ferizy` = trip.ferizy.com). A provider that does not sell a trip is skipped for that trip. |
 | `WINDOW_DAYS` | `7` | Days shown and checked, starting today |
-| `FERIZY_EMAIL` | | Optional: sent in the Ferizy Trip schedule query, like the website does when logged in |
+| `FERIZY_EMAIL` | | *Secret.* Optional: sent in the Ferizy Trip schedule query, like the website does when logged in |
 
 #### Locations
 
@@ -215,20 +224,20 @@ Gilimanuk keeps updating.
 `IV A`, `iv-a` and `Gol IV A` are accepted too. `IV` alone is rejected because it does not say
 passenger or goods.
 
-### Secrets: notifications
+### Settings: notifications
 
-Pick channels with `NOTIFY_TYPE` (comma-separated: `pushover`, `discord`, `slack`, `webhook`).
+Pick channels with the variable `NOTIFY_TYPE` (comma-separated: `pushover`, `discord`, `slack`, `webhook`).
 Leave it empty to use every channel whose secrets are set, or set `none` to turn notifications
 off. Notifications are only sent when the schedule differs from the stored one.
 
-| Channel | Secrets |
+| Channel | Secrets (variables in italics) |
 | --- | --- |
-| `pushover` | `PUSHOVER_WEBHOOK_URL`, or `PUSHOVER_TOKEN` + `PUSHOVER_USER` (optional `PUSHOVER_DEVICE`, `PUSHOVER_PRIORITY`) |
+| `pushover` | `PUSHOVER_WEBHOOK_URL`, or `PUSHOVER_TOKEN` + `PUSHOVER_USER` (optional variables *`PUSHOVER_DEVICE`*, *`PUSHOVER_PRIORITY`*) |
 | `discord` | `DISCORD_WEBHOOK_URL` (channel settings → Integrations → Webhooks) |
 | `slack` | `SLACK_WEBHOOK_URL` (incoming webhook; Mattermost works too) |
 | `webhook` | `WEBHOOK_URL`, optional `WEBHOOK_HEADERS` as JSON, e.g. `{"Authorization": "Bearer …"}` |
 
-Other secrets:
+Other variables:
 - `NOTIFY_ON_PROVIDER_ERROR`: also notify when a provider starts or stops failing (default `false`).
 - `PAGES_URL`: the link in notifications (default `https://<owner>.github.io/<repo>/`).
 

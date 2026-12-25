@@ -37,31 +37,33 @@ jobs:
         id: run
         run: python -m ferry_check run --data-dir data --site-dir _site
         env:
+          # Plain settings: a repository variable (Settings → Secrets and variables → Actions →
+          # Variables) wins over a secret of the same name. Sensitive values are secrets only.
           # Trips (see README for valid values)
-          TRIPS: ${{ secrets.TRIPS }}
-          ORIGIN: ${{ secrets.ORIGIN }}
-          DESTINATION: ${{ secrets.DESTINATION }}
-          PASSENGERS_ADULT: ${{ secrets.PASSENGERS_ADULT }}
-          PASSENGERS_CHILD: ${{ secrets.PASSENGERS_CHILD }}
-          PASSENGERS_INFANT: ${{ secrets.PASSENGERS_INFANT }}
-          VEHICLE_CLASS: ${{ secrets.VEHICLE_CLASS }}
-          PASSENGER_CLASS: ${{ secrets.PASSENGER_CLASS }}
-          PROVIDERS: ${{ secrets.PROVIDERS }}
-          WINDOW_DAYS: ${{ secrets.WINDOW_DAYS }}
+          TRIPS: ${{ vars.TRIPS || secrets.TRIPS }}
+          ORIGIN: ${{ vars.ORIGIN || secrets.ORIGIN }}
+          DESTINATION: ${{ vars.DESTINATION || secrets.DESTINATION }}
+          PASSENGERS_ADULT: ${{ vars.PASSENGERS_ADULT || secrets.PASSENGERS_ADULT }}
+          PASSENGERS_CHILD: ${{ vars.PASSENGERS_CHILD || secrets.PASSENGERS_CHILD }}
+          PASSENGERS_INFANT: ${{ vars.PASSENGERS_INFANT || secrets.PASSENGERS_INFANT }}
+          VEHICLE_CLASS: ${{ vars.VEHICLE_CLASS || secrets.VEHICLE_CLASS }}
+          PASSENGER_CLASS: ${{ vars.PASSENGER_CLASS || secrets.PASSENGER_CLASS }}
+          PROVIDERS: ${{ vars.PROVIDERS || secrets.PROVIDERS }}
+          WINDOW_DAYS: ${{ vars.WINDOW_DAYS || secrets.WINDOW_DAYS }}
           FERIZY_EMAIL: ${{ secrets.FERIZY_EMAIL }}
           # Notifications (message wording lives in templates/notify/*.json)
-          NOTIFY_TYPE: ${{ secrets.NOTIFY_TYPE }}
+          NOTIFY_TYPE: ${{ vars.NOTIFY_TYPE || secrets.NOTIFY_TYPE }}
           PUSHOVER_WEBHOOK_URL: ${{ secrets.PUSHOVER_WEBHOOK_URL }}
           PUSHOVER_TOKEN: ${{ secrets.PUSHOVER_TOKEN }}
           PUSHOVER_USER: ${{ secrets.PUSHOVER_USER }}
-          PUSHOVER_DEVICE: ${{ secrets.PUSHOVER_DEVICE }}
-          PUSHOVER_PRIORITY: ${{ secrets.PUSHOVER_PRIORITY }}
+          PUSHOVER_DEVICE: ${{ vars.PUSHOVER_DEVICE || secrets.PUSHOVER_DEVICE }}
+          PUSHOVER_PRIORITY: ${{ vars.PUSHOVER_PRIORITY || secrets.PUSHOVER_PRIORITY }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
           WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
           WEBHOOK_HEADERS: ${{ secrets.WEBHOOK_HEADERS }}
-          NOTIFY_ON_PROVIDER_ERROR: ${{ secrets.NOTIFY_ON_PROVIDER_ERROR }}
-          PAGES_URL: ${{ secrets.PAGES_URL }}
+          NOTIFY_ON_PROVIDER_ERROR: ${{ vars.NOTIFY_ON_PROVIDER_ERROR || secrets.NOTIFY_ON_PROVIDER_ERROR }}
+          PAGES_URL: ${{ vars.PAGES_URL || secrets.PAGES_URL }}
 
       - name: Upload Pages artifact
         if: ${{ !cancelled() && steps.run.outputs.deploy == 'true' }}
