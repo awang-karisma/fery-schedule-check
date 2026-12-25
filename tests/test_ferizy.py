@@ -42,7 +42,7 @@ def test_aes_roundtrip_and_signature():
 
 
 def test_build_services_vehicle():
-    q = Query("a", "b", Passengers(adult=2, child=1), vehicle_class="IVA")
+    q = Query(Passengers(adult=2, child=1), vehicle_class="IVA")
     passengers, vehicle_id, label = fz.build_services(FakeApi().service_types("26"), q)
     # this route has no ANAK service: the child is booked as an adult
     assert passengers == [{"serviceId": "7", "capacity": 3}]
@@ -51,7 +51,7 @@ def test_build_services_vehicle():
     for group in types:
         group["detail"] = [d for d in group["detail"] if d.get("serviceCode") != "GOL IX"]
     with pytest.raises(ProviderError, match="not on this Ferizy route"):
-        fz.build_services(types, Query("a", "b", Passengers(), vehicle_class="IX"))
+        fz.build_services(types, Query(Passengers(), vehicle_class="IX"))
 
 
 def test_parse_ship_schedule():
@@ -103,3 +103,17 @@ def test_check_in_404_means_no_slots():
     api = FerizyApi.__new__(FerizyApi)
     api.call = lambda *a, **k: {"responseCode": "404", "responseMessage": "Data not found"}
     assert api.check_in_slots("601603") == []
+
+
+def test_route_errors_are_per_trip(monkeypatch, make_config):
+    class OneBad(FakeApi):
+        def check_in_slots(self, route_id):
+            if route_id != "26":
+                raise RuntimeError("boom")
+            return super().check_in_slots(route_id)
+    monkeypatch.setattr(fz, "FerizyApi", lambda *a, **k: OneBad())
+    cfg = make_config(PROVIDERS="ferizy", TRIPS="Banyuwangi > Bali; Bali > Lombok")
+    result = fz.FerizyProvider(cfg).run()
+    assert result.ok and result.ok_trips == {"bali-lombok"}
+    assert list(result.trip_errors) == ["banyuwangi-bali"] and "boom" in result.error
+    assert result.schedules and {s.trip for s in result.schedules} == {"bali-lombok"}

@@ -11,7 +11,7 @@ from ferry_check.diff import Diff, diff_schedules
 from ferry_check.models import ProviderResult
 from ferry_check.notify import Dispatcher, build_dispatcher, build_notification, provider_status_notification
 from ferry_check.providers import REGISTRY
-from ferry_check.snapshot import build_event, build_snapshot, merge_schedules, provider_infos
+from ferry_check.snapshot import build_event, build_snapshot, current_trip_schedules, merge_schedules, ok_scopes, provider_infos
 from ferry_check.store import DataStore
 from ferry_check.timeutil import iso
 
@@ -57,12 +57,12 @@ def run_check(config: Config, store: DataStore, notifier: Dispatcher | None = No
         notifier = build_dispatcher(config.notify, config.templates_dir, config.timeout)
         notifier.validate()  # fail before fetching if a template is broken
     old_snapshot = store.load_snapshot()
-    previous = store.load_schedules()
+    previous = current_trip_schedules(store.load_schedules(), config)
     results = fetch_all(config) if results is None else results
 
-    ok_providers = {r.key for r in results if r.ok}
+    scopes = ok_scopes(results)
     schedules = merge_schedules(results, previous, config)
-    diff = diff_schedules(previous, schedules, ok_providers, config.now, config.window)
+    diff = diff_schedules(previous, schedules, scopes, config.now, config.window)
     infos = provider_infos(results, old_snapshot, schedules, iso(config.now))
     snapshot = build_snapshot(config, results, schedules, infos)
     status_changes = provider_status_changes(old_snapshot, results)
@@ -77,10 +77,14 @@ def run_check(config: Config, store: DataStore, notifier: Dispatcher | None = No
         store.append_event(event)
 
     notified = False
-    route = next((r.route for r in results if r.ok and r.route), None) or \
-        f"{config.query.origin} → {config.query.destination}"
     if event:
-        notified = notifier.send(build_notification(diff, route, notifier.texts, config.pages_url, event))
+        # one notification per trip that changed, titled with that trip
+        labels = {t.id: t.label for t in config.trips}
+        for trip_id, part in diff.by_trip(default=config.trips[0].id).items():
+            trip_event = build_event(config, part, results)
+            sent = notifier.send(build_notification(part, labels.get(trip_id, trip_id), notifier.texts,
+                                                    config.pages_url, trip_event))
+            notified = notified or sent
     elif status_changes and config.notify_on_provider_error:
         notified = notifier.send(provider_status_notification(status_changes, notifier.texts, config.pages_url))
     else:

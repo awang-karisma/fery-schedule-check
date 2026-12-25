@@ -43,6 +43,7 @@ class Schedule:
     booking_url: str | None = None
     stale: bool = False
     match_available: bool = False
+    trip: str | None = None  # Trip.id
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -65,9 +66,12 @@ class ProviderResult:
     error: str | None = None
     route: str | None = None
     schedules: list[Schedule] = field(default_factory=list)
+    ok_trips: set[str] = field(default_factory=set)  # trip ids fetched successfully
+    trip_errors: dict[str, str] = field(default_factory=dict)  # trip id -> error
 
     @property
     def ok(self) -> bool:
+        """At least one route worked (``error`` may still describe failed trips)."""
         return self.status == "ok"
 
     def info(self) -> dict[str, Any]:

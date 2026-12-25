@@ -3,7 +3,7 @@ from ferry_check.providers.alp import find_routes, parse_route_page
 
 from conftest import fixture_text
 
-QUERY = Query("Banyuwangi", "Lombok", Passengers(adult=2), vehicle_class="IVA")
+QUERY = Query(Passengers(adult=2), vehicle_class="IVA")
 
 
 def test_route_discovery():
@@ -34,7 +34,7 @@ def test_parse_schedules():
 
 
 def test_passenger_only_query_matches_adult_tickets():
-    q = Query("a", "b", Passengers(adult=1, infant=1))
+    q = Query(Passengers(adult=1, infant=1))
     _, schedules = parse_route_page(fixture_text("alp", "route_with_schedules.html"), q, "u")
     matched = {c.name for c in schedules[0].classes if c.matches}
     assert matched == {"Penumpang Dewasa Eco", "Penumpang Bayi Eco"}

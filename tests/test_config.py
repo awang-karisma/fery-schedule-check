@@ -1,5 +1,7 @@
 import pytest
 
+from ferry_check.config import parse_trips
+
 from ferry_check.config import ConfigError, load_config
 
 
@@ -7,8 +9,10 @@ def test_defaults_and_routes():
     cfg = load_config({"ORIGIN": "Banyuwangi", "DESTINATION": "Lombok",
                        "PASSENGERS_ADULT": "3", "GITHUB_REPOSITORY": "Me/ferry"})
     assert cfg.providers == ("alp", "ferizy")
-    assert [r.slug for r in cfg.routes["alp"]] == ["banyuwangi-ke-lombok"]
-    assert [r.label for r in cfg.routes["ferizy"]] == ["Tanjung Wangi → Peltra Lembar"]
+    [trip] = cfg.trips
+    assert trip.label == "Banyuwangi → Lombok" and trip.id == "banyuwangi-lombok"
+    assert [r.slug for r in trip.routes["alp"]] == ["banyuwangi-ke-lombok"]
+    assert [r.label for r in trip.routes["ferizy"]] == ["Tanjung Wangi → Peltra Lembar"]
     assert cfg.query.passengers.adult == 3
     assert cfg.window_days == 7
     assert cfg.pages_url == "https://me.github.io/ferry/"
@@ -55,3 +59,33 @@ def test_notify_type_explicit():
         load_config({**base, "NOTIFY_TYPE": "telegram"})
     with pytest.raises(ConfigError, match="WEBHOOK_HEADERS"):
         load_config({**base, "WEBHOOK_HEADERS": "nope"})
+
+
+def test_parse_trips():
+    assert parse_trips("Banyuwangi > Bali; Bali > Lombok") == [("Banyuwangi", "Bali"), ("Bali", "Lombok")]
+    assert parse_trips("Banyuwangi -> Bali\nbali to lombok;") == [("Banyuwangi", "Bali"), ("bali", "lombok")]
+    assert parse_trips("Padang Bai → Lembar") == [("Padang Bai", "Lembar")]
+    with pytest.raises(ConfigError, match="Origin > Destination"):
+        parse_trips("Bali, Lombok")
+
+
+def test_multiple_trips():
+    cfg = load_config({"TRIPS": "banyuwangi > bali; Bali > Lombok; Padang Bai > Lembar"})
+    assert [t.label for t in cfg.trips] == ["Banyuwangi → Bali", "Bali → Lombok", "Padang Bai → Lembar"]
+    assert cfg.providers == ("ferizy",)
+    # Padang Bai → Lembar is the same Ferizy route as Bali → Lombok: fetched once, for the first trip
+    pairs = cfg.provider_routes("ferizy")
+    assert [(t.id, r.label) for t, r in pairs] == [("banyuwangi-bali", "Tanjung Wangi → Celukan Bawang"),
+                                                   ("bali-lombok", "Padang Bai → Lembar")]
+    assert cfg.query.as_dict(cfg.trips)["trips"] == ["Banyuwangi → Bali", "Bali → Lombok", "Padang Bai → Lembar"]
+
+
+@pytest.mark.parametrize("env,match", [
+    ({"TRIPS": "Bali > Lombok; Bali > Atlantis"}, "Unknown location"),
+    ({"TRIPS": "Bali > Lombok; Bali > Makassar"}, "No provider sells Bali → Makassar"),
+    ({"TRIPS": "Bali > Lombok; bali > lombok"}, "listed twice"),
+    ({}, "Set TRIPS"),
+])
+def test_invalid_trips(env, match):
+    with pytest.raises(ConfigError, match=match):
+        load_config(env)

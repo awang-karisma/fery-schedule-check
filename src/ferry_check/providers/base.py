@@ -26,22 +26,46 @@ class Provider(ABC):
         self.config = config
         self.session = session
 
+    def setup(self):
+        """Per-run shared state (session, API client) passed to every ``fetch_route`` call."""
+        return None
+
     @abstractmethod
-    def fetch_schedules(self) -> tuple[str, list[Schedule]]:
-        """Return ``(route label, schedules inside the configured window)``."""
+    def fetch_route(self, ctx, trip, route) -> list[Schedule]:
+        """Schedules of one catalog route (any dates; the window is applied here)."""
 
     def in_window(self, dt: datetime) -> bool:
         return in_window(dt, self.config.now, self.config.window)
 
     def run(self) -> ProviderResult:
+        """Fetch every route. A failing route only affects its own trip."""
         result = ProviderResult(key=self.key, name=self.name, url=self.url, fetched_at=iso(self.config.now))
+        pairs = self.config.provider_routes(self.key)
+        result.route = ", ".join(r.label for _, r in pairs)
         try:
-            route, schedules = self.fetch_schedules()
-        except Exception as exc:  # report every failure as provider status, never crash the run
-            log.exception("%s failed", self.key)
-            result.status = "error"
-            result.error = f"{type(exc).__name__}: {exc}"[:500]
+            ctx = self.setup()
+        except Exception as exc:  # never crash the run: report it as provider status
+            log.exception("%s setup failed", self.key)
+            result.status, result.error = "error", _describe(exc)
             return result
-        result.route = route
-        result.schedules = sorted(schedules, key=lambda s: s.departure)
+        for trip, route in pairs:
+            try:
+                found = self.fetch_route(ctx, trip, route)
+            except Exception as exc:
+                log.exception("%s %s failed", self.key, route.label)
+                result.trip_errors[trip.id] = f"{route.label}: {_describe(exc)}"
+                continue
+            result.ok_trips.add(trip.id)
+            for s in found:
+                s.trip = trip.id
+            result.schedules += [s for s in found if self.in_window(datetime.fromisoformat(s.departure))]
+        result.schedules.sort(key=lambda s: s.departure)
+        if result.trip_errors:
+            result.error = "; ".join(result.trip_errors.values())[:500]
+            if not result.ok_trips:
+                result.status = "error"
         return result
+
+
+def _describe(exc: Exception) -> str:
+    return f"{type(exc).__name__}: {exc}"[:500]

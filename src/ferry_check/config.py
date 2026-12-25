@@ -4,11 +4,12 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from dataclasses import dataclass, field, replace
 from datetime import date, datetime, timedelta, timezone
 from typing import Mapping
 
-from ferry_check.catalog import Route, UnknownLocation, find_routes
+from ferry_check.catalog import Route, UnknownLocation, find_routes, resolve_location
 from ferry_check.matching import parse_vehicle_class
 
 WIB = timezone(timedelta(hours=7), "WIB")
@@ -65,19 +66,62 @@ class Passengers:
 
 
 @dataclass(frozen=True)
-class Query:
-    """What the user wants to travel with. Shared by all providers."""
+class Trip:
+    """One origin → destination leg and the provider routes that serve it."""
 
     origin: str
     destination: str
+    routes: dict[str, list[Route]]  # provider -> catalog routes
+
+    @property
+    def label(self) -> str:
+        return f"{self.origin} → {self.destination}"
+
+    @property
+    def id(self) -> str:
+        return re.sub(r"[^a-z0-9]+", "-", f"{self.origin} {self.destination}".lower()).strip("-")
+
+    def as_dict(self) -> dict:
+        return {
+            "id": self.id,
+            "label": self.label,
+            "origin": self.origin,
+            "destination": self.destination,
+            "routes": [{"provider": p, "label": r.label} for p, rs in self.routes.items() for r in rs],
+        }
+
+
+_TRIP_SEP = re.compile(r"\s*(?:→|->|>|\bto\b)\s*", re.IGNORECASE)
+
+
+def parse_trips(text: str) -> list[tuple[str, str]]:
+    """``"Banyuwangi > Bali; Bali > Lombok"`` → ``[("Banyuwangi", "Bali"), ("Bali", "Lombok")]``.
+
+    Trips are separated by ``;`` or new lines; origin and destination by ``>``, ``->``,
+    ``→`` or ``to``.
+    """
+    trips = []
+    for part in re.split(r"[;\n]+", text or ""):
+        if not part.strip():
+            continue
+        bits = _TRIP_SEP.split(part.strip())
+        if len(bits) != 2 or not all(b.strip() for b in bits):
+            raise ConfigError(f"Cannot read trip {part.strip()!r}. Write it as 'Origin > Destination'")
+        trips.append((bits[0].strip(), bits[1].strip()))
+    return trips
+
+
+@dataclass(frozen=True)
+class Query:
+    """Who travels: shared by every trip and provider."""
+
     passengers: Passengers
     vehicle_class: str = ""  # code from matching.VEHICLE_CLASSES, e.g. "IVA"; empty: foot passenger
     passenger_class: str = ""  # optional substring filter, e.g. "Eco" or "VIP"
 
-    def as_dict(self) -> dict:
+    def as_dict(self, trips: list[Trip] | None = None) -> dict:
         return {
-            "origin": self.origin,
-            "destination": self.destination,
+            "trips": [t.label for t in trips or []],
             "passengers": {
                 "adult": self.passengers.adult,
                 "child": self.passengers.child,
@@ -171,9 +215,9 @@ def _load_notify(env: Mapping[str, str]) -> NotifySettings:
 @dataclass(frozen=True)
 class Config:
     query: Query
-    providers: tuple[str, ...]  # providers that sell the route, in PROVIDERS order
+    providers: tuple[str, ...]  # providers serving at least one trip, in PROVIDERS order
     window_days: int
-    routes: dict[str, list[Route]]  # provider -> catalog routes between ORIGIN and DESTINATION
+    trips: list[Trip]
     ferizy: FerizySettings
     notify: NotifySettings
     notify_on_provider_error: bool = False
@@ -181,6 +225,16 @@ class Config:
     templates_dir: str = "templates/notify"
     timeout: float = 30.0
     now: datetime = field(default_factory=lambda: datetime.now(WIB))
+
+    def provider_routes(self, provider: str) -> list[tuple[Trip, Route]]:
+        """``(trip, route)`` pairs for one provider; a route shared by two trips counts once."""
+        seen, pairs = set(), []
+        for trip in self.trips:
+            for route in trip.routes.get(provider, []):
+                if route.route_id not in seen:
+                    seen.add(route.route_id)
+                    pairs.append((trip, route))
+        return pairs
 
     @property
     def window(self) -> tuple[date, date]:
@@ -191,11 +245,42 @@ class Config:
 KNOWN_PROVIDERS = ("alp", "ferizy")
 
 
+def load_trips(env: Mapping[str, str], providers: tuple[str, ...]) -> list[Trip]:
+    """Trips from ``TRIPS``, or the single ``ORIGIN`` / ``DESTINATION`` pair."""
+    raw = _str(env, "TRIPS")
+    if raw:
+        pairs = parse_trips(raw)
+    elif _str(env, "ORIGIN") and _str(env, "DESTINATION"):
+        pairs = [(_str(env, "ORIGIN"), _str(env, "DESTINATION"))]
+    else:
+        raise ConfigError("Set TRIPS (e.g. 'Banyuwangi > Bali; Bali > Lombok') or ORIGIN and DESTINATION")
+    trips, ids = [], set()
+    for origin, destination in pairs:
+        try:
+            found = find_routes(origin, destination)
+            canonical = (resolve_location(origin)[0], resolve_location(destination)[0])
+        except UnknownLocation as exc:
+            raise ConfigError(str(exc)) from exc
+        routes = {p: found[p] for p in providers if found.get(p)}
+        if not routes:
+            raise ConfigError(f"No provider sells {origin} → {destination} (checked: {', '.join(providers)})")
+        # a location name gets its canonical spelling; a port name is kept as typed
+        names = [c if _same(typed, c) else typed for typed, c in zip((origin, destination), canonical)]
+        trip = Trip(names[0], names[1], routes)
+        if trip.id in ids:
+            raise ConfigError(f"Trip {trip.label} is listed twice")
+        ids.add(trip.id)
+        trips.append(trip)
+    return trips
+
+
+def _same(typed: str, canonical: str) -> bool:
+    return typed.strip().lower() == canonical.strip().lower()
+
+
 def load_config(env: Mapping[str, str] | None = None) -> Config:
     env = os.environ if env is None else env
 
-    origin = _str(env, "ORIGIN")
-    destination = _str(env, "DESTINATION")
     passengers = Passengers(
         adult=_int(env, "PASSENGERS_ADULT", _int(env, "PASSENGERS", 1)),
         child=_int(env, "PASSENGERS_CHILD", 0),
@@ -208,27 +293,17 @@ def load_config(env: Mapping[str, str] | None = None) -> Config:
     except ValueError as exc:
         raise ConfigError(str(exc)) from exc
     query = Query(
-        origin=origin,
-        destination=destination,
         passengers=passengers,
         vehicle_class=vehicle_class,
         passenger_class=_str(env, "PASSENGER_CLASS"),
     )
 
-    if not origin or not destination:
-        raise ConfigError("ORIGIN and DESTINATION are required (see the location list in the README)")
     wanted = tuple(p.strip().lower() for p in _str(env, "PROVIDERS", ",".join(KNOWN_PROVIDERS)).split(",") if p.strip())
     unknown = set(wanted) - set(KNOWN_PROVIDERS)
     if unknown:
         raise ConfigError(f"Unknown PROVIDERS: {', '.join(sorted(unknown))}")
-    try:
-        found = find_routes(origin, destination)
-    except UnknownLocation as exc:
-        raise ConfigError(str(exc)) from exc
-    routes = {p: found.get(p, []) for p in wanted if found.get(p)}
-    if not routes:
-        raise ConfigError(f"No provider sells {origin} → {destination} (checked: {', '.join(wanted)})")
-    providers = tuple(routes)
+    trips = load_trips(env, wanted)
+    providers = tuple(p for p in wanted if any(t.routes.get(p) for t in trips))
 
     ferizy = FerizySettings(
         email=_str(env, "FERIZY_EMAIL"),
@@ -252,7 +327,7 @@ def load_config(env: Mapping[str, str] | None = None) -> Config:
         query=query,
         providers=providers,
         window_days=window_days,
-        routes=routes,
+        trips=trips,
         ferizy=ferizy,
         notify=notify,
         notify_on_provider_error=_bool(env, "NOTIFY_ON_PROVIDER_ERROR", False),

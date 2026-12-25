@@ -156,15 +156,12 @@ class AlpProvider(Provider):
     name = "ALP (alp.co.id)"
     url = BASE + "/"
 
-    def fetch_schedules(self):
-        session = self.session or new_session(self.config.timeout)
-        labels, schedules = [], []
-        for route in self.config.routes.get(self.key, []):
-            path = f"/lintasan/{route.slug}-{route.route_id}"
-            self.url = BASE + path
-            r = session.get(self.url)
-            check(r, f"ALP {path}")
-            label, found = parse_route_page(r.text, self.config.query, self.url)
-            labels.append(label)
-            schedules += [s for s in found if self.in_window(datetime.fromisoformat(s.departure))]
-        return ", ".join(labels), schedules
+    def setup(self):
+        return self.session or new_session(self.config.timeout)
+
+    def fetch_route(self, session, trip, route):
+        path = f"/lintasan/{route.slug}-{route.route_id}"
+        url = BASE + path
+        r = session.get(url)
+        check(r, f"ALP {path}")
+        return parse_route_page(r.text, self.config.query, url)[1]

@@ -37,7 +37,8 @@ jobs:
         id: run
         run: python -m ferry_check run --data-dir data --site-dir _site
         env:
-          # Trip (see README for valid values)
+          # Trips (see README for valid values)
+          TRIPS: ${{ secrets.TRIPS }}
           ORIGIN: ${{ secrets.ORIGIN }}
           DESTINATION: ${{ secrets.DESTINATION }}
           PASSENGERS_ADULT: ${{ secrets.PASSENGERS_ADULT }}

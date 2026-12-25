@@ -22,11 +22,11 @@ class FakeNotifier:
         return True
 
 
-def sched(sid, dep, available=True, provider="alp", quota=None, price=100):
+def sched(sid, dep, available=True, provider="alp", quota=None, price=100, trip=None):
     status = "Tersedia" if available else "Habis"
     return Schedule(id=sid, provider=provider, route="A ke B", departure=dep, departure_text=dep[:16],
                     ship="KM X", classes=[TicketClass("Gol IV A", status, available, price, quota, True)],
-                    match_available=available)
+                    match_available=available, trip=trip)
 
 
 def result(key, schedules, ok=True):
@@ -35,6 +35,13 @@ def result(key, schedules, ok=True):
 
 
 def run(cfg, store, results):
+    """Fill what a real provider sets: each schedule's trip and the trips fetched successfully."""
+    for r in results:
+        pairs = cfg.provider_routes(r.key)
+        for sc in r.schedules:
+            sc.trip = sc.trip or pairs[0][0].id
+        if r.ok and not r.ok_trips:
+            r.ok_trips = {t.id for t, _ in pairs}
     n = FakeNotifier()
     out = run_check(cfg, store, n, results=results)
     return out, n
@@ -99,3 +106,50 @@ def test_removal_is_a_difference(tmp_path, make_config):
     run(cfg, store, [result("alp", [sched("alp:1", "2026-12-27T10:00:00+07:00")])])
     out, n = run(cfg, store, [result("alp", [])])
     assert [s.id for s in out.diff.removed] == ["alp:1"] and len(n.sent) == 1
+
+
+def test_one_notification_per_changed_trip(tmp_path, make_config):
+    store = DataStore(tmp_path)
+    cfg = make_config(TRIPS="Banyuwangi > Bali; Bali > Lombok", PROVIDERS="ferizy")
+    a = sched("f:1", "2026-12-26T10:00:00+07:00", provider="ferizy", trip="banyuwangi-bali")
+    b = sched("f:2", "2026-12-26T12:00:00+08:00", provider="ferizy", trip="bali-lombok")
+    out, n = run(cfg, store, [result("ferizy", [a, b])])
+    assert sorted(t for t, _ in n.sent) == ["🎫 Tickets available: Bali → Lombok",
+                                           "🎫 Tickets available: Banyuwangi → Bali"]
+    assert [t["id"] for t in out.snapshot["trips"]] == ["banyuwangi-bali", "bali-lombok"]
+    changes = (tmp_path / "changes.json").read_text()
+    assert '"trip": "bali-lombok"' in changes and "Banyuwangi → Bali: FERIZY 1 new" in changes
+
+    b2 = sched("f:2", "2026-12-26T12:00:00+08:00", provider="ferizy", trip="bali-lombok", available=False)
+    out, n = run(cfg, store, [result("ferizy", [a, b2])])
+    assert [t for t, _ in n.sent] == ["⛴️ Schedule changed: Bali → Lombok"]
+
+
+def test_dropping_a_trip_is_not_a_removal(tmp_path, make_config):
+    store = DataStore(tmp_path)
+    a = sched("f:1", "2026-12-26T10:00:00+07:00", provider="ferizy", trip="banyuwangi-bali")
+    b = sched("f:2", "2026-12-26T12:00:00+08:00", provider="ferizy", trip="bali-lombok")
+    run(make_config(TRIPS="Banyuwangi > Bali; Bali > Lombok", PROVIDERS="ferizy"), store, [result("ferizy", [a, b])])
+    out, n = run(make_config(TRIPS="Bali > Lombok", PROVIDERS="ferizy"), store, [result("ferizy", [b])])
+    assert out.diff.empty and n.sent == []
+    assert [s["id"] for s in out.snapshot["schedules"]] == ["f:2"]
+
+
+def test_one_failing_trip_does_not_affect_the_other(tmp_path, make_config):
+    store = DataStore(tmp_path)
+    cfg = make_config(TRIPS="Banyuwangi > Bali; Bali > Lombok", PROVIDERS="ferizy")
+    a = sched("f:1", "2026-12-26T10:00:00+07:00", provider="ferizy", trip="banyuwangi-bali")
+    b = sched("f:2", "2026-12-26T12:00:00+08:00", provider="ferizy", trip="bali-lombok")
+    run(cfg, store, [result("ferizy", [a, b])])
+
+    partial = result("ferizy", [sched("f:2", "2026-12-26T12:00:00+08:00", provider="ferizy",
+                                      trip="bali-lombok", available=False)])
+    partial.ok_trips = {"bali-lombok"}
+    partial.trip_errors = {"banyuwangi-bali": "Tanjung Wangi → Celukan Bawang: no IVA"}
+    out, n = run(cfg, store, [partial])
+    assert [t for t, _ in n.sent] == ["⛴️ Schedule changed: Bali → Lombok"]  # no false "removed" for the other
+    by_id = {s["id"]: s for s in out.snapshot["schedules"]}
+    assert by_id["f:1"]["stale"] is True and by_id["f:2"]["stale"] is False
+    trips = {t["id"]: t for t in out.snapshot["trips"]}
+    assert trips["banyuwangi-bali"]["errors"] == {"ferizy": "Tanjung Wangi → Celukan Bawang: no IVA"}
+    assert trips["bali-lombok"]["errors"] == {}

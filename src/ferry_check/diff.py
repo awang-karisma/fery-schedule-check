@@ -37,6 +37,17 @@ class Diff:
     def empty(self) -> bool:
         return not (self.added or self.removed or self.changed)
 
+    def by_trip(self, default: str | None = None) -> dict[str | None, "Diff"]:
+        """Split per trip id (schedules from old data without one go to ``default``)."""
+        parts: dict[str | None, Diff] = {}
+        for s in self.added:
+            parts.setdefault(s.trip or default, Diff()).added.append(s)
+        for s in self.removed:
+            parts.setdefault(s.trip or default, Diff()).removed.append(s)
+        for c in self.changed:
+            parts.setdefault(c.schedule.trip or default, Diff()).changed.append(c)
+        return parts
+
 
 def _relevant(classes: list[TicketClass]) -> list[TicketClass]:
     matching = [c for c in classes if c.matches]
@@ -80,16 +91,16 @@ def compare_schedule(old: Schedule, new: Schedule) -> list[str]:
 def diff_schedules(
     previous: list[Schedule],
     current: list[Schedule],
-    providers: set[str],
+    scopes: set[tuple[str, str | None]],
     now: datetime,
     window: tuple[date, date],
 ) -> Diff:
-    """Diff the schedules of ``providers`` (those fetched successfully this run)."""
+    """Diff the ``(provider, trip)`` scopes fetched successfully this run; others are left alone."""
     def live(s: Schedule) -> bool:
         return in_window(datetime.fromisoformat(s.departure), now, window)
 
-    old = {s.id: s for s in previous if s.provider in providers and live(s)}
-    new = {s.id: s for s in current if s.provider in providers}
+    old = {s.id: s for s in previous if (s.provider, s.trip) in scopes and live(s)}
+    new = {s.id: s for s in current if (s.provider, s.trip) in scopes}
     result = Diff()
     for sid, s in new.items():
         if sid not in old:

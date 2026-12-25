@@ -80,16 +80,10 @@ class FerizyProvider(Provider):
     name = "Ferizy (trip.ferizy.com)"
     url = BOOKING_URL
 
-    def fetch_schedules(self):
-        cfg = self.config.ferizy
-        api = FerizyApi(self.session, self.config.timeout, cfg.request_delay)
-        labels, schedules = [], []
-        for route in self.config.routes.get(self.key, []):
-            labels.append(route.label)
-            schedules += self._route_schedules(api, route)
-        return ", ".join(labels), schedules
+    def setup(self):
+        return FerizyApi(self.session, self.config.timeout, self.config.ferizy.request_delay)
 
-    def _route_schedules(self, api: FerizyApi, route) -> list[Schedule]:
+    def fetch_route(self, api: FerizyApi, trip, route) -> list[Schedule]:
         cfg = self.config.ferizy
         tz = zone_for_province(route.origin_province)
         slots = []
@@ -133,6 +127,7 @@ class FerizyProvider(Provider):
                     booking_url=BOOKING_URL,
                     classes=classes,
                     match_available=ok,
+                    trip=trip.id,
                 )
             )
         return schedules

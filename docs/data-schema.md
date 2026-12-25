@@ -11,10 +11,17 @@ The `data` branch holds only scraped data. The GitHub Pages site reads these fil
                 "url": "https://github.com/<owner>/<repo>/actions/runs/<id>" },
   "window": { "from": "2026-12-25", "to": "2026-12-31", "days": 7 },
   "query": {
-    "origin": "Banyuwangi", "destination": "Lombok",
+    "trips": ["Banyuwangi → Bali", "Bali → Lombok"],
     "passengers": { "adult": 2, "child": 0, "infant": 0 },
     "vehicle_class": "IVA", "passenger_class": null
   },
+  "trips": [
+    { "id": "banyuwangi-bali", "label": "Banyuwangi → Bali", "origin": "Banyuwangi", "destination": "Bali",
+      "routes": [ { "provider": "ferizy", "label": "Tanjung Wangi → Celukan Bawang" } ],
+      "errors": { "ferizy": "Tanjung Wangi → Celukan Bawang: ProviderError: Vehicle class 'IVA' not on this Ferizy route…" } },
+    { "id": "bali-lombok", "label": "Bali → Lombok", "origin": "Bali", "destination": "Lombok",
+      "routes": [ { "provider": "ferizy", "label": "Padang Bai → Lembar" } ], "errors": {} }
+  ],
   "providers": {
     "alp":    { "name": "ALP (alp.co.id)", "status": "ok", "error": null,
                 "fetched_at": "2026-12-25T15:00:00+07:00", "last_success_at": "2026-12-25T15:00:00+07:00", "last_changed_at": "2026-12-25T15:00:00+07:00",
@@ -43,7 +50,8 @@ The `data` branch holds only scraped data. The GitHub Pages site reads these fil
         { "name": "Gol IV A: Sedan, Jeep dan sejenisnya", "status": "Tersedia",
           "available": true, "price": 1341000, "quota": null, "matches": true }
       ],
-      "match_available": true
+      "match_available": true,
+      "trip": "banyuwangi-lombok"
     }
   ],
   "pages_note": null
@@ -60,7 +68,10 @@ The `data` branch holds only scraped data. The GitHub Pages site reads these fil
 - `last_success_at`: last successful fetch of that provider. `last_changed_at`: last time
   that provider's data (quotas included) differed from the stored copy.
 - `last_run` is the run that last wrote data. Runs that find no data change write and deploy nothing.
-- `providers[*].status` is `"ok"` or `"error"`. On error, that provider's previous
+- `trips` lists the configured trips in order. Every schedule has `trip` (a trip `id`).
+  `trips[*].errors` maps provider → error for routes of that trip that failed this run.
+- `providers[*].status` is `"ok"` when at least one route worked (`error` may still describe
+  failed trips), or `"error"` when all failed. On error, that provider's previous
   schedules are kept with `"stale": true`.
 - `classes[*].quota` is a number when the provider reports it (Ferizy), else `null`.
 - `classes[*].matches` is true when the class matches the configured vehicle or passenger class.

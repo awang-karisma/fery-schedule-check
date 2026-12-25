@@ -28,7 +28,7 @@
     lastSuccess: null,
     loading: false,
     showAllChanges: false,
-    filters: { provider: 'all', match: false }
+    filters: { provider: 'all', match: false, trip: 'all' }
   };
 
   var $ = function (id) { return document.getElementById(id); };
@@ -170,9 +170,12 @@
     if (!/^[a-z0-9_-]+$/i.test(prov)) prov = 'all';
     state.filters.provider = prov;
     state.filters.match = hp.get('match') === '1';
+    var trip = hp.get('trip') || 'all';
+    state.filters.trip = /^[a-z0-9_.-]+$/i.test(trip) ? trip : 'all';
   }
   function writeHash() {
     var hp = new URLSearchParams();
+    if (state.filters.trip !== 'all') hp.set('trip', state.filters.trip);
     if (state.filters.provider !== 'all') hp.set('provider', state.filters.provider);
     if (state.filters.match) hp.set('match', '1');
     var str = hp.toString();
@@ -229,17 +232,84 @@
     });
   }
 
+  /* ---------- trips ---------- */
+  var DEFAULT_TRIP = '_default';
+  var OTHER_TRIP = '_other';
+
+  // Trips in configured order. Old snapshots without `trips` become a single trip
+  // built from query.origin/destination that holds every schedule.
+  function getTrips() {
+    var d = state.data;
+    if (!d) return [];
+    var list = [];
+    if (Array.isArray(d.trips) && d.trips.length) {
+      d.trips.forEach(function (t) {
+        if (t && t.id != null) list.push({ id: String(t.id), label: t.label || (t.origin || '?') + ' → ' + (t.destination || '?'),
+          routes: Array.isArray(t.routes) ? t.routes.filter(Boolean) : [],
+          errors: t.errors && typeof t.errors === 'object' ? t.errors : {} });
+      });
+      // Schedules pointing at an unknown trip id still get shown somewhere.
+      var known = {};
+      list.forEach(function (t) { known[t.id] = true; });
+      var orphan = (d.schedules || []).some(function (s) { return !known[String(s.trip)]; });
+      if (orphan) list.push({ id: OTHER_TRIP, label: 'Other departures', routes: [], errors: {} });
+      return list;
+    }
+    var q = d.query || {};
+    var provs = d.providers || {};
+    var routes = Object.keys(provs).filter(function (k) { return provs[k] && provs[k].route; })
+      .map(function (k) { return { provider: k, label: provs[k].route }; });
+    return [{ id: DEFAULT_TRIP, label: q.origin || q.destination ? (q.origin || '?') + ' → ' + (q.destination || '?') : 'All departures',
+      routes: routes, errors: {}, legacy: true }];
+  }
+  function tripOf(s, trips) {
+    if (trips.length === 1 && trips[0].legacy) return DEFAULT_TRIP;
+    var id = String(s.trip);
+    for (var i = 0; i < trips.length; i++) if (trips[i].id === id && id !== OTHER_TRIP) return id;
+    return OTHER_TRIP;
+  }
+  function tripLabel(id) {
+    var trips = getTrips();
+    for (var i = 0; i < trips.length; i++) if (trips[i].id === String(id)) return trips[i].label;
+    return id ? String(id) : '';
+  }
+  // Providers with a non-empty error for this trip, honouring the provider filter.
+  function tripErrorKeys(trip) {
+    var f = state.filters.provider;
+    return Object.keys(trip.errors || {}).filter(function (k) {
+      return trip.errors[k] != null && trip.errors[k] !== '' && (f === 'all' || f === k);
+    });
+  }
+  function tripErrorsBox(trip) {
+    var keys = tripErrorKeys(trip);
+    if (!keys.length) return null;
+    return h('div', { class: 'trip-errors', role: 'note' },
+      keys.map(function (k) {
+        return h('p', null,
+          h('span', { class: 'badge provider-' + k, text: shortName(k) }), ' ',
+          h('strong', { text: 'could not be checked for this trip. ' }),
+          h('span', { class: 'trip-error-msg', text: String(trip.errors[k]) }),
+          ' ', h('span', { class: 'muted', text: 'Its ' + shortName(k) + ' schedules may be stale.' }));
+      }));
+  }
+  function routesText(trip) {
+    return trip.routes.map(function (r) { return shortName(r.provider) + ': ' + (r.label || '?'); }).join(' · ');
+  }
+
   /* ---------- rendering: header ---------- */
   function renderHeader() {
     var d = state.data;
     $('sample-banner').hidden = !IS_SAMPLE;
     if (!d) return;
     var q = d.query || {};
-    var title = (q.origin || '?') + ' → ' + (q.destination || '?');
+    var trips = getTrips().filter(function (t) { return t.id !== OTHER_TRIP; });
+    var title = trips.length === 1 ? trips[0].label : 'Ferry availability: ' + plural(trips.length, 'trip');
     $('route-title').textContent = title;
-    document.title = title + ' · Ferry availability';
+    document.title = trips.length === 1 ? title + ' · Ferry availability' : title;
 
     var bits = [];
+    var tripNames = Array.isArray(q.trips) && q.trips.length ? q.trips : trips.map(function (t) { return t.label; });
+    if (trips.length > 1 || (Array.isArray(q.trips) && q.trips.length > 1)) bits.push('Trips: ' + tripNames.join(', '));
     var pax = q.passengers || {};
     var paxParts = [];
     if (pax.adult) paxParts.push(plural(pax.adult, 'adult'));
@@ -248,6 +318,7 @@
     bits.push(paxParts.length ? paxParts.join(', ') : 'no passengers');
     if (q.vehicle_class) bits.push('vehicle class ' + q.vehicle_class);
     else bits.push('no vehicle');
+    if (q.passenger_class) bits.push('passenger class ' + q.passenger_class);
     var summary = $('query-summary');
     clear(summary);
     append(summary, bits.join(' · '));
@@ -321,15 +392,18 @@
     Object.keys(d.providers).forEach(function (key) {
       var p = d.providers[key] || {};
       var ok = p.status === 'ok';
+      // status "ok" with an error = some trips failed, others worked (amber, not red).
+      var partial = ok && p.error != null && p.error !== '';
       var url = safeUrl(p.url);
-      var li = h('li', { class: 'provider-chip ' + (ok ? 'is-ok' : 'is-error') },
+      var li = h('li', { class: 'provider-chip ' + (!ok ? 'is-error' : partial ? 'is-warn' : 'is-ok') },
         h('span', { class: 'badge provider-' + key, text: shortName(key) }),
         h('span', { class: 'status-word' },
           h('span', { class: 'dot', 'aria-hidden': 'true' }),
-          ok ? 'OK' : 'Error'),
+          !ok ? 'Error' : partial ? 'OK, some trips failed' : 'OK'),
         url ? h('a', { href: url, target: '_blank', rel: 'noopener noreferrer' }, p.name || shortName(key)) : (p.name || shortName(key)),
         p.route ? h('span', { class: 'muted', text: p.route }) : null,
         !ok ? h('span', { class: 'provider-error', text: p.error || 'Unknown error' }) : null,
+        partial ? h('span', { class: 'provider-warning', text: String(p.error) }) : null,
         // Fields absent from older snapshots are left out; null means "never".
         h('dl', { class: 'provider-times' },
           h('div', null, h('dt', { text: 'Checked:' }), h('dd', null, timeWithRel(p.fetched_at))),
@@ -340,7 +414,8 @@
                 text: p.last_success_at != null ? ageText(p.last_success_at) : ' No successful fetch on record.' }) : null)) : null,
           'last_changed_at' in p ? h('div', { title: 'Last time this source\'s data changed, quota changes included' }, h('dt', { text: 'Last change:' }), h('dd', null, timeWithRel(p.last_changed_at))) : null
         ),
-        !ok ? h('span', { class: 'muted', text: 'Showing last known schedules, marked stale.' }) : null
+        !ok ? h('span', { class: 'muted', text: 'Showing last known schedules, marked stale.' }) : null,
+        partial ? h('span', { class: 'muted', text: 'Affected trips show a warning; their schedules from this provider may be stale.' }) : null
       );
       ul.appendChild(li);
     });
@@ -369,22 +444,39 @@
   }
 
   /* ---------- rendering: filters ---------- */
-  function renderFilterControls() {
-    var wrap = $('provider-options');
-    var keys = ['all'].concat(providerKeys());
-    if (keys.indexOf(state.filters.provider) < 0) state.filters.provider = 'all';
-    var existing = Array.prototype.map.call(wrap.querySelectorAll('input[name=provider]'), function (i) { return i.value; });
-    // Rebuild only when the provider set changes, so keyboard focus is kept.
-    if (existing.join(',') !== keys.join(',')) {
+  // Keep a radio group in sync; rebuild only when its options change, so keyboard focus is kept.
+  function syncRadios(wrap, name, options, current) {
+    var sel = 'input[name=' + name + ']';
+    var existing = Array.prototype.map.call(wrap.querySelectorAll(sel), function (i) { return i.value + '=' + i.getAttribute('data-label'); });
+    var wanted = options.map(function (o) { return o.value + '=' + o.label; });
+    if (existing.join('|') !== wanted.join('|')) {
       clear(wrap);
-      keys.forEach(function (k) {
-        wrap.appendChild(h('label', null, h('input', { type: 'radio', name: 'provider', value: k }), ' ',
-          h('span', { text: k === 'all' ? 'All' : shortName(k) })));
+      options.forEach(function (o) {
+        wrap.appendChild(h('label', null, h('input', { type: 'radio', name: name, value: o.value, 'data-label': o.label }), ' ',
+          h('span', { text: o.label })));
       });
     }
-    Array.prototype.forEach.call(wrap.querySelectorAll('input[name=provider]'), function (i) {
-      i.checked = i.value === state.filters.provider;
-    });
+    Array.prototype.forEach.call(wrap.querySelectorAll(sel), function (i) { i.checked = i.value === current; });
+  }
+
+  function renderFilterControls() {
+    var keys = ['all'].concat(providerKeys());
+    if (keys.indexOf(state.filters.provider) < 0) state.filters.provider = 'all';
+    syncRadios($('provider-options'), 'provider',
+      keys.map(function (k) { return { value: k, label: k === 'all' ? 'All' : shortName(k) }; }), state.filters.provider);
+
+    var trips = getTrips();
+    var fs = $('trip-filter');
+    if (state.data) {
+      var ids = trips.map(function (t) { return t.id; });
+      if (state.filters.trip !== 'all' && ids.indexOf(state.filters.trip) < 0) { state.filters.trip = 'all'; writeHash(); }
+    }
+    fs.hidden = trips.length < 2;
+    if (trips.length >= 2) {
+      syncRadios($('trip-options'), 'trip',
+        [{ value: 'all', label: 'All trips' }].concat(trips.map(function (t) { return { value: t.id, label: t.label }; })),
+        state.filters.trip);
+    }
     $('only-match').checked = state.filters.match;
   }
 
@@ -428,10 +520,50 @@
         state.schedulesError ? 'No schedule data available yet. ' + state.schedulesError : 'Loading schedules…'));
       return;
     }
+    var trips = getTrips();
+    var byTrip = {};
+    sortedSchedules().forEach(function (s) {
+      var id = tripOf(s, trips);
+      (byTrip[id] = byTrip[id] || []).push(s);
+    });
+    var selected = state.filters.trip;
+    var shownTrips = trips.length === 1 ? trips
+      : trips.filter(function (t) { return selected === 'all' || t.id === selected; });
+    if (!shownTrips.length) {
+      root.appendChild(h('p', { class: 'empty', text: 'No trips configured.' }));
+      return;
+    }
+    if (shownTrips.length === 1) {
+      // One trip: show it directly, with its provider routes as a subtitle.
+      var t = shownTrips[0];
+      if (t.routes.length || trips.length > 1) {
+        root.appendChild(h('p', { class: 'trip-routes' },
+          trips.length > 1 ? h('strong', { text: t.label + ' ' }) : null,
+          t.routes.length ? h('span', { class: 'muted', text: routesText(t) }) : null));
+      }
+      append(root, tripErrorsBox(t));
+      renderTripDays(root, t, byTrip[t.id] || [], 'h3');
+      return;
+    }
+    shownTrips.forEach(function (t) {
+      var list = byTrip[t.id] || [];
+      var headId = 'trip-' + t.id;
+      var nMatch = list.filter(function (s) { return s.match_available === true; }).length;
+      var sec = h('section', { class: 'trip', 'aria-labelledby': headId },
+        h('h3', { id: headId, class: 'trip-head' },
+          h('span', { text: t.label }),
+          h('span', { class: 'trip-meta', text: plural(list.length, 'departure') + ' · ' + nMatch + ' matching & available' })),
+        t.routes.length ? h('p', { class: 'trip-routes muted', text: routesText(t) }) : null,
+        tripErrorsBox(t));
+      renderTripDays(sec, t, list, 'h4');
+      root.appendChild(sec);
+    });
+  }
+
+  function renderTripDays(root, trip, schedules, headTag) {
     var f = state.filters;
-    var all = sortedSchedules();
     var byDay = {};
-    all.forEach(function (s) {
+    schedules.forEach(function (s) {
       var k = dayKey(s);
       (byDay[k] = byDay[k] || []).push(s);
     });
@@ -439,10 +571,23 @@
     Object.keys(byDay).forEach(function (k) { if (days.indexOf(k) < 0) days.push(k); });
     days.sort();
 
+    // A provider filter for a provider that does not serve this trip: say so once.
+    // Legacy single trip covers every provider; its routes are display-only.
+    var tripProviders = trip.legacy ? [] : trip.routes.map(function (r) { return r.provider; });
+    if (f.provider !== 'all' && tripProviders.length && tripProviders.indexOf(f.provider) < 0 &&
+        !schedules.some(function (s) { return s.provider === f.provider; })) {
+      root.appendChild(h('p', { class: 'empty', text: 'No ' + shortName(f.provider) + ' route is configured for this trip.' }));
+      return;
+    }
+
     var providers = (state.data && state.data.providers) || {};
+    // "Could not be checked" only when this trip has an error for the provider,
+    // or the provider failed entirely (and serves this trip).
     var erroredProviders = Object.keys(providers).filter(function (k) {
-      return providers[k] && providers[k].status !== 'ok' && (f.provider === 'all' || f.provider === k);
+      return providers[k] && providers[k].status !== 'ok' && (f.provider === 'all' || f.provider === k) &&
+        (!tripProviders.length || tripProviders.indexOf(k) >= 0);
     });
+    tripErrorKeys(trip).forEach(function (k) { if (erroredProviders.indexOf(k) < 0) erroredProviders.push(k); });
     var today = todayInJakarta();
 
     days.forEach(function (day) {
@@ -451,14 +596,14 @@
       var shown = forProvider.filter(function (s) { return !f.match || s.match_available === true; });
       var nMatch = forProvider.filter(function (s) { return s.match_available === true; }).length;
 
-      var headId = 'day-' + day;
+      var headId = 'day-' + trip.id + '-' + day;
       var headBits = [h('span', { class: 'day-name', text: dayLabel(day) })];
       if (day === today) headBits.push(h('span', { class: 'tag tag-today', text: 'Today' }));
       var meta = forProvider.length
         ? plural(forProvider.length, 'departure') + ' · ' + nMatch + ' matching & available'
         : 'no departures';
       var section = h('section', { class: 'day' + (forProvider.length ? '' : ' day-empty') + (nMatch ? ' day-has-match' : ''), 'aria-labelledby': headId },
-        h('h3', { id: headId, class: 'day-head' }, headBits, h('span', { class: 'day-meta', text: meta }))
+        h(headTag, { id: headId, class: 'day-head' }, headBits, h('span', { class: 'day-meta', text: meta }))
       );
 
       if (!forProvider.length) {
@@ -599,7 +744,9 @@
       h('h4', { text: label + ' (' + items.length + ')' }),
       h('ul', null, items.map(function (it) {
         it = it || {};
+        var tl = it.trip != null && !(getTrips()[0] || {}).legacy ? tripLabel(it.trip) : '';
         return h('li', null,
+          tl ? [h('span', { class: 'tag tag-trip', text: tl }), ' '] : null,
           h('span', { class: 'badge provider-' + it.provider, text: shortName(it.provider || '?') }), ' ',
           it.provider === 'ferizy' ? h('span', { class: 'muted', text: 'check-in ' }) : null,
           h('time', { datetime: it.departure || null, text: formatIsoWall(it.departure, true) }), ' ',
@@ -631,6 +778,7 @@
     $('filters').addEventListener('change', function (e) {
       var t = e.target;
       if (t.name === 'provider') setFilters({ provider: t.value });
+      else if (t.name === 'trip') setFilters({ trip: t.value });
       else if (t.id === 'only-match') setFilters({ match: t.checked });
     });
     window.addEventListener('hashchange', function () {

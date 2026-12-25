@@ -11,15 +11,62 @@
     "days": 7
   },
   "query": {
-    "origin": "Banyuwangi",
-    "destination": "Lombok",
+    "trips": [
+      "Banyuwangi → Bali",
+      "Bali → Lombok",
+      "Banyuwangi → Lombok"
+    ],
     "passengers": {
       "adult": 2,
       "child": 0,
       "infant": 0
     },
-    "vehicle_class": "IV A"
+    "vehicle_class": "IVA",
+    "passenger_class": null
   },
+  "trips": [
+    {
+      "id": "banyuwangi-bali",
+      "label": "Banyuwangi → Bali",
+      "origin": "Banyuwangi",
+      "destination": "Bali",
+      "routes": [
+        {
+          "provider": "ferizy",
+          "label": "Tanjung Wangi → Celukan Bawang"
+        }
+      ],
+      "errors": {
+        "ferizy": "Tanjung Wangi → Celukan Bawang: ProviderError: Vehicle class 'IVA' not on this Ferizy route. Available: GOL V B (Golongan V - Barang)"
+      }
+    },
+    {
+      "id": "bali-lombok",
+      "label": "Bali → Lombok",
+      "origin": "Bali",
+      "destination": "Lombok",
+      "routes": [
+        {
+          "provider": "ferizy",
+          "label": "Padang Bai → Lembar"
+        }
+      ],
+      "errors": {}
+    },
+    {
+      "id": "banyuwangi-lombok",
+      "label": "Banyuwangi → Lombok",
+      "origin": "Banyuwangi",
+      "destination": "Lombok",
+      "routes": [
+        {
+          "provider": "alp",
+          "label": "Banyuwangi ke Lombok"
+        }
+      ],
+      "errors": {}
+    }
+  ],
   "pages_note": "Sample data for local development: not real availability.",
   "providers": {
     "alp": {
@@ -34,21 +81,22 @@
     },
     "ferizy": {
       "name": "Ferizy (trip.ferizy.com)",
-      "status": "error",
-      "error": "HTTP 500 from api-gateway (blocked by WAF?)",
+      "status": "ok",
+      "error": "Tanjung Wangi → Celukan Bawang: ProviderError: Vehicle class 'IVA' not on this Ferizy route. Available: GOL V B (Golongan V - Barang)",
       "fetched_at": "2026-12-25T15:00:12+07:00",
       "route": null,
       "url": "https://trip.ferizy.com/",
-      "last_success_at": "2026-12-25T14:20:05+07:00",
+      "last_success_at": "2026-12-25T15:00:12+07:00",
       "last_changed_at": "2026-12-25T14:20:05+07:00"
     }
   },
   "schedules": [
     {
-      "id": "ferizy:TWL-20261225-0800",
+      "id": "ferizy:PDB-LMB-20261225-0800",
       "provider": "ferizy",
-      "route": "Tanjung Wangi - Lembar",
-      "origin_port": "Tanjung Wangi",
+      "trip": "bali-lombok",
+      "route": "Padang Bai - Lembar",
+      "origin_port": "Padang Bai",
       "destination_port": "Lembar",
       "ship": null,
       "departure": "2026-12-25T08:00:00+07:00",
@@ -56,10 +104,10 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "classes": [
         {
-          "name": "Golongan IV A (Mobil Penumpang)",
+          "name": "Golongan IVA (Mobil Penumpang)",
           "status": "Tersedia",
           "available": true,
           "price": 1353500,
@@ -80,6 +128,7 @@
     {
       "id": "alp:01mabcrshhjs5b4cczzr4389t4",
       "provider": "alp",
+      "trip": "banyuwangi-lombok",
       "route": "Banyuwangi ke Lombok",
       "origin_port": "Tanjung Wangi",
       "destination_port": "Gili Mas",
@@ -167,10 +216,11 @@
       "match_available": true
     },
     {
-      "id": "ferizy:TWL-20261225-1400",
+      "id": "ferizy:PDB-LMB-20261225-1400",
       "provider": "ferizy",
-      "route": "Tanjung Wangi - Lembar",
-      "origin_port": "Tanjung Wangi",
+      "trip": "bali-lombok",
+      "route": "Padang Bai - Lembar",
+      "origin_port": "Padang Bai",
       "destination_port": "Lembar",
       "ship": null,
       "departure": "2026-12-25T14:00:00+07:00",
@@ -178,10 +228,10 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "classes": [
         {
-          "name": "Golongan IV A (Mobil Penumpang)",
+          "name": "Golongan IVA (Mobil Penumpang)",
           "status": "Kuota tidak tersedia",
           "available": false,
           "price": null,
@@ -194,6 +244,7 @@
     {
       "id": "alp:01mabcrt2k9w3q7v0d1yb6xe5n",
       "provider": "alp",
+      "trip": "banyuwangi-lombok",
       "route": "Banyuwangi ke Lombok",
       "origin_port": "Tanjung Wangi",
       "destination_port": "Gili Mas",
@@ -281,10 +332,11 @@
       "match_available": false
     },
     {
-      "id": "ferizy:TWL-20261226-0800",
+      "id": "ferizy:PDB-LMB-20261226-0800",
       "provider": "ferizy",
-      "route": "Tanjung Wangi - Lembar",
-      "origin_port": "Tanjung Wangi",
+      "trip": "bali-lombok",
+      "route": "Padang Bai - Lembar",
+      "origin_port": "Padang Bai",
       "destination_port": "Lembar",
       "ship": null,
       "departure": "2026-12-26T08:00:00+07:00",
@@ -292,10 +344,10 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "classes": [
         {
-          "name": "Golongan IV A (Mobil Penumpang)",
+          "name": "Golongan IVA (Mobil Penumpang)",
           "status": "Tersedia",
           "available": true,
           "price": 1353500,
@@ -316,6 +368,7 @@
     {
       "id": "alp:01mabd0a7hc2m8r4tq6p1wz3yk",
       "provider": "alp",
+      "trip": "banyuwangi-lombok",
       "route": "Banyuwangi ke Lombok",
       "origin_port": "Tanjung Wangi",
       "destination_port": "Gili Mas",
@@ -403,8 +456,103 @@
       "match_available": true
     },
     {
+      "id": "ferizy:PDB-LMB-20261226-1200",
+      "provider": "ferizy",
+      "trip": "bali-lombok",
+      "route": "Padang Bai - Lembar",
+      "origin_port": "Padang Bai",
+      "destination_port": "Lembar",
+      "ship": null,
+      "departure": "2026-12-26T12:00:00+07:00",
+      "departure_text": "26 Des 2026 12:00 WIB",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://trip.ferizy.com/",
+      "stale": false,
+      "classes": [
+        {
+          "name": "Golongan IVA (Mobil Penumpang)",
+          "status": "Tersedia",
+          "available": true,
+          "price": 1353500,
+          "quota": 7,
+          "matches": true
+        },
+        {
+          "name": "Golongan II (Sepeda Motor)",
+          "status": "Tersedia",
+          "available": true,
+          "price": 448500,
+          "quota": 40,
+          "matches": false
+        }
+      ],
+      "match_available": true
+    },
+    {
+      "id": "ferizy:PDB-LMB-20261227-0600",
+      "provider": "ferizy",
+      "trip": "bali-lombok",
+      "route": "Padang Bai - Lembar",
+      "origin_port": "Padang Bai",
+      "destination_port": "Lembar",
+      "ship": null,
+      "departure": "2026-12-27T06:00:00+07:00",
+      "departure_text": "27 Des 2026 06:00 WIB",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://trip.ferizy.com/",
+      "stale": false,
+      "classes": [
+        {
+          "name": "Golongan IVA (Mobil Penumpang)",
+          "status": "Tersedia",
+          "available": true,
+          "price": 1353500,
+          "quota": 9,
+          "matches": true
+        },
+        {
+          "name": "Golongan II (Sepeda Motor)",
+          "status": "Tersedia",
+          "available": true,
+          "price": 448500,
+          "quota": 40,
+          "matches": false
+        }
+      ],
+      "match_available": true
+    },
+    {
+      "id": "ferizy:TWG-CLB-20261227-0900",
+      "provider": "ferizy",
+      "trip": "banyuwangi-bali",
+      "route": "Tanjung Wangi - Celukan Bawang",
+      "origin_port": "Tanjung Wangi",
+      "destination_port": "Celukan Bawang",
+      "ship": null,
+      "departure": "2026-12-27T09:00:00+07:00",
+      "departure_text": "27 Des 2026 09:00 WIB",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "classes": [
+        {
+          "name": "GOL V B (Golongan V - Barang)",
+          "status": "Tersedia",
+          "available": true,
+          "price": 2915000,
+          "quota": 6,
+          "matches": false
+        }
+      ],
+      "match_available": false
+    },
+    {
       "id": "alp:01mabd4n5xg7e2j9s3c8v0kf6r",
       "provider": "alp",
+      "trip": "banyuwangi-lombok",
       "route": "Banyuwangi ke Lombok",
       "origin_port": "Tanjung Wangi",
       "destination_port": "Gili Mas",
@@ -492,10 +640,11 @@
       "match_available": false
     },
     {
-      "id": "ferizy:TWL-20261228-0800",
+      "id": "ferizy:PDB-LMB-20261228-0800",
       "provider": "ferizy",
-      "route": "Tanjung Wangi - Lembar",
-      "origin_port": "Tanjung Wangi",
+      "trip": "bali-lombok",
+      "route": "Padang Bai - Lembar",
+      "origin_port": "Padang Bai",
       "destination_port": "Lembar",
       "ship": null,
       "departure": "2026-12-28T08:00:00+07:00",
@@ -503,10 +652,10 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "classes": [
         {
-          "name": "Golongan IV A (Mobil Penumpang)",
+          "name": "Golongan IVA (Mobil Penumpang)",
           "status": "Tersedia",
           "available": true,
           "price": 1353500,
@@ -525,10 +674,11 @@
       "match_available": true
     },
     {
-      "id": "ferizy:TWL-20261228-2000",
+      "id": "ferizy:PDB-LMB-20261228-2000",
       "provider": "ferizy",
-      "route": "Tanjung Wangi - Lembar",
-      "origin_port": "Tanjung Wangi",
+      "trip": "bali-lombok",
+      "route": "Padang Bai - Lembar",
+      "origin_port": "Padang Bai",
       "destination_port": "Lembar",
       "ship": null,
       "departure": "2026-12-28T20:00:00+07:00",
@@ -536,10 +686,10 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "classes": [
         {
-          "name": "Golongan IV A (Mobil Penumpang)",
+          "name": "Golongan IVA (Mobil Penumpang)",
           "status": "Penuh",
           "available": false,
           "price": 1353500,
@@ -560,6 +710,7 @@
     {
       "id": "alp:01mabd9q3wb6t1h5n8z2x7lm4d",
       "provider": "alp",
+      "trip": "banyuwangi-lombok",
       "route": "Banyuwangi ke Lombok",
       "origin_port": "Tanjung Wangi",
       "destination_port": "Gili Mas",

@@ -27,7 +27,7 @@ Write `{{name}}` inside any string.
 
 | Key | Placeholders |
 | --- | --- |
-| `title_available`, `title_changed` | `route` |
+| `title_available`, `title_changed` | `route` (the trip, e.g. `Bali → Lombok`) |
 | `title_provider_status` | none |
 | `line_added`, `line_changed`, `line_removed` | `mark`, `provider`, `departure`, `ship` (with a leading space, or empty), `ship_name`, `route`, `booking_url`, `details` (changed lines only) |
 | `mark_available`, `mark_unavailable` | none |
@@ -46,7 +46,7 @@ became bookable (e.g. Discord sends a different colour and a ping text).
 | `message` | All change lines joined with newlines |
 | `url`, `url_title` | GitHub Pages link and its label |
 | `important` | `true` when something became bookable |
-| `route` | Route label, e.g. `Banyuwangi ke Lombok` |
+| `route` | The trip, e.g. `Bali → Lombok` (each trip that changed gets its own notification) |
 | `summary` | Short summary, e.g. `ALP: 1 new; Ferizy: 2 changed` |
 | `at` | Time of the change (ISO 8601) |
 | `added_count`, `removed_count`, `changed_count` | Numbers of changed departures |

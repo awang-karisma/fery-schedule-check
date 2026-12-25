@@ -11,17 +11,30 @@ from ferry_check.models import ProviderResult, Schedule
 from ferry_check.timeutil import in_window, iso
 
 
+def current_trip_schedules(schedules: list[Schedule], config: Config) -> list[Schedule]:
+    """Stored schedules of the configured trips.
+
+    Data from before multi-trip support has no ``trip``: it belonged to the single
+    ORIGIN/DESTINATION trip, so it is assigned to the first trip.
+    """
+    ids = {t.id for t in config.trips}
+    for s in schedules:
+        if s.trip is None:
+            s.trip = config.trips[0].id
+    return [s for s in schedules if s.trip in ids]
+
+
+def ok_scopes(results: list[ProviderResult]) -> set[tuple[str, str]]:
+    """``(provider, trip id)`` pairs fetched successfully this run."""
+    return {(r.key, t) for r in results for t in r.ok_trips}
+
+
 def merge_schedules(results: list[ProviderResult], previous: list[Schedule], config: Config) -> list[Schedule]:
-    """Fresh schedules from healthy providers; the last known ones (marked stale) for failed ones."""
-    merged: list[Schedule] = []
-    failed = set()
-    for r in results:
-        if r.ok:
-            merged.extend(r.schedules)
-        else:
-            failed.add(r.key)
+    """Fresh schedules where fetching worked; the last known ones (marked stale) where it failed."""
+    fresh = ok_scopes(results)
+    merged: list[Schedule] = [s for r in results for s in r.schedules]
     for s in previous:
-        if s.provider not in failed:
+        if (s.provider, s.trip) in fresh or s.provider not in config.providers:
             continue
         if in_window(datetime.fromisoformat(s.departure), config.now, config.window):
             s.stale = True
@@ -70,7 +83,9 @@ def build_snapshot(config: Config, results: list[ProviderResult], schedules: lis
         "generated_at": iso(config.now),
         "last_run": last_run or run_info(config),
         "window": {"from": start.isoformat(), "to": end.isoformat(), "days": config.window_days},
-        "query": config.query.as_dict(),
+        "query": config.query.as_dict(config.trips),
+        "trips": [{**t.as_dict(), "errors": {r.key: r.trip_errors[t.id] for r in results if t.id in r.trip_errors}}
+                  for t in config.trips],
         "providers": providers if providers is not None else {r.key: r.info() for r in results},
         "schedules": [s.to_dict() for s in schedules],
         "pages_note": None,
@@ -85,16 +100,18 @@ def _brief(s: Schedule) -> dict:
         "departure_text": s.departure_text,
         "ship": s.ship,
         "match_available": s.match_available,
+        "trip": s.trip,
     }
 
 
-def summarize(diff: Diff, names: dict[str, str]) -> str:
-    per: dict[str, Counter] = {}
+def summarize(diff: Diff, names: dict[str, str], trips: dict[str, str] | None = None) -> str:
+    """``"ALP: 1 new"``; with several trips ``"Bali → Lombok: Ferizy 2 changed; …"``."""
+    per: dict[tuple[str | None, str], Counter] = {}
     for kind, items in (("new", diff.added), ("removed", diff.removed), ("changed", [c.schedule for c in diff.changed])):
         for s in items:
-            per.setdefault(s.provider, Counter())[kind] += 1
+            per.setdefault((s.trip, s.provider), Counter())[kind] += 1
     parts = []
-    for provider, counts in per.items():
+    for (trip, provider), counts in per.items():
         bits = []
         if counts["new"]:
             bits.append(f"{counts['new']} new")
@@ -102,15 +119,20 @@ def summarize(diff: Diff, names: dict[str, str]) -> str:
             bits.append(f"{counts['removed']} removed")
         if counts["changed"]:
             bits.append(f"{counts['changed']} changed")
-        parts.append(f"{names.get(provider, provider).split(' (')[0]}: {', '.join(bits)}")
+        name = names.get(provider, provider).split(" (")[0]
+        if trips and len(trips) > 1:
+            parts.append(f"{trips.get(trip, trip or '?')}: {name} {', '.join(bits)}")
+        else:
+            parts.append(f"{name}: {', '.join(bits)}")
     return "; ".join(parts)
 
 
 def build_event(config: Config, diff: Diff, results: list[ProviderResult]) -> dict:
     names = {r.key: r.name for r in results}
+    trips = {t.id: t.label for t in config.trips}
     return {
         "at": iso(config.now),
-        "summary": summarize(diff, names),
+        "summary": summarize(diff, names, trips),
         "added": [_brief(s) for s in diff.added],
         "removed": [_brief(s) for s in diff.removed],
         "changed": [{**_brief(c.schedule), "details": c.details} for c in diff.changed],

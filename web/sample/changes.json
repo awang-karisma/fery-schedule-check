@@ -1,11 +1,12 @@
 [
   {
     "at": "2026-12-25T15:00:00+07:00",
-    "summary": "ALP: 1 new departure, 1 availability change; Ferizy: error (data kept as stale)",
+    "summary": "Banyuwangi → Lombok: 1 new departure, 1 availability change; Banyuwangi → Bali: Ferizy error (data kept as stale)",
     "added": [
       {
         "id": "alp:01mabd9q3wb6t1h5n8z2x7lm4d",
         "provider": "alp",
+        "trip": "banyuwangi-lombok",
         "departure": "2026-12-29T10:00:00+07:00",
         "ship": "KM MUTIARA FERINDO II",
         "match_available": true
@@ -16,6 +17,7 @@
       {
         "id": "alp:01mabcrt2k9w3q7v0d1yb6xe5n",
         "provider": "alp",
+        "trip": "banyuwangi-lombok",
         "departure": "2026-12-25T22:00:00+07:00",
         "ship": "KM LEGUNDI",
         "details": [
@@ -26,45 +28,58 @@
   },
   {
     "at": "2026-12-25T14:20:00+07:00",
-    "summary": "Ferizy: 2 quota changes",
-    "added": [],
+    "summary": "Bali → Lombok: 2 quota changes; Banyuwangi → Bali: 1 new check-in slot",
+    "added": [
+      {
+        "id": "ferizy:TWG-CLB-20261227-0900",
+        "provider": "ferizy",
+        "trip": "banyuwangi-bali",
+        "departure": "2026-12-27T09:00:00+07:00",
+        "ship": null,
+        "match_available": false
+      }
+    ],
     "removed": [],
     "changed": [
       {
-        "id": "ferizy:TWL-20261225-1400",
+        "id": "ferizy:PDB-LMB-20261225-1400",
         "provider": "ferizy",
+        "trip": "bali-lombok",
         "departure": "2026-12-25T14:00:00+07:00",
         "ship": null,
         "details": [
-          "Golongan IV A (Mobil Penumpang): quota 3 → 0",
-          "Golongan IV A (Mobil Penumpang): Tersedia → Kuota tidak tersedia"
+          "Golongan IVA (Mobil Penumpang): quota 3 → 0",
+          "Golongan IVA (Mobil Penumpang): Tersedia → Kuota tidak tersedia"
         ]
       },
       {
-        "id": "ferizy:TWL-20261226-0800",
+        "id": "ferizy:PDB-LMB-20261226-0800",
         "provider": "ferizy",
+        "trip": "bali-lombok",
         "departure": "2026-12-26T08:00:00+07:00",
         "ship": null,
         "details": [
-          "Golongan IV A (Mobil Penumpang): quota 4 → 1"
+          "Golongan IVA (Mobil Penumpang): quota 4 → 1"
         ]
       }
     ]
   },
   {
     "at": "2026-12-25T12:40:00+07:00",
-    "summary": "ALP: 1 new departure, 1 departure removed; Ferizy: 1 new check-in slot",
+    "summary": "Banyuwangi → Lombok: 1 new departure, 1 departure removed; Bali → Lombok: 1 new check-in slot",
     "added": [
       {
         "id": "alp:01mabd4n5xg7e2j9s3c8v0kf6r",
         "provider": "alp",
+        "trip": "banyuwangi-lombok",
         "departure": "2026-12-27T10:00:00+07:00",
         "ship": "KM LEGUNDI",
         "match_available": false
       },
       {
-        "id": "ferizy:TWL-20261228-2000",
+        "id": "ferizy:PDB-LMB-20261228-2000",
         "provider": "ferizy",
+        "trip": "bali-lombok",
         "departure": "2026-12-28T20:00:00+07:00",
         "ship": null,
         "match_available": false
@@ -74,6 +89,7 @@
       {
         "id": "alp:01mabcx0p4f8k2d6w9r1t3y5hz",
         "provider": "alp",
+        "trip": "banyuwangi-lombok",
         "departure": "2026-12-25T06:00:00+07:00",
         "ship": "KM GILI NUSA"
       }

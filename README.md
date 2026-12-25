@@ -42,18 +42,20 @@ fingerprint.
 5. Run **Actions → Ferry ticket check → Run workflow** once. The first run creates the `data`
    branch and sends one notification listing everything it found.
 
-A minimal setup is four secrets: `ORIGIN`, `DESTINATION`, `VEHICLE_CLASS` (or none for foot
-passengers) and one notification URL such as `DISCORD_WEBHOOK_URL`.
+A minimal setup is three secrets: `TRIPS` (e.g. `Banyuwangi > Bali; Bali > Lombok`),
+`VEHICLE_CLASS` (or none for foot passengers) and one notification URL such as
+`DISCORD_WEBHOOK_URL`.
 
 ### Secrets: trip
 
 | Secret | Example | Notes |
 | --- | --- | --- |
-| `ORIGIN`, `DESTINATION` | `Banyuwangi`, `Lombok` | A location from the list below. The checker maps it to each provider's own route. |
+| `TRIPS` | `Banyuwangi > Bali; Bali > Lombok` | One or more trips, separated by `;` or new lines. Write each as `Origin > Destination` (`->`, `→` and `to` work too), using locations from the list below. The checker maps each one to every provider's own routes. |
+| `ORIGIN`, `DESTINATION` | `Banyuwangi`, `Lombok` | Shortcut for a single trip, used when `TRIPS` is empty |
 | `VEHICLE_CLASS` | `IVA` | A code from the table below. Empty means foot passengers only. |
 | `PASSENGERS_ADULT` / `_CHILD` / `_INFANT` | `2` / `0` / `0` | Default 1 / 0 / 0 |
 | `PASSENGER_CLASS` | `Eco` | Optional: only adult ticket types whose name contains this text |
-| `PROVIDERS` | `alp,ferizy` | Default: both. A provider that does not sell your route is skipped automatically. |
+| `PROVIDERS` | `alp,ferizy` | Default: both. A provider that does not sell a trip is skipped for that trip. |
 | `WINDOW_DAYS` | `7` | Days shown and checked, starting today |
 | `FERIZY_EMAIL` | | Optional: sent in the Ferizy schedule query, like the website does when logged in |
 
@@ -77,8 +79,15 @@ with the ports behind each name, is in [docs/routes.md](docs/routes.md).
   Tanjung Balai Karimun, Tanjung Serdang, Tarakan, Teluk Gurita, Ternate, Toba, Tobelo,
   Toli Toli, Tua Pejat, Waara, Waikelo, Waingapu, Waipirit, Waiwerang, Wakai
 
-Not every pair is a route: the run stops with a clear error if no provider sells it.
+Not every pair is a route: the run stops with a clear error if no provider sells a trip.
 Merak ⇄ Bakauheni and Ketapang ⇄ Gilimanuk are not sold on either site.
+
+**Several trips** share the passengers and vehicle class. Each trip gets its own section on
+the page and its own notification when it changes. If one trip fails (for example because
+the route does not carry your vehicle class), the page shows the error on that trip. The
+other trips keep updating, and the failed trip keeps its last known data, marked stale.
+Example: Ferizy's only Banyuwangi → Bali route (Tanjung Wangi → Celukan Bawang) carries
+trucks only (`VB`), so it shows an error for `VEHICLE_CLASS=IVA`.
 
 #### Vehicle classes (`VEHICLE_CLASS`)
 
@@ -143,7 +152,7 @@ python -m venv .venv && .venv/bin/pip install -e '.[dev]'
 .venv/bin/python -m pytest
 
 # fetch and print, write nothing
-ORIGIN=Banyuwangi DESTINATION=Lombok PASSENGERS_ADULT=2 VEHICLE_CLASS=IVA \
+TRIPS="Banyuwangi > Bali; Bali > Lombok" PASSENGERS_ADULT=2 VEHICLE_CLASS=IVA \
   .venv/bin/python -m ferry_check probe
 
 # list routes; re-download them from both sites (then commit routes.json and docs/routes.md)
