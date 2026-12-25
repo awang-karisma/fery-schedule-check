@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-25T21:10:33+07:00",
+  "generated_at": "2026-12-25T21:20:33+07:00",
   "last_run": {
-    "at": "2026-12-25T21:10:33+07:00",
-    "run_number": "6",
-    "url": "https://github.com/awang-karisma/fery-schedule-check/actions/runs/51797493374"
+    "at": "2026-12-25T21:20:33+07:00",
+    "run_number": "7",
+    "url": "https://github.com/awang-karisma/fery-schedule-check/actions/runs/51798741142"
   },
   "window": {
     "from": "2026-12-25",
@@ -115,27 +115,27 @@
       "name": "ALP (alp.co.id)",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-25T21:10:33+07:00",
+      "fetched_at": "2026-12-25T21:20:33+07:00",
       "route": "Lombok → Banyuwangi",
       "url": "https://alp.co.id/",
-      "last_success_at": "2026-12-25T21:10:33+07:00",
+      "last_success_at": "2026-12-25T21:20:33+07:00",
       "last_changed_at": "2026-12-25T20:45:52+07:00"
     },
     "ferizy": {
       "name": "Ferizy Trip (trip.ferizy.com)",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-25T21:10:33+07:00",
+      "fetched_at": "2026-12-25T21:20:33+07:00",
       "route": "Lembar → Padang Bai, Celukan Bawang → Tanjung Wangi, Celukan Bawang → Jangkar, Peltra Lembar → Tanjung Wangi, Lembar → Jangkar",
       "url": "https://trip.ferizy.com/",
-      "last_success_at": "2026-12-25T21:10:33+07:00",
-      "last_changed_at": "2026-12-25T21:10:33+07:00"
+      "last_success_at": "2026-12-25T21:20:33+07:00",
+      "last_changed_at": "2026-12-25T21:20:33+07:00"
     },
     "ferizycom": {
       "name": "Ferizy (ferizy.com)",
       "status": "error",
-      "error": "ConnectionError: Failed to perform, curl: (56) Connection closed abruptly. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
-      "fetched_at": "2026-12-25T21:10:33+07:00",
+      "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+      "fetched_at": "2026-12-25T21:20:33+07:00",
       "route": "Gilimanuk → Ketapang",
       "url": "https://ferizy.com/",
       "last_success_at": "2026-12-25T21:00:38+07:00",
@@ -186,10 +186,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 123",
+          "status": "Kuota 114",
           "available": true,
           "price": 148400,
-          "quota": 123,
+          "quota": 114,
           "matches": true
         }
       ],
@@ -280,10 +280,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 147",
+          "status": "Kuota 145",
           "available": true,
           "price": 148400,
-          "quota": 147,
+          "quota": 145,
           "matches": true
         }
       ],
@@ -944,10 +944,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 145",
+          "status": "Kuota 144",
           "available": true,
           "price": 148400,
-          "quota": 145,
+          "quota": 144,
           "matches": true
         }
       ],
