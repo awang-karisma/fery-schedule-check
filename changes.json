@@ -1,5 +1,289 @@
 [
   {
+    "at": "2026-12-25T20:50:33+07:00",
+    "summary": "Bali → Banyuwangi: Ferizy 23 changed",
+    "added": [],
+    "removed": [],
+    "changed": [
+      {
+        "id": "ferizycom:4-5:1:2026-12-25T22:00",
+        "provider": "ferizycom",
+        "departure": "2026-12-25T22:00:00+08:00",
+        "departure_text": "25 Des 2026 22:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi",
+        "details": [
+          "Dewasa: Kuota 395 → Kuota 226"
+        ]
+      },
+      {
+        "id": "ferizycom:4-5:1:2026-12-25T23:00",
+        "provider": "ferizycom",
+        "departure": "2026-12-25T23:00:00+08:00",
+        "departure_text": "25 Des 2026 23:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi",
+        "details": [
+          "Dewasa: Kuota 397 → Kuota 274"
+        ]
+      },
+      {
+        "id": "ferizycom:4-5:1:2026-12-26T00:00",
+        "provider": "ferizycom",
+        "departure": "2026-12-26T00:00:00+08:00",
+        "departure_text": "26 Des 2026 00:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi",
+        "details": [
+          "Dewasa: Kuota 399 → Kuota 379"
+        ]
+      },
+      {
+        "id": "ferizycom:4-5:1:2026-12-26T01:00",
+        "provider": "ferizycom",
+        "departure": "2026-12-26T01:00:00+08:00",
+        "departure_text": "26 Des 2026 01:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi",
+        "details": [
+          "Dewasa: Kuota 400 → Kuota 394"
+        ]
+      },
+      {
+        "id": "ferizycom:4-5:1:2026-12-26T02:00",
+        "provider": "ferizycom",
+        "departure": "2026-12-26T02:00:00+08:00",
+        "departure_text": "26 Des 2026 02:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi",
+        "details": [
+          "Dewasa: Kuota 398 → Kuota 395"
+        ]
+      },
+      {
+        "id": "ferizycom:4-5:1:2026-12-26T03:00",
+        "provider": "ferizycom",
+        "departure": "2026-12-26T03:00:00+08:00",
+        "departure_text": "26 Des 2026 03:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi",
+        "details": [
+          "Dewasa: Kuota 396 → Kuota 395"
+        ]
+      },
+      {
+        "id": "ferizycom:4-5:1:2026-12-26T04:00",
+        "provider": "ferizycom",
+        "departure": "2026-12-26T04:00:00+08:00",
+        "departure_text": "26 Des 2026 04:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi",
+        "details": [
+          "Dewasa: Kuota 398 → Kuota 397"
+        ]
+      },
+      {
+        "id": "ferizycom:4-5:1:2026-12-26T05:00",
+        "provider": "ferizycom",
+        "departure": "2026-12-26T05:00:00+08:00",
+        "departure_text": "26 Des 2026 05:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi",
+        "details": [
+          "Dewasa: Kuota 400 → Kuota 398"
+        ]
+      },
+      {
+        "id": "ferizycom:4-5:1:2026-12-26T07:00",
+        "provider": "ferizycom",
+        "departure": "2026-12-26T07:00:00+08:00",
+        "departure_text": "26 Des 2026 07:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi",
+        "details": [
+          "Dewasa: Kuota 399 → Kuota 396"
+        ]
+      },
+      {
+        "id": "ferizycom:4-5:1:2026-12-26T08:00",
+        "provider": "ferizycom",
+        "departure": "2026-12-26T08:00:00+08:00",
+        "departure_text": "26 Des 2026 08:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi",
+        "details": [
+          "Dewasa: Kuota 392 → Kuota 390"
+        ]
+      },
+      {
+        "id": "ferizycom:4-5:1:2026-12-26T11:00",
+        "provider": "ferizycom",
+        "departure": "2026-12-26T11:00:00+08:00",
+        "departure_text": "26 Des 2026 11:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi",
+        "details": [
+          "Dewasa: Kuota 386 → Kuota 387"
+        ]
+      },
+      {
+        "id": "ferizycom:4-5:1:2026-12-26T12:00",
+        "provider": "ferizycom",
+        "departure": "2026-12-26T12:00:00+08:00",
+        "departure_text": "26 Des 2026 12:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi",
+        "details": [
+          "Dewasa: Kuota 394 → Kuota 393"
+        ]
+      },
+      {
+        "id": "ferizycom:4-5:1:2026-12-26T13:00",
+        "provider": "ferizycom",
+        "departure": "2026-12-26T13:00:00+08:00",
+        "departure_text": "26 Des 2026 13:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi",
+        "details": [
+          "Dewasa: Kuota 394 → Kuota 392"
+        ]
+      },
+      {
+        "id": "ferizycom:4-5:1:2026-12-26T15:00",
+        "provider": "ferizycom",
+        "departure": "2026-12-26T15:00:00+08:00",
+        "departure_text": "26 Des 2026 15:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi",
+        "details": [
+          "Dewasa: Kuota 393 → Kuota 392"
+        ]
+      },
+      {
+        "id": "ferizycom:4-5:1:2026-12-26T17:00",
+        "provider": "ferizycom",
+        "departure": "2026-12-26T17:00:00+08:00",
+        "departure_text": "26 Des 2026 17:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi",
+        "details": [
+          "Dewasa: Kuota 398 → Kuota 395"
+        ]
+      },
+      {
+        "id": "ferizycom:4-5:1:2026-12-26T18:00",
+        "provider": "ferizycom",
+        "departure": "2026-12-26T18:00:00+08:00",
+        "departure_text": "26 Des 2026 18:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi",
+        "details": [
+          "Dewasa: Kuota 400 → Kuota 399"
+        ]
+      },
+      {
+        "id": "ferizycom:4-5:1:2026-12-26T23:00",
+        "provider": "ferizycom",
+        "departure": "2026-12-26T23:00:00+08:00",
+        "departure_text": "26 Des 2026 23:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi",
+        "details": [
+          "Dewasa: Kuota 399 → Kuota 398"
+        ]
+      },
+      {
+        "id": "ferizycom:4-5:1:2026-12-27T06:00",
+        "provider": "ferizycom",
+        "departure": "2026-12-27T06:00:00+08:00",
+        "departure_text": "27 Des 2026 06:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi",
+        "details": [
+          "Dewasa: Kuota 398 → Kuota 396"
+        ]
+      },
+      {
+        "id": "ferizycom:4-5:1:2026-12-27T12:00",
+        "provider": "ferizycom",
+        "departure": "2026-12-27T12:00:00+08:00",
+        "departure_text": "27 Des 2026 12:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi",
+        "details": [
+          "Dewasa: Kuota 396 → Kuota 395"
+        ]
+      },
+      {
+        "id": "ferizycom:4-5:1:2026-12-27T17:00",
+        "provider": "ferizycom",
+        "departure": "2026-12-27T17:00:00+08:00",
+        "departure_text": "27 Des 2026 17:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi",
+        "details": [
+          "Dewasa: Kuota 396 → Kuota 395"
+        ]
+      },
+      {
+        "id": "ferizycom:4-5:1:2026-12-27T22:00",
+        "provider": "ferizycom",
+        "departure": "2026-12-27T22:00:00+08:00",
+        "departure_text": "27 Des 2026 22:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi",
+        "details": [
+          "Dewasa: Kuota 398 → Kuota 397"
+        ]
+      },
+      {
+        "id": "ferizycom:4-5:1:2026-12-29T16:00",
+        "provider": "ferizycom",
+        "departure": "2026-12-29T16:00:00+08:00",
+        "departure_text": "29 Des 2026 16:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi",
+        "details": [
+          "Dewasa: Kuota 399 → Kuota 398"
+        ]
+      },
+      {
+        "id": "ferizycom:4-5:1:2026-12-30T09:00",
+        "provider": "ferizycom",
+        "departure": "2026-12-30T09:00:00+08:00",
+        "departure_text": "30 Des 2026 09:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi",
+        "details": [
+          "Dewasa: Kuota 398 → Kuota 397"
+        ]
+      }
+    ]
+  },
+  {
     "at": "2026-12-25T20:45:52+07:00",
     "summary": "Lombok → Bali: Ferizy Trip 79 changed",
     "added": [],
