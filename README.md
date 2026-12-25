@@ -254,11 +254,50 @@ under Actions.
 
 ## Workflows
 
-- `check.yml` runs at minutes 4, 14, …, 54 (cron `4-59/10`, off the busy top of the hour; GitHub
-  may still delay scheduled runs). It checks, commits to `data` and deploys Pages only when the
-  data changed.
+- `check.yml` checks, commits to `data` and deploys Pages only when the data changed. It has no
+  GitHub schedule (GitHub delays or skips scheduled runs); an external timer starts it, see below.
+  **Actions → Ferry ticket check → Run workflow** starts it by hand.
 - `pages.yml` redeploys the site when `web/` or `src/` changes on `main`, using the existing data.
 - `tests.yml` runs the tests.
+
+### Running every 10 minutes
+
+A Cloudflare Worker with a Cron Trigger calls GitHub's workflow dispatch API (free plan is enough):
+
+1. Create a fine-grained GitHub token for this repository only, with **Actions: Read and write**.
+2. In Cloudflare, **Workers & Pages → Create → Create Worker** (start from "Hello World", not
+   "Import a repository"), then replace the code with the script below and deploy.
+3. Worker **Settings → Variables and Secrets**: add the secret `GITHUB_TOKEN`.
+4. Worker **Settings → Trigger events → Cron Triggers**: add `*/10 * * * *`.
+5. Optional: **Settings → Observability → Workers Logs** on, to see each dispatch's status.
+
+```js
+export default {
+  async scheduled(event, env, ctx) {
+    const res = await fetch(
+      "https://api.github.com/repos/<owner>/<repo>/actions/workflows/check.yml/dispatches",
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${env.GITHUB_TOKEN}`,
+          Accept: "application/vnd.github+json",
+          "X-GitHub-Api-Version": "2022-11-28",
+          "User-Agent": "ferry-check-cron", // required by GitHub
+        },
+        body: JSON.stringify({ ref: "main" }),
+      }
+    );
+    const body = await res.text();
+    console.log("github dispatch", res.status, body || "(empty)");
+    if (!res.ok) throw new Error(`dispatch failed: ${res.status} ${body}`);
+  },
+};
+```
+
+A 204 means the run was started. 401 is a wrong or expired token; 403 or 404 a token without
+access to the repository or the Actions permission. Runs queue (the workflow allows one at a
+time), so an occasional overlap with a manual run is harmless. When the token expires the checks
+stop silently: renew it before then.
 
 All logic lives in the Python package. The workflows only install it and call
 `python -m ferry_check …`.

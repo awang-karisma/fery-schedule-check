@@ -1,9 +1,8 @@
 name: Ferry ticket check
 
 on:
-  schedule:
-    # Every 10 minutes, offset from :00 to avoid the top-of-hour queue (GitHub may still delay runs).
-    - cron: "4-59/10 * * * *"
+  # Started every 10 minutes by an external timer (a Cloudflare Worker cron, see README "Workflows"),
+  # because GitHub's own schedule is best-effort and may be delayed or skipped. Also runnable by hand.
   workflow_dispatch:
 
 permissions:
