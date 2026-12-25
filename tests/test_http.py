@@ -49,3 +49,38 @@ def test_does_not_retry_other_errors(monkeypatch):
 
 def test_new_session_retries():
     assert isinstance(new_session(), RetrySession)
+
+
+def test_retries_connect_timeout(monkeypatch):
+    # curl_cffi raises a plain Timeout (not ConnectTimeout) for curl error 28 while connecting
+    from curl_cffi.requests.exceptions import Timeout
+    calls = fake_parent(monkeypatch, [
+        Timeout("Failed to perform, curl: (28) Connection timed out after 30000 milliseconds."), "ok"])
+    sleeps = []
+    assert session(sleeps).get("https://ferizy.com/") == "ok"
+    assert len(calls) == 2
+    assert sleeps == [2]
+
+
+def test_does_not_retry_read_phase_timeout(monkeypatch):
+    from curl_cffi.requests.exceptions import Timeout
+    calls = fake_parent(monkeypatch, [
+        Timeout("Failed to perform, curl: (28) Operation timed out after 30001 milliseconds with 0 bytes received.")])
+    with pytest.raises(Timeout):
+        session([]).get("https://ferizy.com/")
+    assert len(calls) == 1
+
+
+def test_caps_connect_timeout(monkeypatch):
+    seen = []
+
+    def request(self, method, url, *args, **kwargs):
+        seen.append(kwargs.get("timeout"))
+        return "ok"
+
+    monkeypatch.setattr(requests.Session, "request", request)
+    s = session([])
+    s.get("https://ferizy.com/", timeout=30.0)
+    s.get("https://ferizy.com/", timeout=5)
+    s.get("https://ferizy.com/", timeout=(3, 20))
+    assert seen == [(10.0, 30.0), 5, (3, 20)]

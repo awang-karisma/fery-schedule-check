@@ -4,7 +4,9 @@ curl_cffi gives a browser-like TLS fingerprint, which the Ferizy API gateway's W
 requires; plain ``requests`` is rejected there.
 
 Sessions retry a request when the connection fails (refused, reset, closed early,
-connect timeout). HTTP error statuses are not retried: they come back as responses.
+connect timeout). A timeout while waiting for the response is not retried, nor are HTTP
+error statuses: those come back as responses. Connecting is capped at CONNECT_TIMEOUT
+seconds, so an unreachable site fails in well under a minute even with retries.
 """
 
 from __future__ import annotations
@@ -13,11 +15,16 @@ import logging
 import time
 
 from curl_cffi import requests
-from curl_cffi.requests.exceptions import ConnectionError as CurlConnectionError
+from curl_cffi.requests.exceptions import ConnectionError as CurlConnectionError, Timeout as CurlTimeout
 
 IMPERSONATE = "chrome"
 RETRIES = 2                # extra attempts after the first
 RETRY_BACKOFF = (2.0, 5.0)  # seconds to wait before retry 1, 2, ...
+CONNECT_TIMEOUT = 10.0     # seconds; a single number timeout becomes (connect, total)
+
+# curl_cffi raises a plain Timeout for curl error 28 even while connecting; curl's message
+# tells the phases apart ("Connection timed out after …" vs "Operation timed out after …").
+_CONNECT_PHASE = ("connection timed out", "resolving timed out", "failed to connect")
 
 log = logging.getLogger(__name__)
 
@@ -36,16 +43,25 @@ class RetrySession(requests.Session):
         self._sleep = sleep
 
     def request(self, method, url, *args, **kwargs):
+        t = kwargs.get("timeout")
+        if isinstance(t, (int, float)) and not isinstance(t, bool) and t > CONNECT_TIMEOUT:
+            kwargs["timeout"] = (CONNECT_TIMEOUT, t)
         for attempt in range(self.retries + 1):
             try:
                 return super().request(method, url, *args, **kwargs)
-            except CurlConnectionError as exc:
-                if attempt >= self.retries:
+            except (CurlConnectionError, CurlTimeout) as exc:
+                if not _retryable(exc) or attempt >= self.retries:
                     raise
                 wait = self.backoff[min(attempt, len(self.backoff) - 1)] if self.backoff else 0
                 log.warning("%s %s: %s; retrying in %.0fs (%d/%d)",
                             method, url.split("?")[0], exc.__class__.__name__, wait, attempt + 1, self.retries)
                 self._sleep(wait)
+
+
+def _retryable(exc: Exception) -> bool:
+    if isinstance(exc, CurlConnectionError):
+        return True
+    return any(p in str(exc).lower() for p in _CONNECT_PHASE)
 
 
 def new_session(timeout: float = 30.0, headers: dict[str, str] | None = None) -> requests.Session:
