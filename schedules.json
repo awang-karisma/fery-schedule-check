@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-25T21:20:33+07:00",
+  "generated_at": "2026-12-25T21:30:40+07:00",
   "last_run": {
-    "at": "2026-12-25T21:20:33+07:00",
-    "run_number": "7",
-    "url": "https://github.com/awang-karisma/fery-schedule-check/actions/runs/51798741142"
+    "at": "2026-12-25T21:30:40+07:00",
+    "run_number": "8",
+    "url": "https://github.com/awang-karisma/fery-schedule-check/actions/runs/51799953213"
   },
   "window": {
     "from": "2026-12-25",
@@ -115,31 +115,31 @@
       "name": "ALP (alp.co.id)",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-25T21:20:33+07:00",
+      "fetched_at": "2026-12-25T21:30:40+07:00",
       "route": "Lombok → Banyuwangi",
       "url": "https://alp.co.id/",
-      "last_success_at": "2026-12-25T21:20:33+07:00",
+      "last_success_at": "2026-12-25T21:30:40+07:00",
       "last_changed_at": "2026-12-25T20:45:52+07:00"
     },
     "ferizy": {
       "name": "Ferizy Trip (trip.ferizy.com)",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-25T21:20:33+07:00",
+      "fetched_at": "2026-12-25T21:30:40+07:00",
       "route": "Lembar → Padang Bai, Celukan Bawang → Tanjung Wangi, Celukan Bawang → Jangkar, Peltra Lembar → Tanjung Wangi, Lembar → Jangkar",
       "url": "https://trip.ferizy.com/",
-      "last_success_at": "2026-12-25T21:20:33+07:00",
-      "last_changed_at": "2026-12-25T21:20:33+07:00"
+      "last_success_at": "2026-12-25T21:30:40+07:00",
+      "last_changed_at": "2026-12-25T21:30:40+07:00"
     },
     "ferizycom": {
       "name": "Ferizy (ferizy.com)",
-      "status": "error",
-      "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
-      "fetched_at": "2026-12-25T21:20:33+07:00",
+      "status": "ok",
+      "error": null,
+      "fetched_at": "2026-12-25T21:30:40+07:00",
       "route": "Gilimanuk → Ketapang",
       "url": "https://ferizy.com/",
-      "last_success_at": "2026-12-25T21:00:38+07:00",
-      "last_changed_at": "2026-12-25T21:00:38+07:00"
+      "last_success_at": "2026-12-25T21:30:40+07:00",
+      "last_changed_at": "2026-12-25T21:30:40+07:00"
     }
   },
   "schedules": [
@@ -152,18 +152,18 @@
       "classes": [
         {
           "name": "GOLONGAN II",
-          "status": "Kuota 253",
+          "status": "Kuota 208",
           "available": true,
           "price": 18900,
-          "quota": 253,
+          "quota": 208,
           "matches": true
         },
         {
           "name": "Dewasa",
-          "status": "Kuota 253",
+          "status": "Kuota 208",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 208,
           "matches": true
         }
       ],
@@ -173,7 +173,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -186,10 +186,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 114",
+          "status": "Kuota 105",
           "available": true,
           "price": 148400,
-          "quota": 114,
+          "quota": 105,
           "matches": true
         }
       ],
@@ -212,18 +212,18 @@
       "classes": [
         {
           "name": "GOLONGAN II",
-          "status": "Kuota 375",
+          "status": "Kuota 359",
           "available": true,
           "price": 18900,
-          "quota": 375,
+          "quota": 359,
           "matches": true
         },
         {
           "name": "Dewasa",
-          "status": "Kuota 375",
+          "status": "Kuota 359",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 359,
           "matches": true
         }
       ],
@@ -233,7 +233,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -246,18 +246,18 @@
       "classes": [
         {
           "name": "GOLONGAN II",
-          "status": "Kuota 393",
+          "status": "Kuota 385",
           "available": true,
           "price": 18900,
-          "quota": 393,
+          "quota": 385,
           "matches": true
         },
         {
           "name": "Dewasa",
-          "status": "Kuota 393",
+          "status": "Kuota 385",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 385,
           "matches": true
         }
       ],
@@ -267,7 +267,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -306,18 +306,18 @@
       "classes": [
         {
           "name": "GOLONGAN II",
-          "status": "Kuota 395",
+          "status": "Kuota 389",
           "available": true,
           "price": 18900,
-          "quota": 395,
+          "quota": 389,
           "matches": true
         },
         {
           "name": "Dewasa",
-          "status": "Kuota 395",
+          "status": "Kuota 389",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 389,
           "matches": true
         }
       ],
@@ -327,7 +327,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -351,7 +351,7 @@
           "status": "Kuota 395",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 395,
           "matches": true
         }
       ],
@@ -361,7 +361,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -400,18 +400,18 @@
       "classes": [
         {
           "name": "GOLONGAN II",
-          "status": "Kuota 397",
+          "status": "Kuota 396",
           "available": true,
           "price": 18900,
-          "quota": 397,
+          "quota": 396,
           "matches": true
         },
         {
           "name": "Dewasa",
-          "status": "Kuota 397",
+          "status": "Kuota 396",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 396,
           "matches": true
         }
       ],
@@ -421,7 +421,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -445,7 +445,7 @@
           "status": "Kuota 398",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 398,
           "matches": true
         }
       ],
@@ -455,7 +455,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -479,7 +479,7 @@
           "status": "Kuota 398",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 398,
           "matches": true
         }
       ],
@@ -489,7 +489,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -528,18 +528,18 @@
       "classes": [
         {
           "name": "GOLONGAN II",
-          "status": "Kuota 394",
+          "status": "Kuota 393",
           "available": true,
           "price": 18900,
-          "quota": 394,
+          "quota": 393,
           "matches": true
         },
         {
           "name": "Dewasa",
-          "status": "Kuota 394",
+          "status": "Kuota 393",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 393,
           "matches": true
         }
       ],
@@ -549,7 +549,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -573,7 +573,7 @@
           "status": "Kuota 390",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 390,
           "matches": true
         }
       ],
@@ -583,7 +583,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -622,18 +622,18 @@
       "classes": [
         {
           "name": "GOLONGAN II",
-          "status": "Kuota 397",
+          "status": "Kuota 395",
           "available": true,
           "price": 18900,
-          "quota": 397,
+          "quota": 395,
           "matches": true
         },
         {
           "name": "Dewasa",
-          "status": "Kuota 397",
+          "status": "Kuota 395",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 395,
           "matches": true
         }
       ],
@@ -643,7 +643,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -667,7 +667,7 @@
           "status": "Kuota 394",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 394,
           "matches": true
         }
       ],
@@ -677,7 +677,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -690,18 +690,18 @@
       "classes": [
         {
           "name": "GOLONGAN II",
-          "status": "Kuota 387",
+          "status": "Kuota 386",
           "available": true,
           "price": 18900,
-          "quota": 387,
+          "quota": 386,
           "matches": true
         },
         {
           "name": "Dewasa",
-          "status": "Kuota 387",
+          "status": "Kuota 386",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 386,
           "matches": true
         }
       ],
@@ -711,7 +711,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -761,7 +761,7 @@
           "status": "Kuota 393",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 393,
           "matches": true
         }
       ],
@@ -771,7 +771,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -861,7 +861,7 @@
           "status": "Kuota 392",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 392,
           "matches": true
         }
       ],
@@ -871,7 +871,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -921,7 +921,7 @@
           "status": "Kuota 397",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 397,
           "matches": true
         }
       ],
@@ -931,7 +931,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -944,10 +944,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 144",
+          "status": "Kuota 143",
           "available": true,
           "price": 148400,
-          "quota": 144,
+          "quota": 143,
           "matches": true
         }
       ],
@@ -981,7 +981,7 @@
           "status": "Kuota 392",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 392,
           "matches": true
         }
       ],
@@ -991,7 +991,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -1004,18 +1004,18 @@
       "classes": [
         {
           "name": "GOLONGAN II",
-          "status": "Kuota 394",
+          "status": "Kuota 393",
           "available": true,
           "price": 18900,
-          "quota": 394,
+          "quota": 393,
           "matches": true
         },
         {
           "name": "Dewasa",
-          "status": "Kuota 394",
+          "status": "Kuota 393",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 393,
           "matches": true
         }
       ],
@@ -1025,7 +1025,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -1075,7 +1075,7 @@
           "status": "Kuota 395",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 395,
           "matches": true
         }
       ],
@@ -1085,7 +1085,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -1135,7 +1135,7 @@
           "status": "Kuota 398",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 398,
           "matches": true
         }
       ],
@@ -1145,7 +1145,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -1169,7 +1169,7 @@
           "status": "Kuota 395",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 395,
           "matches": true
         }
       ],
@@ -1179,7 +1179,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -1229,7 +1229,7 @@
           "status": "Kuota 398",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 398,
           "matches": true
         }
       ],
@@ -1239,7 +1239,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -1363,7 +1363,7 @@
           "status": "Kuota 399",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 399,
           "matches": true
         }
       ],
@@ -1373,7 +1373,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -1397,7 +1397,7 @@
           "status": "Kuota 399",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 399,
           "matches": true
         }
       ],
@@ -1407,7 +1407,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -1457,7 +1457,7 @@
           "status": "Kuota 398",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 398,
           "matches": true
         }
       ],
@@ -1467,7 +1467,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -1517,7 +1517,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -1527,7 +1527,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -1551,7 +1551,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -1561,7 +1561,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -1611,7 +1611,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -1621,7 +1621,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -1645,7 +1645,7 @@
           "status": "Kuota 399",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 399,
           "matches": true
         }
       ],
@@ -1655,7 +1655,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -1705,7 +1705,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -1715,7 +1715,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -1739,7 +1739,7 @@
           "status": "Kuota 399",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 399,
           "matches": true
         }
       ],
@@ -1749,7 +1749,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -1773,7 +1773,7 @@
           "status": "Kuota 396",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 396,
           "matches": true
         }
       ],
@@ -1783,7 +1783,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -1833,7 +1833,7 @@
           "status": "Kuota 397",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 397,
           "matches": true
         }
       ],
@@ -1843,7 +1843,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -1867,7 +1867,7 @@
           "status": "Kuota 399",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 399,
           "matches": true
         }
       ],
@@ -1877,7 +1877,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -1927,7 +1927,7 @@
           "status": "Kuota 399",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 399,
           "matches": true
         }
       ],
@@ -1937,7 +1937,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -1961,7 +1961,7 @@
           "status": "Kuota 398",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 398,
           "matches": true
         }
       ],
@@ -1971,7 +1971,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -1995,7 +1995,7 @@
           "status": "Kuota 399",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 399,
           "matches": true
         }
       ],
@@ -2005,7 +2005,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -2055,7 +2055,7 @@
           "status": "Kuota 395",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 395,
           "matches": true
         }
       ],
@@ -2065,7 +2065,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -2089,7 +2089,7 @@
           "status": "Kuota 398",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 398,
           "matches": true
         }
       ],
@@ -2099,7 +2099,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -2149,7 +2149,7 @@
           "status": "Kuota 398",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 398,
           "matches": true
         }
       ],
@@ -2159,7 +2159,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -2198,18 +2198,18 @@
       "classes": [
         {
           "name": "GOLONGAN II",
-          "status": "Kuota 399",
+          "status": "Kuota 398",
           "available": true,
           "price": 18900,
-          "quota": 399,
+          "quota": 398,
           "matches": true
         },
         {
           "name": "Dewasa",
-          "status": "Kuota 399",
+          "status": "Kuota 398",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 398,
           "matches": true
         }
       ],
@@ -2219,7 +2219,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -2243,7 +2243,7 @@
           "status": "Kuota 395",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 395,
           "matches": true
         }
       ],
@@ -2253,7 +2253,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -2303,7 +2303,7 @@
           "status": "Kuota 395",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 395,
           "matches": true
         }
       ],
@@ -2313,7 +2313,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -2363,7 +2363,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -2373,7 +2373,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -2397,7 +2397,7 @@
           "status": "Kuota 398",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 398,
           "matches": true
         }
       ],
@@ -2407,7 +2407,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -2457,7 +2457,7 @@
           "status": "Kuota 398",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 398,
           "matches": true
         }
       ],
@@ -2467,7 +2467,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -2517,7 +2517,7 @@
           "status": "Kuota 398",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 398,
           "matches": true
         }
       ],
@@ -2527,7 +2527,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -2551,7 +2551,7 @@
           "status": "Kuota 397",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 397,
           "matches": true
         }
       ],
@@ -2561,7 +2561,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -2611,7 +2611,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -2621,7 +2621,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -2671,7 +2671,7 @@
           "status": "Kuota 399",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 399,
           "matches": true
         }
       ],
@@ -2681,7 +2681,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -2705,7 +2705,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -2715,7 +2715,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -2765,7 +2765,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -2775,7 +2775,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -2799,7 +2799,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -2809,7 +2809,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -2859,7 +2859,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -2869,7 +2869,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -2893,7 +2893,7 @@
           "status": "Kuota 397",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 397,
           "matches": true
         }
       ],
@@ -2903,7 +2903,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -2927,7 +2927,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -2937,7 +2937,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -2987,7 +2987,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -2997,7 +2997,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -3021,7 +3021,7 @@
           "status": "Kuota 399",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 399,
           "matches": true
         }
       ],
@@ -3031,7 +3031,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -3081,7 +3081,7 @@
           "status": "Kuota 398",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 398,
           "matches": true
         }
       ],
@@ -3091,7 +3091,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -3115,7 +3115,7 @@
           "status": "Kuota 399",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 399,
           "matches": true
         }
       ],
@@ -3125,7 +3125,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -3149,7 +3149,7 @@
           "status": "Kuota 399",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 399,
           "matches": true
         }
       ],
@@ -3159,7 +3159,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -3209,7 +3209,7 @@
           "status": "Kuota 398",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 398,
           "matches": true
         }
       ],
@@ -3219,7 +3219,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -3232,18 +3232,18 @@
       "classes": [
         {
           "name": "GOLONGAN II",
-          "status": "Kuota 398",
+          "status": "Kuota 397",
           "available": true,
           "price": 18900,
-          "quota": 398,
+          "quota": 397,
           "matches": true
         },
         {
           "name": "Dewasa",
-          "status": "Kuota 398",
+          "status": "Kuota 397",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 397,
           "matches": true
         }
       ],
@@ -3253,7 +3253,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -3303,7 +3303,7 @@
           "status": "Kuota 399",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 399,
           "matches": true
         }
       ],
@@ -3313,7 +3313,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -3363,7 +3363,7 @@
           "status": "Kuota 398",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 398,
           "matches": true
         }
       ],
@@ -3373,7 +3373,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -3397,7 +3397,7 @@
           "status": "Kuota 399",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 399,
           "matches": true
         }
       ],
@@ -3407,7 +3407,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -3457,7 +3457,7 @@
           "status": "Kuota 399",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 399,
           "matches": true
         }
       ],
@@ -3467,7 +3467,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -3517,7 +3517,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -3527,7 +3527,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -3551,7 +3551,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -3561,7 +3561,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -3611,7 +3611,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -3621,7 +3621,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -3671,7 +3671,7 @@
           "status": "Kuota 399",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 399,
           "matches": true
         }
       ],
@@ -3681,7 +3681,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -3705,7 +3705,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -3715,7 +3715,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -3765,7 +3765,7 @@
           "status": "Kuota 399",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 399,
           "matches": true
         }
       ],
@@ -3775,7 +3775,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -3825,7 +3825,7 @@
           "status": "Kuota 399",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 399,
           "matches": true
         }
       ],
@@ -3835,7 +3835,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -3859,7 +3859,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -3869,7 +3869,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -3919,7 +3919,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -3929,7 +3929,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -3953,7 +3953,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -3963,7 +3963,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -4013,7 +4013,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -4023,7 +4023,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -4047,7 +4047,7 @@
           "status": "Kuota 399",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 399,
           "matches": true
         }
       ],
@@ -4057,7 +4057,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -4081,7 +4081,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -4091,7 +4091,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -4141,7 +4141,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -4151,7 +4151,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -4175,7 +4175,7 @@
           "status": "Kuota 398",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 398,
           "matches": true
         }
       ],
@@ -4185,7 +4185,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -4235,7 +4235,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -4245,7 +4245,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -4269,7 +4269,7 @@
           "status": "Kuota 399",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 399,
           "matches": true
         }
       ],
@@ -4279,7 +4279,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -4303,7 +4303,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -4313,7 +4313,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -4363,7 +4363,7 @@
           "status": "Kuota 398",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 398,
           "matches": true
         }
       ],
@@ -4373,7 +4373,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -4397,7 +4397,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -4407,7 +4407,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -4457,7 +4457,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -4467,7 +4467,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -4517,7 +4517,7 @@
           "status": "Kuota 398",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 398,
           "matches": true
         }
       ],
@@ -4527,7 +4527,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -4551,7 +4551,7 @@
           "status": "Kuota 398",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 398,
           "matches": true
         }
       ],
@@ -4561,7 +4561,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -4611,7 +4611,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -4621,7 +4621,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -4671,7 +4671,7 @@
           "status": "Kuota 399",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 399,
           "matches": true
         }
       ],
@@ -4681,7 +4681,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -4705,7 +4705,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -4715,7 +4715,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -4765,7 +4765,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -4775,7 +4775,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -4825,7 +4825,7 @@
           "status": "Kuota 399",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 399,
           "matches": true
         }
       ],
@@ -4835,7 +4835,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -4859,7 +4859,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -4869,7 +4869,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -4919,7 +4919,7 @@
           "status": "Kuota 399",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 399,
           "matches": true
         }
       ],
@@ -4929,7 +4929,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -4979,7 +4979,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -4989,7 +4989,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -5013,7 +5013,7 @@
           "status": "Kuota 398",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 398,
           "matches": true
         }
       ],
@@ -5023,7 +5023,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -5073,7 +5073,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -5083,7 +5083,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -5107,7 +5107,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -5117,7 +5117,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -5167,7 +5167,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -5177,7 +5177,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -5201,7 +5201,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -5211,7 +5211,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -5235,7 +5235,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -5245,7 +5245,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -5295,7 +5295,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -5305,7 +5305,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -5329,7 +5329,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -5339,7 +5339,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -5389,7 +5389,7 @@
           "status": "Kuota 397",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 397,
           "matches": true
         }
       ],
@@ -5399,7 +5399,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -5423,7 +5423,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -5433,7 +5433,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -5457,7 +5457,7 @@
           "status": "Kuota 397",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 397,
           "matches": true
         }
       ],
@@ -5467,7 +5467,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -5517,7 +5517,7 @@
           "status": "Kuota 398",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 398,
           "matches": true
         }
       ],
@@ -5527,7 +5527,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -5551,7 +5551,7 @@
           "status": "Kuota 399",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 399,
           "matches": true
         }
       ],
@@ -5561,7 +5561,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -5611,7 +5611,7 @@
           "status": "Kuota 399",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 399,
           "matches": true
         }
       ],
@@ -5621,7 +5621,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -5671,7 +5671,7 @@
           "status": "Kuota 398",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 398,
           "matches": true
         }
       ],
@@ -5681,7 +5681,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -5705,7 +5705,7 @@
           "status": "Kuota 398",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 398,
           "matches": true
         }
       ],
@@ -5715,7 +5715,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -5765,7 +5765,7 @@
           "status": "Kuota 398",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 398,
           "matches": true
         }
       ],
@@ -5775,7 +5775,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -5825,7 +5825,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -5835,7 +5835,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -5859,7 +5859,7 @@
           "status": "Kuota 399",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 399,
           "matches": true
         }
       ],
@@ -5869,7 +5869,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -5919,7 +5919,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -5929,7 +5929,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -5979,7 +5979,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -5989,7 +5989,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -6013,7 +6013,7 @@
           "status": "Kuota 399",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 399,
           "matches": true
         }
       ],
@@ -6023,7 +6023,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -6073,7 +6073,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -6083,7 +6083,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -6133,7 +6133,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -6143,7 +6143,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -6167,7 +6167,7 @@
           "status": "Kuota 399",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 399,
           "matches": true
         }
       ],
@@ -6177,7 +6177,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -6227,7 +6227,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -6237,7 +6237,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -6261,7 +6261,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -6271,7 +6271,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -6321,7 +6321,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -6331,7 +6331,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -6355,7 +6355,7 @@
           "status": "Kuota 397",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 397,
           "matches": true
         }
       ],
@@ -6365,7 +6365,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -6389,7 +6389,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -6399,7 +6399,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -6449,7 +6449,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -6459,7 +6459,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -6483,7 +6483,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -6493,7 +6493,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -6543,7 +6543,7 @@
           "status": "Kuota 397",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 397,
           "matches": true
         }
       ],
@@ -6553,7 +6553,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -6577,7 +6577,7 @@
           "status": "Kuota 398",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 398,
           "matches": true
         }
       ],
@@ -6587,7 +6587,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -6611,7 +6611,7 @@
           "status": "Kuota 399",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 399,
           "matches": true
         }
       ],
@@ -6621,7 +6621,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -6671,7 +6671,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -6681,7 +6681,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -6705,7 +6705,7 @@
           "status": "Kuota 399",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 399,
           "matches": true
         }
       ],
@@ -6715,7 +6715,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -6765,7 +6765,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -6775,7 +6775,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -6825,7 +6825,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -6835,7 +6835,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -6859,7 +6859,7 @@
           "status": "Kuota 399",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 399,
           "matches": true
         }
       ],
@@ -6869,7 +6869,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -6919,7 +6919,7 @@
           "status": "Kuota 399",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 399,
           "matches": true
         }
       ],
@@ -6929,7 +6929,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -6979,7 +6979,7 @@
           "status": "Kuota 399",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 399,
           "matches": true
         }
       ],
@@ -6989,7 +6989,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -7013,7 +7013,7 @@
           "status": "Kuota 398",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 398,
           "matches": true
         }
       ],
@@ -7023,7 +7023,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -7073,7 +7073,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -7083,7 +7083,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -7133,7 +7133,7 @@
           "status": "Kuota 399",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 399,
           "matches": true
         }
       ],
@@ -7143,7 +7143,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -7167,7 +7167,7 @@
           "status": "Kuota 398",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 398,
           "matches": true
         }
       ],
@@ -7177,7 +7177,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -7227,7 +7227,7 @@
           "status": "Kuota 400",
           "available": true,
           "price": 0,
-          "quota": null,
+          "quota": 400,
           "matches": true
         }
       ],
@@ -7237,7 +7237,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     }
