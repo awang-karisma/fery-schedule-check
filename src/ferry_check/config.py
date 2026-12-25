@@ -91,14 +91,14 @@ class Trip:
         }
 
 
-_TRIP_SEP = re.compile(r"\s*(?:→|->|>|\bto\b)\s*", re.IGNORECASE)
+_TRIP_SEP = re.compile(r"\s*(?:→|->|>|-|–|\bto\b)\s*", re.IGNORECASE)
 
 
 def parse_trips(text: str) -> list[tuple[str, str]]:
     """``"Banyuwangi > Bali; Bali > Lombok"`` → ``[("Banyuwangi", "Bali"), ("Bali", "Lombok")]``.
 
-    Trips are separated by ``;`` or new lines; origin and destination by ``>``, ``->``,
-    ``→`` or ``to``.
+    Trips are separated by ``;`` or new lines; origin and destination by ``-``, ``>``,
+    ``->``, ``→`` or ``to`` (no location name contains a dash).
     """
     trips = []
     for part in re.split(r"[;\n]+", text or ""):
@@ -106,7 +106,7 @@ def parse_trips(text: str) -> list[tuple[str, str]]:
             continue
         bits = _TRIP_SEP.split(part.strip())
         if len(bits) != 2 or not all(b.strip() for b in bits):
-            raise ConfigError(f"Cannot read trip {part.strip()!r}. Write it as 'Origin > Destination'")
+            raise ConfigError(f"Cannot read trip {part.strip()!r}. Write it as 'Origin - Destination'")
         trips.append((bits[0].strip(), bits[1].strip()))
     return trips
 
@@ -253,7 +253,7 @@ def load_trips(env: Mapping[str, str], providers: tuple[str, ...]) -> list[Trip]
     elif _str(env, "ORIGIN") and _str(env, "DESTINATION"):
         pairs = [(_str(env, "ORIGIN"), _str(env, "DESTINATION"))]
     else:
-        raise ConfigError("Set TRIPS (e.g. 'Banyuwangi > Bali; Bali > Lombok') or ORIGIN and DESTINATION")
+        raise ConfigError("Set TRIPS (e.g. 'Banyuwangi - Bali; Bali - Lombok') or ORIGIN and DESTINATION")
     trips, ids = [], set()
     for origin, destination in pairs:
         try:

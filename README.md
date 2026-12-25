@@ -42,7 +42,7 @@ fingerprint.
 5. Run **Actions → Ferry ticket check → Run workflow** once. The first run creates the `data`
    branch and sends one notification listing everything it found.
 
-A minimal setup is three secrets: `TRIPS` (e.g. `Banyuwangi > Bali; Bali > Lombok`),
+A minimal setup is three secrets: `TRIPS` (e.g. `Banyuwangi - Bali; Bali - Lombok`),
 `VEHICLE_CLASS` (or none for foot passengers) and one notification URL such as
 `DISCORD_WEBHOOK_URL`.
 
@@ -50,7 +50,7 @@ A minimal setup is three secrets: `TRIPS` (e.g. `Banyuwangi > Bali; Bali > Lombo
 
 | Secret | Example | Notes |
 | --- | --- | --- |
-| `TRIPS` | `Banyuwangi > Bali; Bali > Lombok` | One or more trips, separated by `;` or new lines. Write each as `Origin > Destination` (`->`, `→` and `to` work too), using locations from the list below. The checker maps each one to every provider's own routes. |
+| `TRIPS` | `Banyuwangi - Bali; Bali - Lombok` | One or more trips, separated by `;` or new lines. Write each as `Origin - Destination` (`>`, `->`, `→` and `to` work too), using locations from the list below. The checker maps each one to every provider's own routes. |
 | `ORIGIN`, `DESTINATION` | `Banyuwangi`, `Lombok` | Shortcut for a single trip, used when `TRIPS` is empty |
 | `VEHICLE_CLASS` | `IVA` | A code from the table below. Empty means foot passengers only. |
 | `PASSENGERS_ADULT` / `_CHILD` / `_INFANT` | `2` / `0` / `0` | Default 1 / 0 / 0 |
@@ -152,7 +152,7 @@ python -m venv .venv && .venv/bin/pip install -e '.[dev]'
 .venv/bin/python -m pytest
 
 # fetch and print, write nothing
-TRIPS="Banyuwangi > Bali; Bali > Lombok" PASSENGERS_ADULT=2 VEHICLE_CLASS=IVA \
+TRIPS="Banyuwangi - Bali; Bali - Lombok" PASSENGERS_ADULT=2 VEHICLE_CLASS=IVA \
   .venv/bin/python -m ferry_check probe
 
 # list routes; re-download them from both sites (then commit routes.json and docs/routes.md)
