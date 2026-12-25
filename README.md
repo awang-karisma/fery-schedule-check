@@ -50,7 +50,7 @@ A minimal setup is three secrets: `TRIPS` (e.g. `Banyuwangi - Bali; Bali - Lombo
 
 | Secret | Example | Notes |
 | --- | --- | --- |
-| `TRIPS` | `Banyuwangi - Bali; Bali - Lombok` | One or more trips, separated by `;` or new lines. Write each as `Origin - Destination` (`>`, `->`, `→` and `to` work too), using locations from the list below. The checker maps each one to every provider's own routes. |
+| `TRIPS` | `Banyuwangi - Bali; Bali - Lombok` | One or more trips, separated by `,`, `;` or new lines. Write each as `Origin - Destination` (`>`, `->`, `→` and `to` work too), using locations from the list below. The checker maps each one to every provider's own routes. |
 | `ORIGIN`, `DESTINATION` | `Banyuwangi`, `Lombok` | Shortcut for a single trip, used when `TRIPS` is empty |
 | `VEHICLE_CLASS` | `IVA` | A code from the table below. Empty means foot passengers only. |
 | `PASSENGERS_ADULT` / `_CHILD` / `_INFANT` | `2` / `0` / `0` | Default 1 / 0 / 0 |

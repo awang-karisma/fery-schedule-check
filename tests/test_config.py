@@ -66,6 +66,8 @@ def test_parse_trips():
     assert parse_trips("Banyuwangi -> Bali\nbali to lombok;") == [("Banyuwangi", "Bali"), ("bali", "lombok")]
     assert parse_trips("Padang Bai → Lembar") == [("Padang Bai", "Lembar")]
     assert parse_trips("Banyuwangi - Bali; Bali-Lombok") == [("Banyuwangi", "Bali"), ("Bali", "Lombok")]
+    assert parse_trips("lombok-bali,bali-banyuwangi, bali - situbondo") == [
+        ("lombok", "bali"), ("bali", "banyuwangi"), ("bali", "situbondo")]
     assert parse_trips("Tanjung Api Api – Bangka") == [("Tanjung Api Api", "Bangka")]
     with pytest.raises(ConfigError, match="Origin - Destination"):
         parse_trips("Bali - Lombok - Sumbawa")

@@ -97,11 +97,11 @@ _TRIP_SEP = re.compile(r"\s*(?:→|->|>|-|–|\bto\b)\s*", re.IGNORECASE)
 def parse_trips(text: str) -> list[tuple[str, str]]:
     """``"Banyuwangi > Bali; Bali > Lombok"`` → ``[("Banyuwangi", "Bali"), ("Bali", "Lombok")]``.
 
-    Trips are separated by ``;`` or new lines; origin and destination by ``-``, ``>``,
-    ``->``, ``→`` or ``to`` (no location name contains a dash).
+    Trips are separated by ``,``, ``;`` or new lines; origin and destination by ``-``,
+    ``>``, ``->``, ``→`` or ``to`` (no location name contains a comma or a dash).
     """
     trips = []
-    for part in re.split(r"[;\n]+", text or ""):
+    for part in re.split(r"[,;\n]+", text or ""):
         if not part.strip():
             continue
         bits = _TRIP_SEP.split(part.strip())
