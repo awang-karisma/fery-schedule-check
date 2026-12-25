@@ -1,0 +1,348 @@
+{
+ "code": 1,
+ "message": "Success",
+ "times": [
+  {
+   "id": "",
+   "text": ""
+  },
+  {
+   "id": "00:00:00-01:00:00-600",
+   "text": "00:00 - 01:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "600"
+  },
+  {
+   "id": "01:00:00-02:00:00-600",
+   "text": "01:00 - 02:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "600"
+  },
+  {
+   "id": "02:00:00-03:00:00-600",
+   "text": "02:00 - 03:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "600"
+  },
+  {
+   "id": "03:00:00-04:00:00-598",
+   "text": "03:00 - 04:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "598"
+  },
+  {
+   "id": "04:00:00-05:00:00-595",
+   "text": "04:00 - 05:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "595"
+  },
+  {
+   "id": "05:00:00-06:00:00-594",
+   "text": "05:00 - 06:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "594"
+  },
+  {
+   "id": "06:00:00-07:00:00-595",
+   "text": "06:00 - 07:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "595"
+  },
+  {
+   "id": "07:00:00-08:00:00-591",
+   "text": "07:00 - 08:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "591"
+  },
+  {
+   "id": "08:00:00-09:00:00-596",
+   "text": "08:00 - 09:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "596"
+  },
+  {
+   "id": "09:00:00-10:00:00-587",
+   "text": "09:00 - 10:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "587"
+  },
+  {
+   "id": "10:00:00-11:00:00-588",
+   "text": "10:00 - 11:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "588"
+  },
+  {
+   "id": "11:00:00-12:00:00-594",
+   "text": "11:00 - 12:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "594"
+  },
+  {
+   "id": "12:00:00-13:00:00-595",
+   "text": "12:00 - 13:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "595"
+  },
+  {
+   "id": "13:00:00-14:00:00-594",
+   "text": "13:00 - 14:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "594"
+  },
+  {
+   "id": "14:00:00-15:00:00-591",
+   "text": "14:00 - 15:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "591"
+  },
+  {
+   "id": "15:00:00-16:00:00-594",
+   "text": "15:00 - 16:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "594"
+  },
+  {
+   "id": "16:00:00-17:00:00-598",
+   "text": "16:00 - 17:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "598"
+  },
+  {
+   "id": "17:00:00-18:00:00-597",
+   "text": "17:00 - 18:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "597"
+  },
+  {
+   "id": "18:00:00-19:00:00-596",
+   "text": "18:00 - 19:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "596"
+  },
+  {
+   "id": "19:00:00-20:00:00-600",
+   "text": "19:00 - 20:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "600"
+  },
+  {
+   "id": "20:00:00-21:00:00-596",
+   "text": "20:00 - 21:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "596"
+  },
+  {
+   "id": "21:00:00-22:00:00-600",
+   "text": "21:00 - 22:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "600"
+  },
+  {
+   "id": "22:00:00-23:00:00-598",
+   "text": "22:00 - 23:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "598"
+  },
+  {
+   "id": "23:00:00-24:00:00-598",
+   "text": "23:00 - 00:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "598"
+  }
+ ],
+ "times_mobile": [
+  {
+   "id": "00:00:00-01:00:00-600",
+   "text": "00:00 - 01:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "600"
+  },
+  {
+   "id": "01:00:00-02:00:00-600",
+   "text": "01:00 - 02:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "600"
+  },
+  {
+   "id": "02:00:00-03:00:00-600",
+   "text": "02:00 - 03:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "600"
+  },
+  {
+   "id": "03:00:00-04:00:00-598",
+   "text": "03:00 - 04:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "598"
+  },
+  {
+   "id": "04:00:00-05:00:00-595",
+   "text": "04:00 - 05:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "595"
+  },
+  {
+   "id": "05:00:00-06:00:00-594",
+   "text": "05:00 - 06:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "594"
+  },
+  {
+   "id": "06:00:00-07:00:00-595",
+   "text": "06:00 - 07:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "595"
+  },
+  {
+   "id": "07:00:00-08:00:00-591",
+   "text": "07:00 - 08:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "591"
+  },
+  {
+   "id": "08:00:00-09:00:00-596",
+   "text": "08:00 - 09:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "596"
+  },
+  {
+   "id": "09:00:00-10:00:00-587",
+   "text": "09:00 - 10:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "587"
+  },
+  {
+   "id": "10:00:00-11:00:00-588",
+   "text": "10:00 - 11:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "588"
+  },
+  {
+   "id": "11:00:00-12:00:00-594",
+   "text": "11:00 - 12:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "594"
+  },
+  {
+   "id": "12:00:00-13:00:00-595",
+   "text": "12:00 - 13:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "595"
+  },
+  {
+   "id": "13:00:00-14:00:00-594",
+   "text": "13:00 - 14:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "594"
+  },
+  {
+   "id": "14:00:00-15:00:00-591",
+   "text": "14:00 - 15:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "591"
+  },
+  {
+   "id": "15:00:00-16:00:00-594",
+   "text": "15:00 - 16:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "594"
+  },
+  {
+   "id": "16:00:00-17:00:00-598",
+   "text": "16:00 - 17:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "598"
+  },
+  {
+   "id": "17:00:00-18:00:00-597",
+   "text": "17:00 - 18:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "597"
+  },
+  {
+   "id": "18:00:00-19:00:00-596",
+   "text": "18:00 - 19:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "596"
+  },
+  {
+   "id": "19:00:00-20:00:00-600",
+   "text": "19:00 - 20:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "600"
+  },
+  {
+   "id": "20:00:00-21:00:00-596",
+   "text": "20:00 - 21:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "596"
+  },
+  {
+   "id": "21:00:00-22:00:00-600",
+   "text": "21:00 - 22:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "600"
+  },
+  {
+   "id": "22:00:00-23:00:00-598",
+   "text": "22:00 - 23:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "598"
+  },
+  {
+   "id": "23:00:00-24:00:00-598",
+   "text": "23:00 - 00:00",
+   "disabled": false,
+   "countdown": "",
+   "kuota": "598"
+  }
+ ]
+}

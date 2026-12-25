@@ -17,7 +17,8 @@ The `data` branch holds only scraped data. The GitHub Pages site reads these fil
   },
   "trips": [
     { "id": "banyuwangi-bali", "label": "Banyuwangi → Bali", "origin": "Banyuwangi", "destination": "Bali",
-      "routes": [ { "provider": "ferizy", "label": "Tanjung Wangi → Celukan Bawang" } ],
+      "routes": [ { "provider": "ferizycom", "label": "Ketapang → Gilimanuk" },
+                  { "provider": "ferizy", "label": "Tanjung Wangi → Celukan Bawang" } ],
       "errors": { "ferizy": "Tanjung Wangi → Celukan Bawang: ProviderError: Vehicle class 'IVA' not on this Ferizy route…" } },
     { "id": "bali-lombok", "label": "Bali → Lombok", "origin": "Bali", "destination": "Lombok",
       "routes": [ { "provider": "ferizy", "label": "Padang Bai → Lembar" } ], "errors": {} }
@@ -27,7 +28,7 @@ The `data` branch holds only scraped data. The GitHub Pages site reads these fil
                 "fetched_at": "2026-12-25T15:00:00+07:00", "last_success_at": "2026-12-25T15:00:00+07:00", "last_changed_at": "2026-12-25T15:00:00+07:00",
                 "route": "Banyuwangi ke Lombok",
                 "url": "https://alp.co.id/lintasan/banyuwangi-ke-lombok-63" },
-    "ferizy": { "name": "Ferizy (trip.ferizy.com)", "status": "error",
+    "ferizy": { "name": "Ferizy Trip (trip.ferizy.com)", "status": "error",
                 "error": "HTTP 500 from api-gateway (blocked by WAF?)",
                 "fetched_at": "2026-12-25T15:00:00+07:00", "last_success_at": "2026-12-25T11:00:05+07:00", "last_changed_at": "2026-12-25T11:00:05+07:00",
                 "route": null, "url": "https://trip.ferizy.com/" }
@@ -70,6 +71,10 @@ The `data` branch holds only scraped data. The GitHub Pages site reads these fil
 - `last_run` is the run that last wrote data. Runs that find no data change write and deploy nothing.
 - `trips` lists the configured trips in order. Every schedule has `trip` (a trip `id`).
   `trips[*].errors` maps provider → error for routes of that trip that failed this run.
+- Provider keys: `alp` (alp.co.id), `ferizycom` (ferizy.com: Ketapang, Gilimanuk, Merak,
+  Bakauheni, Ciwandan) and `ferizy` (trip.ferizy.com: every other ASDP port). ferizy.com
+  schedules are hourly check-in slots; `ship` holds the service (`Reguler`, `Express`) and
+  the id is `ferizycom:<origin id>-<destination id>:<service id>:<date>T<HH:MM>`.
 - `providers[*].status` is `"ok"` when at least one route worked (`error` may still describe
   failed trips), or `"error"` when all failed. On error, that provider's previous
   schedules are kept with `"stale": true`.

@@ -1,0 +1,66 @@
+{
+ "code": 1,
+ "message": "success",
+ "data": {
+  "quota": {
+   "available_quota_label": "Tiket Tersedia",
+   "unavailable_quota_label": "Kuota Telah Habis",
+   "quota_count": "10"
+  },
+  "scheduleInfo": {
+   "origin_name": "Ketapang",
+   "destination_name": "Gilimanuk",
+   "depart_date": "2026-12-27",
+   "depart_time_start": "10:00:00",
+   "depart_time_end": "11:00:00",
+   "kuota": "600",
+   "service_name": "Kendaraan",
+   "ship_class_name": "Reguler",
+   "ship_class_id": "1",
+   "vehicle": {
+    "class_id": "9",
+    "length": 0,
+    "vehicle_name": "GOLONGAN IVA",
+    "vehicle_desc": "Kendaraan penumpang (mobil, jeep, sedan, minicab, minibus, mikrolet, station wagon) <5 meter",
+    "vehicle_capacity": "10"
+   },
+   "zone": {
+    "name": "KETAPANG",
+    "city": "JAWA TIMUR",
+    "time_zone": "WIB"
+   }
+  },
+  "fare": {
+   "vehicle": {
+    "count": 1,
+    "amount": 171400,
+    "totalAmount": 171400,
+    "currency": "IDR",
+    "label": "GOLONGAN IVA"
+   },
+   "adult": {
+    "count": 2,
+    "amount": 0,
+    "totalAmount": 0,
+    "currency": "IDR",
+    "label": "Dewasa (2 x Rp0)"
+   }
+  },
+  "totalFare": {
+   "amount": 171400,
+   "currency": "IDR"
+  },
+  "availability": {
+   "quota": 588,
+   "used_quota": "12",
+   "available_quota": 588,
+   "id": "355776",
+   "reserved_id": null,
+   "available_quota_reserved": "0"
+  },
+  "disclaimer": {
+   "shipSchedule": "Nama Kapal akan diinformasikan saat tiba di pelabuhan"
+  },
+  "fareId": "REDACTED"
+ }
+}

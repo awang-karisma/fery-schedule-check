@@ -1,8 +1,9 @@
 """Normalisation of ticket class names across providers.
 
-ALP names vehicle classes like ``Gol IV A: Sedan, Jeep dan sejenisnya``; Ferizy uses
-``Golongan IV - Penumpang`` with service code ``GOL IV A``. Users may write ``IV A``,
-``4A``, ``Gol IV Penumpang`` and so on. All of these reduce to ``("IV", "A")``.
+ALP names vehicle classes like ``Gol IV A: Sedan, Jeep dan sejenisnya``; Ferizy Trip uses
+``Golongan IV - Penumpang`` with service code ``GOL IV A``; ferizy.com uses ``GOLONGAN IVA``.
+Users may write ``IV A``, ``4A``, ``Gol IV Penumpang`` and so on. All of these reduce to
+``("IV", "A")``.
 """
 
 from __future__ import annotations
@@ -14,7 +15,9 @@ _TO_ROMAN = {1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI", 7: "VII", 8: "
 _SUFFIX = {"a": "A", "b": "B", "penumpang": "A", "barang": "B"}
 
 _VEHICLE_RE = re.compile(
-    r"^\s*(?:gol(?:ongan)?\.?\s*)?(?P<num>[ivx]+(?![a-z])|\d(?!\d))\s*-?\s*(?P<suf>a|b|penumpang|barang)?\b",
+    r"^\s*(?:gol(?:ongan)?\.?\s*)?"
+    r"(?:(?P<joined>[ivx]+)(?P<jsuf>[ab])(?![a-z])"  # GOLONGAN IVA, VIB
+    r"|(?P<num>[ivx]+(?![a-z])|\d(?!\d))\s*-?\s*(?P<suf>a|b|penumpang|barang)?\b)",
     re.IGNORECASE,
 )
 
@@ -35,11 +38,11 @@ def vehicle_key(text: str) -> tuple[str, str] | None:
     m = _VEHICLE_RE.search(text.strip())
     if not m:
         return None
-    num = m.group("num")
+    num = m.group("joined") or m.group("num")
     value = int(num) if num.isdigit() else _roman_value(num)
     if value not in _TO_ROMAN:
         return None
-    suffix = _SUFFIX.get((m.group("suf") or "").lower(), "")
+    suffix = _SUFFIX.get((m.group("jsuf") or m.group("suf") or "").lower(), "")
     return _TO_ROMAN[value], suffix
 
 

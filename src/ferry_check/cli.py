@@ -112,14 +112,16 @@ def cmd_catalog(args) -> int:
         catalog.load_routes.cache_clear()
         catalog.locations.cache_clear()
         refresh(catalog.routes_path())
-    rows = catalog.routes_table()
-    if args.markdown:
-        print("| From | To | ALP | Ferizy (port → port) |\n| --- | --- | --- | --- |")
-        for o, d, alp, fz in rows:
-            print(f"| {o} | {d} | {alp} | {fz} |")
+    from ferry_check.catalog import docs
+
+    if args.update_docs:
+        changed = docs.update_docs(Path.cwd())
+        print("Updated: " + ", ".join(str(p) for p in changed) if changed else "README.md and docs/routes.md are up to date")
+    elif args.markdown:
+        print(docs.routes_markdown(), end="")
     else:
-        for o, d, alp, fz in rows:
-            print(f"{o} → {d}: " + "; ".join(x for x in (f"ALP" if alp else "", f"Ferizy {fz}" if fz else "") if x))
+        for o, d, by in catalog.routes_table():
+            print(f"{o} → {d}: " + "; ".join(f"{catalog.PROVIDER_NAMES[p]} {', '.join(r)}" for p, r in by.items() if r))
     return 0
 
 
@@ -155,7 +157,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     cat = sub.add_parser("catalog", help="list supported routes (ORIGIN/DESTINATION values)")
     cat.add_argument("--refresh", action="store_true", help="re-download routes.json from both providers")
-    cat.add_argument("--markdown", action="store_true", help="print the README route table")
+    cat.add_argument("--markdown", action="store_true", help="print docs/routes.md")
+    cat.add_argument("--update-docs", action="store_true",
+                     help="rewrite the README location list and docs/routes.md (run from the repo root)")
     cat.set_defaults(func=cmd_catalog)
     return p
 

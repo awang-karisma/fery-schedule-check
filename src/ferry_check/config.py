@@ -242,7 +242,7 @@ class Config:
         return start, start + timedelta(days=self.window_days - 1)
 
 
-KNOWN_PROVIDERS = ("alp", "ferizy")
+KNOWN_PROVIDERS = ("alp", "ferizy", "ferizycom")
 
 
 def load_trips(env: Mapping[str, str], providers: tuple[str, ...]) -> list[Trip]:

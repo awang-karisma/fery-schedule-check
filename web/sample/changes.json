@@ -4,6 +4,16 @@
     "summary": "Banyuwangi → Lombok: 1 new departure, 1 availability change; Banyuwangi → Bali: Ferizy error (data kept as stale)",
     "added": [
       {
+        "id": "ferizycom:5-4:1:2026-12-25T15:00",
+        "provider": "ferizycom",
+        "route": "Ketapang → Gilimanuk",
+        "departure": "2026-12-25T15:00:00+07:00",
+        "departure_text": "25 Des 2026 15:00 WIB",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "banyuwangi-bali"
+      },
+      {
         "id": "alp:01mabd9q3wb6t1h5n8z2x7lm4d",
         "provider": "alp",
         "trip": "banyuwangi-lombok",

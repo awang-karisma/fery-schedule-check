@@ -77,7 +77,7 @@ def parse_ship_schedule(res: dict, label: str) -> tuple[list[TicketClass], bool]
 
 class FerizyProvider(Provider):
     key = "ferizy"
-    name = "Ferizy (trip.ferizy.com)"
+    name = "Ferizy Trip (trip.ferizy.com)"
     url = BOOKING_URL
 
     def setup(self):

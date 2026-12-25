@@ -1,0 +1,16 @@
+{
+ "code": 1,
+ "message": "1 data found.",
+ "count": 1,
+ "port_destination": [
+  {
+   "id": "",
+   "text": ""
+  },
+  {
+   "id": "4",
+   "text": "Gilimanuk, Bali",
+   "city": "BALI"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 """Route catalog: one set of location names, mapped to each provider's own routes.
 
-``routes.json`` holds every route both providers sell (refresh it with
+``routes.json`` holds every route the providers sell (refresh it with
 ``python -m ferry_check catalog --refresh``); ``locations.py`` groups provider stops into
 the locations users type in ``ORIGIN`` / ``DESTINATION``.
 """
@@ -17,7 +17,8 @@ from pathlib import Path
 from ferry_check.catalog.locations import GROUPS
 
 ROUTES_FILE = "routes.json"
-PROVIDERS = ("alp", "ferizy")
+PROVIDERS = ("alp", "ferizy", "ferizycom")
+PROVIDER_NAMES = {"alp": "ALP", "ferizy": "Ferizy Trip", "ferizycom": "Ferizy"}
 
 
 class UnknownLocation(ValueError):
@@ -27,11 +28,11 @@ class UnknownLocation(ValueError):
 @dataclass(frozen=True)
 class Route:
     provider: str
-    route_id: str
+    route_id: str  # ALP id; Ferizy Trip route id; ferizy.com "<origin id>-<destination id>"
     origin: str
     destination: str
     slug: str | None = None  # ALP
-    origin_province: str | None = None  # Ferizy, for the local time zone
+    origin_province: str | None = None  # Ferizy Trip / ferizy.com, for the local time zone
 
     @property
     def label(self) -> str:
@@ -46,9 +47,9 @@ def _norm(s: str) -> str:
 def load_routes() -> dict[str, list[Route]]:
     data = json.loads(resources.files(__package__).joinpath(ROUTES_FILE).read_text(encoding="utf-8"))
     return {
-        "alp": [Route("alp", r["route_id"], r["origin"], r["destination"], slug=r["slug"]) for r in data["alp"]],
-        "ferizy": [Route("ferizy", r["route_id"], r["origin"], r["destination"],
-                         origin_province=r.get("origin_province")) for r in data["ferizy"]],
+        provider: [Route(provider, str(r["route_id"]), r["origin"], r["destination"], slug=r.get("slug"),
+                         origin_province=r.get("origin_province")) for r in data.get(provider, [])]
+        for provider in PROVIDERS
     }
 
 
@@ -94,17 +95,15 @@ def find_routes(origin: str, destination: str) -> dict[str, list[Route]]:
     return found
 
 
-def routes_table() -> list[tuple[str, str, str, str]]:
-    """``(origin location, destination location, ALP route, Ferizy routes)`` for docs."""
+def routes_table() -> list[tuple[str, str, dict[str, list[str]]]]:
+    """``(origin location, destination location, {provider: [port → port labels]})`` for docs."""
     stop_to_loc = {(p, s): loc for loc, groups in locations().items() for p, stops in groups.items() for s in stops}
     pairs: dict[tuple[str, str], dict[str, list[str]]] = {}
     for provider, routes in load_routes().items():
         for r in routes:
             key = (stop_to_loc[(provider, r.origin)], stop_to_loc[(provider, r.destination)])
-            pairs.setdefault(key, {"alp": [], "ferizy": []})[provider].append(
-                r.label if provider == "ferizy" else "✓")
-    return [(o, d, ", ".join(sorted(set(v["alp"]))), ", ".join(sorted(v["ferizy"])))
-            for (o, d), v in sorted(pairs.items())]
+            pairs.setdefault(key, {p: [] for p in PROVIDERS})[provider].append(r.label)
+    return [(o, d, {p: sorted(v[p]) for p in PROVIDERS}) for (o, d), v in sorted(pairs.items())]
 
 
 def routes_path() -> Path:

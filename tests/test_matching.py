@@ -7,6 +7,8 @@ from ferry_check.matching import parse_vehicle_class, passenger_kind, vehicle_ke
     ("IV A", ("IV", "A")), ("4a", ("IV", "A")), ("Gol IV A: Sedan, Jeep", ("IV", "A")),
     ("Golongan IV - Penumpang", ("IV", "A")), ("GOL IV B", ("IV", "B")), ("Golongan II ", ("II", "")),
     ("Gol III: Sepeda Motor Roda 3", ("III", "")), ("Golongan IX", ("IX", "")), ("", None),
+    ("GOLONGAN IVA", ("IV", "A")), ("GOLONGAN VIB", ("VI", "B")), ("GOLONGAN VIII", ("VIII", "")),
+    ("Ivan", None),
 ])
 def test_vehicle_key(text, key):
     assert vehicle_key(text) == key

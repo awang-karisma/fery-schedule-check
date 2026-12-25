@@ -1,6 +1,6 @@
 # ferry-check
 
-Watches ferry ticket availability on **alp.co.id** and **trip.ferizy.com** every 10 minutes
+Watches ferry ticket availability on **alp.co.id**, **ferizy.com** and **trip.ferizy.com** every 10 minutes
 in GitHub Actions. It notifies you (Pushover, Discord, Slack or any webhook) when the schedule changes, keeps the
 scraped data on a separate `data` branch, and publishes a GitHub Pages site with the next 7
 days of departures.
@@ -10,9 +10,11 @@ Everything runs over plain HTTP from Python, with no browser:
 | Provider | Source | Login |
 | --- | --- | --- |
 | ALP | public route pages `alp.co.id/lintasan/<origin>-ke-<destination>-<id>` (status and price per class) | not needed |
-| Ferizy | the signed JSON API behind trip.ferizy.com: check-in slots and quota per class for your party | not needed |
+| Ferizy | the search form's JSON endpoints on ferizy.com (Ketapang, Gilimanuk, Merak, Bakauheni, Ciwandan): hourly check-in slots with quota, plus the fare, which also rejects a vehicle class the crossing does not carry | not needed |
+| Ferizy Trip | the signed JSON API behind trip.ferizy.com (every other ASDP port): check-in slots and quota per class for your party | not needed |
 
-Ferizy's API gateway sits behind a WAF that rejects plain Python HTTP clients, so requests
+ferizy.com and trip.ferizy.com are separate ASDP systems: ferizy.com's port list ends with
+"Pelabuhan Lainnya", a link to trip.ferizy.com. Ferizy Trip's API gateway sits behind a WAF that rejects plain Python HTTP clients, so requests
 go through [`curl_cffi`](https://github.com/lexiforest/curl_cffi) with a browser TLS
 fingerprint.
 
@@ -22,7 +24,7 @@ fingerprint.
 2. Compare with `schedules.json` on the `data` branch.
 3. **Notify only when the schedule differs.** That means a departure appeared or disappeared,
    a relevant class flipped availability, its status or price changed, or "your party can book
-   this" changed. Raw Ferizy quota numbers moving, departures passing, or the window rolling
+   this" changed. Raw quota numbers moving, departures passing, or the window rolling
    forward do not notify.
 4. If the scraped data changed in any way (quotas included), commit it to `data` and redeploy
    Pages. If nothing changed, nothing is committed or deployed.
@@ -55,39 +57,143 @@ A minimal setup is three secrets: `TRIPS` (e.g. `Banyuwangi - Bali; Bali - Lombo
 | `VEHICLE_CLASS` | `IVA` | A code from the table below. Empty means foot passengers only. |
 | `PASSENGERS_ADULT` / `_CHILD` / `_INFANT` | `2` / `0` / `0` | Default 1 / 0 / 0 |
 | `PASSENGER_CLASS` | `Eco` | Optional: only adult ticket types whose name contains this text |
-| `PROVIDERS` | `alp,ferizy` | Default: both. A provider that does not sell a trip is skipped for that trip. |
+| `PROVIDERS` | `alp,ferizycom,ferizy` | Default: all three (`alp`, `ferizycom` = ferizy.com, `ferizy` = trip.ferizy.com). A provider that does not sell a trip is skipped for that trip. |
 | `WINDOW_DAYS` | `7` | Days shown and checked, starting today |
-| `FERIZY_EMAIL` | | Optional: sent in the Ferizy schedule query, like the website does when logged in |
+| `FERIZY_EMAIL` | | Optional: sent in the Ferizy Trip schedule query, like the website does when logged in |
 
 #### Locations
 
-Use one of these names (case does not matter). An area name checks every port in it; a port
-name (for example `Padang Bai` or `Lembar`) checks only that port. The full list of routes,
-with the ports behind each name, is in [docs/routes.md](docs/routes.md).
+Use a name from the **Location** column (case does not matter). It checks every port listed
+next to it, at every provider that sells the trip. A port name (for example `Ketapang`,
+`Padang Bai` or `Lembar`) checks only that port. Every route, port to port, is in
+[docs/routes.md](docs/routes.md).
 
-- **ALP and Ferizy:** Banyuwangi ⇄ Lombok, Bitung ⇄ Ternate
-- **ALP only:** Surabaya ⇄ Lombok, Surabaya ⇄ Makassar, Bitung ⇄ Sofifi, Cilegon ⇄ Lampung
-- **Ferizy:** Adonara, Aimere, Ambon, Ampana, Babang, Bahaur, Bajoe, Bakalang, Bali, Balikpapan,
-  Banda Aceh, Bangka, Banyuwangi, Baranusa, Batam, Batang Dua, Batulicin, Baubau, Bawean, Biak,
-  Bintan, Bitung, Bulukumba, Calang, Dabo, Ende, Garongkong, Gorontalo, Gresik, Hansisi, Jampea,
-  Jepara, Kalabahi, Kangean, Kariangau, Karimun Jawa, Kayoa, Kendari, Kolaka, Kuala Tungkal,
-  Kupang, Labuan Bajo, Langara, Larantuka, Letung, Lewoleba, Lombok, Madura, Makian, Mamuju,
-  Manokwari, Matak, Melonguane, Mengkapan, Moti, Nabire, Naikliu, Namlea, Ndao, Nias, Nunukan,
-  Nusa Penida, Paciran, Padang, Pagimana, Palembang, Patimban, Penajam, Pontianak, Probolinggo,
-  Pulau Rinca, Pura, Raas, Raijua, Rote, Rum, Sabang, Sabu, Samosir, Sapudi, Sebawang, Selayar,
-  Sibolga, Sidangole, Sinabang, Situbondo, Siwa, Sofifi, Solor, Sumbawa, Surabaya, Tambelan,
-  Tanjung Balai Karimun, Tanjung Serdang, Tarakan, Teluk Gurita, Ternate, Toba, Tobelo,
-  Toli Toli, Tua Pejat, Waara, Waikelo, Waingapu, Waipirit, Waiwerang, Wakai
+The providers are three booking systems:
+- **ALP** (alp.co.id, key `alp`).
+- **Ferizy** (ferizy.com, key `ferizycom`): ASDP's main crossings, Ketapang ⇄ Gilimanuk,
+  Merak ⇄ Bakauheni and Ciwandan → Wika Beton.
+- **Ferizy Trip** (trip.ferizy.com, key `ferizy`): every other ASDP port.
+
+<!-- BEGIN locations (generated: catalog --update-docs) -->
+| Location | ALP | Ferizy Trip | Ferizy |
+| --- | --- | --- | --- |
+| Adonara |  | Adonara |  |
+| Ambon |  | Galala, Hunimua |  |
+| Ampana |  | Ampana |  |
+| Babang |  | Babang |  |
+| Bahaur |  | Bahaur |  |
+| Bajoe |  | Bajoe |  |
+| Bakalang |  | Bakalang |  |
+| Bali |  | Celukan Bawang, Padang Bai | Gilimanuk |
+| Balikpapan |  | Balikpapan, Kariangau |  |
+| Banda Aceh |  | Ulee Lheue |  |
+| Bangka |  | Tanjung Kalian |  |
+| Banyuwangi | Banyuwangi | Tanjung Wangi | Ketapang |
+| Baranusa |  | Baranusa |  |
+| Batam |  | Telaga Punggur |  |
+| Batang Dua |  | Batang Dua |  |
+| Batulicin |  | Batulicin |  |
+| Baubau |  | Baubau |  |
+| Bawean |  | Bawean |  |
+| Biak |  | Biak |  |
+| Bintan |  | Tanjung Uban |  |
+| Bitung | Bitung | Bitung |  |
+| Bulukumba |  | Bira |  |
+| Calang |  | Calang |  |
+| Cilegon | Cilegon |  | Ciwandan, Merak |
+| Dabo |  | Dabo |  |
+| Flores |  | Aimere, Ende, Labuan Bajo, Larantuka |  |
+| Garongkong |  | Garongkong |  |
+| Gorontalo |  | Gorontalo |  |
+| Gresik |  | Gresik |  |
+| Hansisi |  | Hansisi |  |
+| Jampea |  | Jampea |  |
+| Jepara |  | Jepara |  |
+| Kalabahi |  | Kalabahi |  |
+| Kangean |  | Kangean |  |
+| Karimun Jawa |  | Karimun Jawa |  |
+| Kayoa |  | Kayoa |  |
+| Kendari |  | Kendari |  |
+| Kolaka |  | Kolaka |  |
+| Kuala Tungkal |  | Kuala Tungkal |  |
+| Kupang |  | Kupang |  |
+| Lampung | Lampung |  | Bakauheni, Wika Beton |
+| Langara |  | Langara |  |
+| Letung |  | Letung |  |
+| Lewoleba |  | Lewoleba |  |
+| Lombok | Lombok | Kayangan, Lembar, Peltra Lembar |  |
+| Madura |  | Kalianget, Kamal |  |
+| Makassar | Makassar |  |  |
+| Makian |  | Makian |  |
+| Mamuju |  | Mamuju |  |
+| Manokwari |  | Manokwari |  |
+| Matak |  | Matak |  |
+| Melonguane |  | Melonguane |  |
+| Mengkapan |  | Mengkapan |  |
+| Moti |  | Moti |  |
+| Nabire |  | Nabire |  |
+| Naikliu |  | Naikliu |  |
+| Namlea |  | Namlea |  |
+| Ndao |  | Ndao |  |
+| Nias |  | Gunungsitoli |  |
+| Nunukan |  | Nunukan |  |
+| Nusa Penida |  | Nusa Penida |  |
+| Paciran |  | Paciran |  |
+| Padang |  | Padang |  |
+| Pagimana |  | Pagimana |  |
+| Palembang |  | Tanjung Api Api |  |
+| Patimban |  | Patimban |  |
+| Penajam |  | Penajam |  |
+| Pontianak |  | Dwikora Pontianak |  |
+| Probolinggo |  | Probolinggo |  |
+| Pulau Rinca |  | Pulau Rinca |  |
+| Pura |  | Pura |  |
+| Raas |  | Raas |  |
+| Raijua |  | Raijua |  |
+| Rote |  | Rote |  |
+| Rum |  | Rum |  |
+| Sabang |  | Balohan |  |
+| Sabu |  | Sabu |  |
+| Samosir |  | Ambarita |  |
+| Sapudi |  | Sapudi |  |
+| Sebawang |  | Sebawang |  |
+| Selayar |  | Pamatata |  |
+| Sibolga |  | Sibolga |  |
+| Sidangole |  | Sidangole |  |
+| Sinabang |  | Sinabang |  |
+| Situbondo |  | Jangkar |  |
+| Siwa |  | Siwa |  |
+| Sofifi | Sofifi | Sofifi |  |
+| Solor |  | Solor |  |
+| Sumba |  | Waikelo, Waingapu |  |
+| Sumbawa |  | Pototano, Sape |  |
+| Surabaya | Surabaya | Ujung |  |
+| Tambelan |  | Tambelan |  |
+| Tanjung Balai Karimun |  | Tanjung Balai Karimun |  |
+| Tanjung Serdang |  | Tanjung Serdang |  |
+| Tarakan |  | Tarakan |  |
+| Teluk Gurita |  | Teluk Gurita |  |
+| Ternate | Ternate | Bastiong, Ternate |  |
+| Toba |  | Ajibata |  |
+| Tobelo |  | Tobelo |  |
+| Toli Toli |  | Toli Toli |  |
+| Tua Pejat |  | Tua Pejat |  |
+| Waara |  | Waara |  |
+| Waipirit |  | Waipirit |  |
+| Waiwerang |  | Waiwerang |  |
+| Wakai |  | Wakai |  |
+<!-- END locations -->
 
 Not every pair is a route: the run stops with a clear error if no provider sells a trip.
-Merak ⇄ Bakauheni and Ketapang ⇄ Gilimanuk are not sold on either site.
 
 **Several trips** share the passengers and vehicle class. Each trip gets its own section on
 the page and its own notification when it changes. If one trip fails (for example because
 the route does not carry your vehicle class), the page shows the error on that trip. The
 other trips keep updating, and the failed trip keeps its last known data, marked stale.
-Example: Ferizy's only Banyuwangi → Bali route (Tanjung Wangi → Celukan Bawang) carries
-trucks only (`VB`), so it shows an error for `VEHICLE_CLASS=IVA`.
+Example: Banyuwangi → Bali is Ketapang → Gilimanuk on Ferizy plus Tanjung Wangi → Celukan
+Bawang on Ferizy Trip. Over Christmas and New Year 2026 the latter is a free crossing for
+trucks only (`VB`), so for `VEHICLE_CLASS=IVA` that route shows an error while Ketapang →
+Gilimanuk keeps updating.
 
 #### Vehicle classes (`VEHICLE_CLASS`)
 
@@ -155,10 +261,11 @@ python -m venv .venv && .venv/bin/pip install -e '.[dev]'
 TRIPS="Banyuwangi - Bali; Bali - Lombok" PASSENGERS_ADULT=2 VEHICLE_CLASS=IVA \
   .venv/bin/python -m ferry_check probe
 
-# list routes; re-download them from both sites (then commit routes.json and docs/routes.md)
+# list routes; re-download them from all three sites, then regenerate the README location
+# table and docs/routes.md (commit routes.json, README.md and docs/routes.md)
 .venv/bin/python -m ferry_check catalog
 .venv/bin/python -m ferry_check catalog --refresh
-.venv/bin/python -m ferry_check catalog --markdown   # body of docs/routes.md
+.venv/bin/python -m ferry_check catalog --update-docs
 
 # full run into a plain folder (no git), then preview the site
 ... .venv/bin/python -m ferry_check run --no-git --data-dir /tmp/fc-data --site-dir /tmp/fc-site
@@ -172,8 +279,8 @@ src/ferry_check/
   cli.py           entry point: run / build-site / probe
   config.py        environment → Config
   pipeline.py      fetch → merge → diff → store → notify
-  catalog/         routes.json (both providers' routes) + locations.py (names you type)
-  providers/       alp.py, ferizy.py (+ ferizy_api.py signing client), base.py
+  catalog/         routes.json (every provider's routes) + locations.py (names you type) + docs.py
+  providers/       alp.py, ferizycom.py (+ ferizycom_api.py), ferizy.py (+ ferizy_api.py signing client), base.py
   diff.py          what counts as a schedule difference
   snapshot.py      schedules.json / changes.json content
   store.py         data-branch files
@@ -187,8 +294,9 @@ docs/data-schema.md
 
 ## Notes
 
-- **Cost:** a run takes about 1–2 minutes, mostly Ferizy's one quota request per slot (about 90
-  a week on busy routes). That is free on a public repository. On a private repository, 144 runs
+- **Cost:** a run takes about 1–2 minutes, mostly Ferizy Trip's one quota request per slot (about
+  90 a week on busy routes). ferizy.com needs about 10 requests per route and service (one
+  per day plus a fare check). That is free on a public repository. On a private repository, 144 runs
   a day exceed the free Actions minutes, and Pages on private repositories needs a paid plan.
 - On public repositories GitHub disables scheduled workflows after 60 days without repository
   activity. Re-enable the workflow in the Actions tab if that happens.

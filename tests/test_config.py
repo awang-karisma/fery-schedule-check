@@ -78,7 +78,8 @@ def test_parse_trips():
 def test_multiple_trips():
     cfg = load_config({"TRIPS": "banyuwangi > bali; Bali > Lombok; Padang Bai > Lembar"})
     assert [t.label for t in cfg.trips] == ["Banyuwangi → Bali", "Bali → Lombok", "Padang Bai → Lembar"]
-    assert cfg.providers == ("ferizy",)
+    assert cfg.providers == ("ferizy", "ferizycom")  # Banyuwangi → Bali is also Ketapang → Gilimanuk
+    assert [r.label for r in cfg.trips[0].routes["ferizycom"]] == ["Ketapang → Gilimanuk"]
     # Padang Bai → Lembar is the same Ferizy route as Bali → Lombok: fetched once, for the first trip
     pairs = cfg.provider_routes("ferizy")
     assert [(t.id, r.label) for t, r in pairs] == [("banyuwangi-bali", "Tanjung Wangi → Celukan Bawang"),

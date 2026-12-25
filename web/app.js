@@ -12,8 +12,9 @@
   var IS_SAMPLE = search.get('sample') === '1';
   var BASE = IS_SAMPLE ? './sample/' : './';
 
-  var SHORT_NAMES = { alp: 'ALP', ferizy: 'Ferizy' };
-  var DEFAULT_PROVIDERS = ['alp', 'ferizy'];
+  // ferizycom = ferizy.com (main crossings), ferizy = trip.ferizy.com (every other port)
+  var SHORT_NAMES = { alp: 'ALP', ferizycom: 'Ferizy', ferizy: 'Ferizy Trip' };
+  var DEFAULT_PROVIDERS = ['alp', 'ferizycom', 'ferizy'];
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   var ZONES = { '+07:00': 'WIB', '+08:00': 'WITA', '+09:00': 'WIT' };
@@ -324,10 +325,13 @@
     return out;
   }
   function providerKeys() {
-    var keys = DEFAULT_PROVIDERS.slice();
-    var d = state.data;
-    if (d && d.providers) Object.keys(d.providers).forEach(function (k) { if (keys.indexOf(k) < 0) keys.push(k); });
-    if (d && d.schedules) d.schedules.forEach(function (s) { if (s.provider && keys.indexOf(s.provider) < 0) keys.push(s.provider); });
+    // providers present in the data, in the usual order; all known ones when there is no data
+    var d = state.data, seen = [];
+    if (d && d.providers) Object.keys(d.providers).forEach(function (k) { if (seen.indexOf(k) < 0) seen.push(k); });
+    if (d && d.schedules) d.schedules.forEach(function (s) { if (s.provider && seen.indexOf(s.provider) < 0) seen.push(s.provider); });
+    if (!seen.length) return DEFAULT_PROVIDERS.slice();
+    var keys = DEFAULT_PROVIDERS.filter(function (k) { return seen.indexOf(k) >= 0; });
+    seen.forEach(function (k) { if (keys.indexOf(k) < 0) keys.push(k); });
     return keys;
   }
 
@@ -733,7 +737,7 @@
     var others = classes.filter(function (c) { return !c.matches; });
     if (!mine.length) { mine = others; others = []; }
     var url = safeUrl(s.booking_url);
-    var isCheckin = s.provider === 'ferizy';
+    var isCheckin = s.provider === 'ferizy' || s.provider === 'ferizycom';
     var sub = [];
     if (s.ship) sub.push(s.ship);
     var ports = [s.origin_port, s.destination_port].filter(Boolean).join(' → ');
