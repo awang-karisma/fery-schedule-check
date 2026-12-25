@@ -14,6 +14,7 @@ import base64
 import hashlib
 import hmac
 import json
+import logging
 import time
 from datetime import datetime
 
@@ -59,6 +60,8 @@ def sign(method: str, path: str, token: str, body: str, ts: str, secret: str) ->
     return hmac.new(secret.encode(), message.encode(), hashlib.sha512).hexdigest()
 
 
+log = logging.getLogger(__name__)
+
 class FerizyApi:
     def __init__(self, session=None, timeout: float = 30.0, delay: float = 0.0):
         self.session = session or new_session(
@@ -94,6 +97,21 @@ class FerizyApi:
         if not self._token:
             self.authenticate()
         payload = json.dumps(body) if body is not None else ""
+        r = self._send(method, path, params, payload)
+        if r.status_code == 401:
+            # The site's public client shares one token that the server replaces from time
+            # to time; the old one then answers "Token has expired" / "Invalid Token".
+            log.info("Ferizy %s: token rejected (HTTP 401), signing in again", path)
+            self.authenticate()
+            r = self._send(method, path, params, payload)
+        if r.status_code not in accept_status:
+            check(r, f"Ferizy {path}")
+        try:
+            return r.json()
+        except ValueError as exc:
+            raise HttpError(f"Ferizy {path}: non-JSON response: {r.text[:200]}") from exc
+
+    def _send(self, method: str, path: str, params: dict[str, str] | None, payload: str):
         ts = timestamp()
         headers = {
             "Accept": "application/json",
@@ -108,13 +126,7 @@ class FerizyApi:
         }
         if self.delay:
             time.sleep(self.delay)
-        r = self.session.request(method, API_BASE + path, headers=headers, data=payload or None)
-        if r.status_code not in accept_status:
-            check(r, f"Ferizy {path}")
-        try:
-            return r.json()
-        except ValueError as exc:
-            raise HttpError(f"Ferizy {path}: non-JSON response: {r.text[:200]}") from exc
+        return self.session.request(method, API_BASE + path, headers=headers, data=payload or None)
 
     # Endpoints ---------------------------------------------------------
 

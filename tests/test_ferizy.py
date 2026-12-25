@@ -117,3 +117,52 @@ def test_route_errors_are_per_trip(monkeypatch, make_config):
     assert result.ok and result.ok_trips == {"bali-lombok"}
     assert list(result.trip_errors) == ["banyuwangi-bali"] and "boom" in result.error
     assert result.schedules and {s.trip for s in result.schedules} == {"bali-lombok"}
+
+
+class _Resp:
+    def __init__(self, status, data):
+        self.status_code, self._data, self.text = status, data, str(data)
+
+    def json(self):
+        return self._data
+
+
+def test_rejected_token_signs_in_again(monkeypatch):
+    """The public client's shared token is replaced server-side; a 401 means sign in again."""
+    from ferry_check.providers import ferizy_api as fa
+
+    class Session:
+        def __init__(self):
+            self.tokens = []
+
+        def request(self, method, url, headers=None, data=None):
+            self.tokens.append(headers["Authorization"])
+            if headers["Authorization"] == "Bearer old":
+                return _Resp(401, {"error": "Unauthorized", "message": "The Token has expired on 2026-12-25T09:24:46Z."})
+            return _Resp(200, {"originHarbour": {"data": [{"harbourId": "1"}]}})
+
+    api = fa.FerizyApi(session=Session())
+    logins = iter(["old", "new"])
+
+    def authenticate():
+        api._token, api._secret = next(logins), "secret"
+
+    monkeypatch.setattr(api, "authenticate", authenticate)
+    assert api.origins() == [{"harbourId": "1"}]
+    assert api.session.tokens == ["Bearer old", "Bearer new"]
+    assert api.origins() == [{"harbourId": "1"}]  # the new token is kept
+    assert api.session.tokens[-1] == "Bearer new"
+
+
+def test_second_401_is_an_error(monkeypatch):
+    from ferry_check.http import HttpError
+    from ferry_check.providers import ferizy_api as fa
+
+    class Session:
+        def request(self, method, url, headers=None, data=None):
+            return _Resp(401, {"responseCode": "401", "responseMessage": "Invalid Token"})
+
+    api = fa.FerizyApi(session=Session())
+    monkeypatch.setattr(api, "authenticate", lambda: setattr(api, "_token", "t") or setattr(api, "_secret", "s"))
+    with pytest.raises(HttpError, match="HTTP 401"):
+        api.origins()
