@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Ferry ticket availability</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip-link" href="#days-heading">Skip to schedules</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <p id="sample-banner" class="sample-banner" hidden>Showing sample data from <code>./sample/</code>.</p>
+      <h1 id="route-title">Ferry ticket availability</h1>
+      <p id="query-summary" class="query-summary"></p>
+      <p class="last-run"><strong>Last data update:</strong> <span id="last-run">–</span></p>
+      <p class="last-run-hint muted">The checker runs every 10 minutes; this page updates only when ticket data changes.</p>
+      <p class="generated">
+        <span>Data generated: <time id="generated-at">–</time></span>
+        <span id="generated-rel" class="rel"></span>
+        <span id="outdated-warning" class="outdated" hidden></span>
+      </p>
+      <p id="pages-note" class="pages-note" hidden></p>
+      <section aria-labelledby="providers-heading" class="providers">
+        <h2 id="providers-heading" class="visually-hidden">Provider status</h2>
+        <ul id="provider-status" class="provider-status"></ul>
+      </section>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="fetch-status" class="fetch-status">
+      <span id="fetch-status-text" role="status" aria-live="polite">Loading…</span>
+      <button type="button" id="refresh-btn" class="btn">Refresh now</button>
+    </div>
+
+    <form id="filters" class="filters" aria-label="Filters" onsubmit="return false">
+      <fieldset class="segmented">
+        <legend>Provider</legend>
+        <div id="provider-options" class="segmented-options">
+          <!-- filled by app.js; fallback options -->
+          <label><input type="radio" name="provider" value="all" checked> <span>All</span></label>
+          <label><input type="radio" name="provider" value="alp"> <span>ALP</span></label>
+          <label><input type="radio" name="provider" value="ferizy"> <span>Ferizy</span></label>
+        </div>
+      </fieldset>
+      <label class="checkbox">
+        <input type="checkbox" id="only-match" name="match">
+        <span>Only matching &amp; available</span>
+      </label>
+    </form>
+
+    <section aria-labelledby="days-heading" class="days-section">
+      <h2 id="days-heading" tabindex="-1">Departures <span id="window-range" class="muted"></span></h2>
+      <div id="days"></div>
+    </section>
+
+    <section aria-labelledby="changes-heading" class="changes-section">
+      <h2 id="changes-heading">Recent changes</h2>
+      <div id="changes"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p>Data is scraped every ~10 minutes from the providers' public websites. This page refreshes itself every 5 minutes. Always confirm on the provider's site before booking.</p>
+  </footer>
+
+  <noscript><p class="wrap error-box">This page needs JavaScript to display the schedules.</p></noscript>
+  <script src="./app.js"></script>
+</body>
+</html>

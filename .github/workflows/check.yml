@@ -1,0 +1,79 @@
+name: Ferry ticket check
+
+on:
+  schedule:
+    # Every 10 minutes, offset from :00 to avoid the top-of-hour queue (GitHub may still delay runs).
+    - cron: "4-59/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write   # push to the data branch
+  pages: write
+  id-token: write
+
+concurrency:
+  group: ferry-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    outputs:
+      deploy: ${{ steps.run.outputs.deploy }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install
+        run: python -m pip install .
+
+      - name: Check tickets
+        id: run
+        run: python -m ferry_check run --data-dir data --site-dir _site
+        env:
+          ORIGIN: ${{ secrets.ORIGIN }}
+          DESTINATION: ${{ secrets.DESTINATION }}
+          ALP_ORIGIN: ${{ secrets.ALP_ORIGIN }}
+          ALP_DESTINATION: ${{ secrets.ALP_DESTINATION }}
+          ALP_ROUTE: ${{ secrets.ALP_ROUTE }}
+          FERIZY_ORIGIN: ${{ secrets.FERIZY_ORIGIN }}
+          FERIZY_DESTINATION: ${{ secrets.FERIZY_DESTINATION }}
+          FERIZY_ROUTE_ID: ${{ secrets.FERIZY_ROUTE_ID }}
+          FERIZY_EMAIL: ${{ secrets.FERIZY_EMAIL }}
+          PROVIDERS: ${{ secrets.PROVIDERS }}
+          PASSENGERS_ADULT: ${{ secrets.PASSENGERS_ADULT }}
+          PASSENGERS_CHILD: ${{ secrets.PASSENGERS_CHILD }}
+          PASSENGERS_INFANT: ${{ secrets.PASSENGERS_INFANT }}
+          VEHICLE_CLASS: ${{ secrets.VEHICLE_CLASS }}
+          PASSENGER_CLASS: ${{ secrets.PASSENGER_CLASS }}
+          WINDOW_DAYS: ${{ secrets.WINDOW_DAYS }}
+          PUSHOVER_WEBHOOK_URL: ${{ secrets.PUSHOVER_WEBHOOK_URL }}
+          PUSHOVER_TOKEN: ${{ secrets.PUSHOVER_TOKEN }}
+          PUSHOVER_USER: ${{ secrets.PUSHOVER_USER }}
+          PUSHOVER_DEVICE: ${{ secrets.PUSHOVER_DEVICE }}
+          PUSHOVER_PRIORITY: ${{ secrets.PUSHOVER_PRIORITY }}
+          NOTIFY_ON_PROVIDER_ERROR: ${{ secrets.NOTIFY_ON_PROVIDER_ERROR }}
+          PAGES_URL: ${{ secrets.PAGES_URL }}
+
+      - name: Upload Pages artifact
+        if: steps.run.outputs.deploy == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: check
+    if: needs.check.outputs.deploy == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

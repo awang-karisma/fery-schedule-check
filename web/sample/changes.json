@@ -1,0 +1,83 @@
+[
+  {
+    "at": "2026-12-25T15:00:00+07:00",
+    "summary": "ALP: 1 new departure, 1 availability change; Ferizy: error (data kept as stale)",
+    "added": [
+      {
+        "id": "alp:01mabd9q3wb6t1h5n8z2x7lm4d",
+        "provider": "alp",
+        "departure": "2026-12-29T10:00:00+07:00",
+        "ship": "KM MUTIARA FERINDO II",
+        "match_available": true
+      }
+    ],
+    "removed": [],
+    "changed": [
+      {
+        "id": "alp:01mabcrt2k9w3q7v0d1yb6xe5n",
+        "provider": "alp",
+        "departure": "2026-12-25T22:00:00+07:00",
+        "ship": "KM LEGUNDI",
+        "details": [
+          "Gol IV A: Sedan, Jeep dan sejenisnya: Tersedia → Habis"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-25T14:20:00+07:00",
+    "summary": "Ferizy: 2 quota changes",
+    "added": [],
+    "removed": [],
+    "changed": [
+      {
+        "id": "ferizy:TWL-20261225-1400",
+        "provider": "ferizy",
+        "departure": "2026-12-25T14:00:00+07:00",
+        "ship": null,
+        "details": [
+          "Golongan IV A (Mobil Penumpang): quota 3 → 0",
+          "Golongan IV A (Mobil Penumpang): Tersedia → Kuota tidak tersedia"
+        ]
+      },
+      {
+        "id": "ferizy:TWL-20261226-0800",
+        "provider": "ferizy",
+        "departure": "2026-12-26T08:00:00+07:00",
+        "ship": null,
+        "details": [
+          "Golongan IV A (Mobil Penumpang): quota 4 → 1"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-25T12:40:00+07:00",
+    "summary": "ALP: 1 new departure, 1 departure removed; Ferizy: 1 new check-in slot",
+    "added": [
+      {
+        "id": "alp:01mabd4n5xg7e2j9s3c8v0kf6r",
+        "provider": "alp",
+        "departure": "2026-12-27T10:00:00+07:00",
+        "ship": "KM LEGUNDI",
+        "match_available": false
+      },
+      {
+        "id": "ferizy:TWL-20261228-2000",
+        "provider": "ferizy",
+        "departure": "2026-12-28T20:00:00+07:00",
+        "ship": null,
+        "match_available": false
+      }
+    ],
+    "removed": [
+      {
+        "id": "alp:01mabcx0p4f8k2d6w9r1t3y5hz",
+        "provider": "alp",
+        "departure": "2026-12-25T06:00:00+07:00",
+        "ship": "KM GILI NUSA"
+      }
+    ],
+    "changed": []
+  }
+]

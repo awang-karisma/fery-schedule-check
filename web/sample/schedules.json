@@ -1,0 +1,650 @@
+{
+  "generated_at": "2026-12-25T15:00:00+07:00",
+  "last_run": {
+    "at": "2026-12-25T15:00:00+07:00",
+    "run_number": "123",
+    "url": "https://github.com/example/ferry-check/actions/runs/1234567890"
+  },
+  "window": {
+    "from": "2026-12-25",
+    "to": "2026-12-31",
+    "days": 7
+  },
+  "query": {
+    "origin": "Banyuwangi",
+    "destination": "Lombok",
+    "passengers": {
+      "adult": 2,
+      "child": 0,
+      "infant": 0
+    },
+    "vehicle_class": "IV A"
+  },
+  "pages_note": "Sample data for local development: not real availability.",
+  "providers": {
+    "alp": {
+      "name": "ALP (alp.co.id)",
+      "status": "ok",
+      "error": null,
+      "fetched_at": "2026-12-25T15:00:00+07:00",
+      "route": "Banyuwangi ke Lombok",
+      "url": "https://alp.co.id/lintasan/banyuwangi-ke-lombok-63",
+      "last_success_at": "2026-12-25T15:00:00+07:00",
+      "last_changed_at": "2026-12-25T15:00:00+07:00"
+    },
+    "ferizy": {
+      "name": "Ferizy (trip.ferizy.com)",
+      "status": "error",
+      "error": "HTTP 500 from api-gateway (blocked by WAF?)",
+      "fetched_at": "2026-12-25T15:00:12+07:00",
+      "route": null,
+      "url": "https://trip.ferizy.com/",
+      "last_success_at": "2026-12-25T14:20:05+07:00",
+      "last_changed_at": "2026-12-25T14:20:05+07:00"
+    }
+  },
+  "schedules": [
+    {
+      "id": "ferizy:TWL-20261225-0800",
+      "provider": "ferizy",
+      "route": "Tanjung Wangi - Lembar",
+      "origin_port": "Tanjung Wangi",
+      "destination_port": "Lembar",
+      "ship": null,
+      "departure": "2026-12-25T08:00:00+07:00",
+      "departure_text": "25 Des 2026 08:00 WIB",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "classes": [
+        {
+          "name": "Golongan IV A (Mobil Penumpang)",
+          "status": "Tersedia",
+          "available": true,
+          "price": 1353500,
+          "quota": 12,
+          "matches": true
+        },
+        {
+          "name": "Golongan II (Sepeda Motor)",
+          "status": "Tersedia",
+          "available": true,
+          "price": 448500,
+          "quota": 40,
+          "matches": false
+        }
+      ],
+      "match_available": true
+    },
+    {
+      "id": "alp:01mabcrshhjs5b4cczzr4389t4",
+      "provider": "alp",
+      "route": "Banyuwangi ke Lombok",
+      "origin_port": "Tanjung Wangi",
+      "destination_port": "Gili Mas",
+      "ship": "KM MUTIARA FERINDO II",
+      "departure": "2026-12-25T10:00:00+07:00",
+      "departure_text": "25 Des 2026 10:00 WIB",
+      "arrival": "2026-12-25T21:00:00+08:00",
+      "arrival_text": "25 Des 2026 21:00 WITA",
+      "booking_url": "https://alp.co.id/ticket?action=add&schedule_uid=01mabcrshhjs5b4cczzr4389t4",
+      "stale": false,
+      "classes": [
+        {
+          "name": "Penumpang Dewasa",
+          "status": "Tersedia",
+          "available": true,
+          "price": 197000,
+          "quota": null,
+          "matches": false
+        },
+        {
+          "name": "Penumpang Anak",
+          "status": "Tersedia",
+          "available": true,
+          "price": 145000,
+          "quota": null,
+          "matches": false
+        },
+        {
+          "name": "Gol I: Sepeda",
+          "status": "Tersedia",
+          "available": true,
+          "price": 215000,
+          "quota": null,
+          "matches": false
+        },
+        {
+          "name": "Gol II: Sepeda Motor < 500cc",
+          "status": "Tersedia",
+          "available": true,
+          "price": 442000,
+          "quota": null,
+          "matches": false
+        },
+        {
+          "name": "Gol III: Sepeda Motor > 500cc",
+          "status": "Tersedia",
+          "available": true,
+          "price": 742000,
+          "quota": null,
+          "matches": false
+        },
+        {
+          "name": "Gol IV A: Sedan, Jeep dan sejenisnya",
+          "status": "Tersedia",
+          "available": true,
+          "price": 1341000,
+          "quota": null,
+          "matches": true
+        },
+        {
+          "name": "Gol IV B: Mobil Barang (Pick Up) dan sejenisnya",
+          "status": "Tersedia",
+          "available": true,
+          "price": 1210000,
+          "quota": null,
+          "matches": false
+        },
+        {
+          "name": "Gol V A: Bus Sedang",
+          "status": "Tersedia",
+          "available": true,
+          "price": 2650000,
+          "quota": null,
+          "matches": false
+        },
+        {
+          "name": "Gol V B: Truk Sedang",
+          "status": "Tersedia",
+          "available": true,
+          "price": 2380000,
+          "quota": null,
+          "matches": false
+        }
+      ],
+      "match_available": true
+    },
+    {
+      "id": "ferizy:TWL-20261225-1400",
+      "provider": "ferizy",
+      "route": "Tanjung Wangi - Lembar",
+      "origin_port": "Tanjung Wangi",
+      "destination_port": "Lembar",
+      "ship": null,
+      "departure": "2026-12-25T14:00:00+07:00",
+      "departure_text": "25 Des 2026 14:00 WIB",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "classes": [
+        {
+          "name": "Golongan IV A (Mobil Penumpang)",
+          "status": "Kuota tidak tersedia",
+          "available": false,
+          "price": null,
+          "quota": 0,
+          "matches": true
+        }
+      ],
+      "match_available": false
+    },
+    {
+      "id": "alp:01mabcrt2k9w3q7v0d1yb6xe5n",
+      "provider": "alp",
+      "route": "Banyuwangi ke Lombok",
+      "origin_port": "Tanjung Wangi",
+      "destination_port": "Gili Mas",
+      "ship": "KM LEGUNDI",
+      "departure": "2026-12-25T22:00:00+07:00",
+      "departure_text": "25 Des 2026 22:00 WIB",
+      "arrival": "2026-12-26T09:00:00+08:00",
+      "arrival_text": "26 Des 2026 09:00 WITA",
+      "booking_url": "https://alp.co.id/ticket?action=add&schedule_uid=01mabcrt2k9w3q7v0d1yb6xe5n",
+      "stale": false,
+      "classes": [
+        {
+          "name": "Penumpang Dewasa",
+          "status": "Tersedia",
+          "available": true,
+          "price": 197000,
+          "quota": null,
+          "matches": false
+        },
+        {
+          "name": "Penumpang Anak",
+          "status": "Tersedia",
+          "available": true,
+          "price": 145000,
+          "quota": null,
+          "matches": false
+        },
+        {
+          "name": "Gol I: Sepeda",
+          "status": "Tersedia",
+          "available": true,
+          "price": 215000,
+          "quota": null,
+          "matches": false
+        },
+        {
+          "name": "Gol II: Sepeda Motor < 500cc",
+          "status": "Tersedia",
+          "available": true,
+          "price": 442000,
+          "quota": null,
+          "matches": false
+        },
+        {
+          "name": "Gol III: Sepeda Motor > 500cc",
+          "status": "Tersedia",
+          "available": true,
+          "price": 742000,
+          "quota": null,
+          "matches": false
+        },
+        {
+          "name": "Gol IV A: Sedan, Jeep dan sejenisnya",
+          "status": "Habis",
+          "available": false,
+          "price": 1341000,
+          "quota": null,
+          "matches": true
+        },
+        {
+          "name": "Gol IV B: Mobil Barang (Pick Up) dan sejenisnya",
+          "status": "Tersedia",
+          "available": true,
+          "price": 1210000,
+          "quota": null,
+          "matches": false
+        },
+        {
+          "name": "Gol V A: Bus Sedang",
+          "status": "Tersedia",
+          "available": true,
+          "price": 2650000,
+          "quota": null,
+          "matches": false
+        },
+        {
+          "name": "Gol V B: Truk Sedang",
+          "status": "Tersedia",
+          "available": true,
+          "price": 2380000,
+          "quota": null,
+          "matches": false
+        }
+      ],
+      "match_available": false
+    },
+    {
+      "id": "ferizy:TWL-20261226-0800",
+      "provider": "ferizy",
+      "route": "Tanjung Wangi - Lembar",
+      "origin_port": "Tanjung Wangi",
+      "destination_port": "Lembar",
+      "ship": null,
+      "departure": "2026-12-26T08:00:00+07:00",
+      "departure_text": "26 Des 2026 08:00 WIB",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "classes": [
+        {
+          "name": "Golongan IV A (Mobil Penumpang)",
+          "status": "Tersedia",
+          "available": true,
+          "price": 1353500,
+          "quota": 1,
+          "matches": true
+        },
+        {
+          "name": "Golongan II (Sepeda Motor)",
+          "status": "Tersedia",
+          "available": true,
+          "price": 448500,
+          "quota": 40,
+          "matches": false
+        }
+      ],
+      "match_available": true
+    },
+    {
+      "id": "alp:01mabd0a7hc2m8r4tq6p1wz3yk",
+      "provider": "alp",
+      "route": "Banyuwangi ke Lombok",
+      "origin_port": "Tanjung Wangi",
+      "destination_port": "Gili Mas",
+      "ship": "KM MUTIARA FERINDO II",
+      "departure": "2026-12-26T10:00:00+07:00",
+      "departure_text": "26 Des 2026 10:00 WIB",
+      "arrival": "2026-12-26T21:00:00+08:00",
+      "arrival_text": "26 Des 2026 21:00 WITA",
+      "booking_url": "https://alp.co.id/ticket?action=add&schedule_uid=01mabd0a7hc2m8r4tq6p1wz3yk",
+      "stale": false,
+      "classes": [
+        {
+          "name": "Penumpang Dewasa",
+          "status": "Tersedia",
+          "available": true,
+          "price": 197000,
+          "quota": null,
+          "matches": false
+        },
+        {
+          "name": "Penumpang Anak",
+          "status": "Tersedia",
+          "available": true,
+          "price": 145000,
+          "quota": null,
+          "matches": false
+        },
+        {
+          "name": "Gol I: Sepeda",
+          "status": "Tersedia",
+          "available": true,
+          "price": 215000,
+          "quota": null,
+          "matches": false
+        },
+        {
+          "name": "Gol II: Sepeda Motor < 500cc",
+          "status": "Tersedia",
+          "available": true,
+          "price": 442000,
+          "quota": null,
+          "matches": false
+        },
+        {
+          "name": "Gol III: Sepeda Motor > 500cc",
+          "status": "Tersedia",
+          "available": true,
+          "price": 742000,
+          "quota": null,
+          "matches": false
+        },
+        {
+          "name": "Gol IV A: Sedan, Jeep dan sejenisnya",
+          "status": "Tersedia",
+          "available": true,
+          "price": 1341000,
+          "quota": null,
+          "matches": true
+        },
+        {
+          "name": "Gol IV B: Mobil Barang (Pick Up) dan sejenisnya",
+          "status": "Tersedia",
+          "available": true,
+          "price": 1210000,
+          "quota": null,
+          "matches": false
+        },
+        {
+          "name": "Gol V A: Bus Sedang",
+          "status": "Tersedia",
+          "available": true,
+          "price": 2650000,
+          "quota": null,
+          "matches": false
+        },
+        {
+          "name": "Gol V B: Truk Sedang",
+          "status": "Tersedia",
+          "available": true,
+          "price": 2380000,
+          "quota": null,
+          "matches": false
+        }
+      ],
+      "match_available": true
+    },
+    {
+      "id": "alp:01mabd4n5xg7e2j9s3c8v0kf6r",
+      "provider": "alp",
+      "route": "Banyuwangi ke Lombok",
+      "origin_port": "Tanjung Wangi",
+      "destination_port": "Gili Mas",
+      "ship": "KM LEGUNDI",
+      "departure": "2026-12-27T10:00:00+07:00",
+      "departure_text": "27 Des 2026 10:00 WIB",
+      "arrival": "2026-12-27T21:00:00+08:00",
+      "arrival_text": "27 Des 2026 21:00 WITA",
+      "booking_url": "https://alp.co.id/ticket?action=add&schedule_uid=01mabd4n5xg7e2j9s3c8v0kf6r",
+      "stale": false,
+      "classes": [
+        {
+          "name": "Penumpang Dewasa",
+          "status": "Habis",
+          "available": false,
+          "price": 197000,
+          "quota": null,
+          "matches": false
+        },
+        {
+          "name": "Penumpang Anak",
+          "status": "Habis",
+          "available": false,
+          "price": 145000,
+          "quota": null,
+          "matches": false
+        },
+        {
+          "name": "Gol I: Sepeda",
+          "status": "Habis",
+          "available": false,
+          "price": 215000,
+          "quota": null,
+          "matches": false
+        },
+        {
+          "name": "Gol II: Sepeda Motor < 500cc",
+          "status": "Habis",
+          "available": false,
+          "price": 442000,
+          "quota": null,
+          "matches": false
+        },
+        {
+          "name": "Gol III: Sepeda Motor > 500cc",
+          "status": "Habis",
+          "available": false,
+          "price": 742000,
+          "quota": null,
+          "matches": false
+        },
+        {
+          "name": "Gol IV A: Sedan, Jeep dan sejenisnya",
+          "status": "Habis",
+          "available": false,
+          "price": 1341000,
+          "quota": null,
+          "matches": true
+        },
+        {
+          "name": "Gol IV B: Mobil Barang (Pick Up) dan sejenisnya",
+          "status": "Habis",
+          "available": false,
+          "price": 1210000,
+          "quota": null,
+          "matches": false
+        },
+        {
+          "name": "Gol V A: Bus Sedang",
+          "status": "Habis",
+          "available": false,
+          "price": 2650000,
+          "quota": null,
+          "matches": false
+        },
+        {
+          "name": "Gol V B: Truk Sedang",
+          "status": "Habis",
+          "available": false,
+          "price": 2380000,
+          "quota": null,
+          "matches": false
+        }
+      ],
+      "match_available": false
+    },
+    {
+      "id": "ferizy:TWL-20261228-0800",
+      "provider": "ferizy",
+      "route": "Tanjung Wangi - Lembar",
+      "origin_port": "Tanjung Wangi",
+      "destination_port": "Lembar",
+      "ship": null,
+      "departure": "2026-12-28T08:00:00+07:00",
+      "departure_text": "28 Des 2026 08:00 WIB",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "classes": [
+        {
+          "name": "Golongan IV A (Mobil Penumpang)",
+          "status": "Tersedia",
+          "available": true,
+          "price": 1353500,
+          "quota": 5,
+          "matches": true
+        },
+        {
+          "name": "Golongan II (Sepeda Motor)",
+          "status": "Tersedia",
+          "available": true,
+          "price": 448500,
+          "quota": 40,
+          "matches": false
+        }
+      ],
+      "match_available": true
+    },
+    {
+      "id": "ferizy:TWL-20261228-2000",
+      "provider": "ferizy",
+      "route": "Tanjung Wangi - Lembar",
+      "origin_port": "Tanjung Wangi",
+      "destination_port": "Lembar",
+      "ship": null,
+      "departure": "2026-12-28T20:00:00+07:00",
+      "departure_text": "28 Des 2026 20:00 WIB",
+      "arrival": null,
+      "arrival_text": null,
+      "booking_url": "https://trip.ferizy.com/",
+      "stale": true,
+      "classes": [
+        {
+          "name": "Golongan IV A (Mobil Penumpang)",
+          "status": "Penuh",
+          "available": false,
+          "price": 1353500,
+          "quota": 0,
+          "matches": true
+        },
+        {
+          "name": "Golongan II (Sepeda Motor)",
+          "status": "Tersedia",
+          "available": true,
+          "price": 448500,
+          "quota": 40,
+          "matches": false
+        }
+      ],
+      "match_available": false
+    },
+    {
+      "id": "alp:01mabd9q3wb6t1h5n8z2x7lm4d",
+      "provider": "alp",
+      "route": "Banyuwangi ke Lombok",
+      "origin_port": "Tanjung Wangi",
+      "destination_port": "Gili Mas",
+      "ship": "KM MUTIARA FERINDO II",
+      "departure": "2026-12-29T10:00:00+07:00",
+      "departure_text": "29 Des 2026 10:00 WIB",
+      "arrival": "2026-12-29T21:00:00+08:00",
+      "arrival_text": "29 Des 2026 21:00 WITA",
+      "booking_url": "https://alp.co.id/ticket?action=add&schedule_uid=01mabd9q3wb6t1h5n8z2x7lm4d",
+      "stale": false,
+      "classes": [
+        {
+          "name": "Penumpang Dewasa",
+          "status": "Tersedia",
+          "available": true,
+          "price": 197000,
+          "quota": null,
+          "matches": false
+        },
+        {
+          "name": "Penumpang Anak",
+          "status": "Tersedia",
+          "available": true,
+          "price": 145000,
+          "quota": null,
+          "matches": false
+        },
+        {
+          "name": "Gol I: Sepeda",
+          "status": "Tersedia",
+          "available": true,
+          "price": 215000,
+          "quota": null,
+          "matches": false
+        },
+        {
+          "name": "Gol II: Sepeda Motor < 500cc",
+          "status": "Tersedia",
+          "available": true,
+          "price": 442000,
+          "quota": null,
+          "matches": false
+        },
+        {
+          "name": "Gol III: Sepeda Motor > 500cc",
+          "status": "Tersedia",
+          "available": true,
+          "price": 742000,
+          "quota": null,
+          "matches": false
+        },
+        {
+          "name": "Gol IV A: Sedan, Jeep dan sejenisnya",
+          "status": "Tersedia",
+          "available": true,
+          "price": 1341000,
+          "quota": null,
+          "matches": true
+        },
+        {
+          "name": "Gol IV B: Mobil Barang (Pick Up) dan sejenisnya",
+          "status": "Tersedia",
+          "available": true,
+          "price": 1210000,
+          "quota": null,
+          "matches": false
+        },
+        {
+          "name": "Gol V A: Bus Sedang",
+          "status": "Tersedia",
+          "available": true,
+          "price": 2650000,
+          "quota": null,
+          "matches": false
+        },
+        {
+          "name": "Gol V B: Truk Sedang",
+          "status": "Tersedia",
+          "available": true,
+          "price": 2380000,
+          "quota": null,
+          "matches": false
+        }
+      ],
+      "match_available": true
+    }
+  ]
+}

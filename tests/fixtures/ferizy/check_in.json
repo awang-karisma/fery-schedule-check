@@ -1,0 +1,733 @@
+{
+ "responseCode": "200",
+ "responseMessage": "Ferizy Service - RsRsScheduleCheckInRf Success",
+ "responseReferenceNo": "27ca2d997f0b4eb098fd3eb8ec77bb04",
+ "jadwalMasukPelabuhan": {
+  "id": "jadwal-masuk-pelabuhan",
+  "name": "Jadwal Masuk Pelabuhan (Check In)",
+  "tanggalMulai": "2026-12-26",
+  "tanggalSelesai": "2036-11-02",
+  "data": [
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794338",
+    "dateDeparture": "2026-12-25",
+    "timeDeparture": "16:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794339",
+    "dateDeparture": "2026-12-25",
+    "timeDeparture": "18:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794340",
+    "dateDeparture": "2026-12-25",
+    "timeDeparture": "21:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794341",
+    "dateDeparture": "2026-12-25",
+    "timeDeparture": "22:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794342",
+    "dateDeparture": "2026-12-26",
+    "timeDeparture": "00:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794343",
+    "dateDeparture": "2026-12-26",
+    "timeDeparture": "01:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794344",
+    "dateDeparture": "2026-12-26",
+    "timeDeparture": "04:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794345",
+    "dateDeparture": "2026-12-26",
+    "timeDeparture": "06:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794346",
+    "dateDeparture": "2026-12-26",
+    "timeDeparture": "09:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794347",
+    "dateDeparture": "2026-12-26",
+    "timeDeparture": "11:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794348",
+    "dateDeparture": "2026-12-26",
+    "timeDeparture": "13:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794349",
+    "dateDeparture": "2026-12-26",
+    "timeDeparture": "15:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794350",
+    "dateDeparture": "2026-12-26",
+    "timeDeparture": "16:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794351",
+    "dateDeparture": "2026-12-26",
+    "timeDeparture": "18:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794352",
+    "dateDeparture": "2026-12-26",
+    "timeDeparture": "21:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794353",
+    "dateDeparture": "2026-12-26",
+    "timeDeparture": "22:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794354",
+    "dateDeparture": "2026-12-27",
+    "timeDeparture": "00:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794355",
+    "dateDeparture": "2026-12-27",
+    "timeDeparture": "01:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794356",
+    "dateDeparture": "2026-12-27",
+    "timeDeparture": "04:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794357",
+    "dateDeparture": "2026-12-27",
+    "timeDeparture": "06:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794358",
+    "dateDeparture": "2026-12-27",
+    "timeDeparture": "09:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794359",
+    "dateDeparture": "2026-12-27",
+    "timeDeparture": "11:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794360",
+    "dateDeparture": "2026-12-27",
+    "timeDeparture": "13:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794361",
+    "dateDeparture": "2026-12-27",
+    "timeDeparture": "15:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794362",
+    "dateDeparture": "2026-12-27",
+    "timeDeparture": "16:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794363",
+    "dateDeparture": "2026-12-27",
+    "timeDeparture": "18:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794364",
+    "dateDeparture": "2026-12-27",
+    "timeDeparture": "21:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794365",
+    "dateDeparture": "2026-12-27",
+    "timeDeparture": "22:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794366",
+    "dateDeparture": "2026-12-28",
+    "timeDeparture": "00:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794367",
+    "dateDeparture": "2026-12-28",
+    "timeDeparture": "01:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794368",
+    "dateDeparture": "2026-12-28",
+    "timeDeparture": "04:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794369",
+    "dateDeparture": "2026-12-28",
+    "timeDeparture": "06:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794370",
+    "dateDeparture": "2026-12-28",
+    "timeDeparture": "09:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794371",
+    "dateDeparture": "2026-12-28",
+    "timeDeparture": "11:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794372",
+    "dateDeparture": "2026-12-28",
+    "timeDeparture": "13:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794373",
+    "dateDeparture": "2026-12-28",
+    "timeDeparture": "15:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794374",
+    "dateDeparture": "2026-12-28",
+    "timeDeparture": "16:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794375",
+    "dateDeparture": "2026-12-28",
+    "timeDeparture": "18:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794376",
+    "dateDeparture": "2026-12-28",
+    "timeDeparture": "21:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794377",
+    "dateDeparture": "2026-12-28",
+    "timeDeparture": "22:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794378",
+    "dateDeparture": "2026-12-29",
+    "timeDeparture": "00:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794379",
+    "dateDeparture": "2026-12-29",
+    "timeDeparture": "01:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794380",
+    "dateDeparture": "2026-12-29",
+    "timeDeparture": "04:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794381",
+    "dateDeparture": "2026-12-29",
+    "timeDeparture": "06:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794382",
+    "dateDeparture": "2026-12-29",
+    "timeDeparture": "09:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794383",
+    "dateDeparture": "2026-12-29",
+    "timeDeparture": "11:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794384",
+    "dateDeparture": "2026-12-29",
+    "timeDeparture": "13:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794385",
+    "dateDeparture": "2026-12-29",
+    "timeDeparture": "15:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794386",
+    "dateDeparture": "2026-12-29",
+    "timeDeparture": "16:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794387",
+    "dateDeparture": "2026-12-29",
+    "timeDeparture": "18:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794388",
+    "dateDeparture": "2026-12-29",
+    "timeDeparture": "21:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794389",
+    "dateDeparture": "2026-12-29",
+    "timeDeparture": "22:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794390",
+    "dateDeparture": "2026-12-30",
+    "timeDeparture": "00:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794391",
+    "dateDeparture": "2026-12-30",
+    "timeDeparture": "01:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794392",
+    "dateDeparture": "2026-12-30",
+    "timeDeparture": "04:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794393",
+    "dateDeparture": "2026-12-30",
+    "timeDeparture": "06:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794394",
+    "dateDeparture": "2026-12-30",
+    "timeDeparture": "09:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794395",
+    "dateDeparture": "2026-12-30",
+    "timeDeparture": "11:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794396",
+    "dateDeparture": "2026-12-30",
+    "timeDeparture": "13:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794397",
+    "dateDeparture": "2026-12-30",
+    "timeDeparture": "15:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794398",
+    "dateDeparture": "2026-12-30",
+    "timeDeparture": "16:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794399",
+    "dateDeparture": "2026-12-30",
+    "timeDeparture": "18:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794400",
+    "dateDeparture": "2026-12-30",
+    "timeDeparture": "21:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794401",
+    "dateDeparture": "2026-12-30",
+    "timeDeparture": "22:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794402",
+    "dateDeparture": "2026-12-31",
+    "timeDeparture": "00:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794403",
+    "dateDeparture": "2026-12-31",
+    "timeDeparture": "01:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794404",
+    "dateDeparture": "2026-12-31",
+    "timeDeparture": "04:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794405",
+    "dateDeparture": "2026-12-31",
+    "timeDeparture": "06:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794406",
+    "dateDeparture": "2026-12-31",
+    "timeDeparture": "09:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794407",
+    "dateDeparture": "2026-12-31",
+    "timeDeparture": "11:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794408",
+    "dateDeparture": "2026-12-31",
+    "timeDeparture": "13:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794409",
+    "dateDeparture": "2026-12-31",
+    "timeDeparture": "15:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794410",
+    "dateDeparture": "2026-12-31",
+    "timeDeparture": "16:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794411",
+    "dateDeparture": "2026-12-31",
+    "timeDeparture": "18:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794412",
+    "dateDeparture": "2026-12-31",
+    "timeDeparture": "21:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380794413",
+    "dateDeparture": "2026-12-31",
+    "timeDeparture": "22:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380795763",
+    "dateDeparture": "2026-12-25",
+    "timeDeparture": "19:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380795764",
+    "dateDeparture": "2026-12-26",
+    "timeDeparture": "19:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380795765",
+    "dateDeparture": "2026-12-27",
+    "timeDeparture": "19:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380795766",
+    "dateDeparture": "2026-12-28",
+    "timeDeparture": "19:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380795767",
+    "dateDeparture": "2026-12-29",
+    "timeDeparture": "19:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380795768",
+    "dateDeparture": "2026-12-30",
+    "timeDeparture": "19:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380795769",
+    "dateDeparture": "2026-12-31",
+    "timeDeparture": "19:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380802552",
+    "dateDeparture": "2027-01-01",
+    "timeDeparture": "01:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380802553",
+    "dateDeparture": "2027-01-01",
+    "timeDeparture": "04:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380802554",
+    "dateDeparture": "2027-01-01",
+    "timeDeparture": "11:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380802557",
+    "dateDeparture": "2027-01-01",
+    "timeDeparture": "13:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380802561",
+    "dateDeparture": "2027-01-01",
+    "timeDeparture": "21:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380802562",
+    "dateDeparture": "2027-01-01",
+    "timeDeparture": "22:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380802563",
+    "dateDeparture": "2027-01-02",
+    "timeDeparture": "00:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380802564",
+    "dateDeparture": "2027-01-02",
+    "timeDeparture": "02:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380802565",
+    "dateDeparture": "2027-01-02",
+    "timeDeparture": "04:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380802566",
+    "dateDeparture": "2027-01-02",
+    "timeDeparture": "06:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380802567",
+    "dateDeparture": "2027-01-02",
+    "timeDeparture": "08:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380802568",
+    "dateDeparture": "2027-01-02",
+    "timeDeparture": "10:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380802569",
+    "dateDeparture": "2027-01-02",
+    "timeDeparture": "12:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380802570",
+    "dateDeparture": "2027-01-02",
+    "timeDeparture": "14:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380802571",
+    "dateDeparture": "2027-01-02",
+    "timeDeparture": "16:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380802572",
+    "dateDeparture": "2027-01-02",
+    "timeDeparture": "18:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380802573",
+    "dateDeparture": "2027-01-02",
+    "timeDeparture": "20:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380802574",
+    "dateDeparture": "2027-01-02",
+    "timeDeparture": "22:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380802924",
+    "dateDeparture": "2027-01-01",
+    "timeDeparture": "00:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380802925",
+    "dateDeparture": "2027-01-01",
+    "timeDeparture": "06:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380802927",
+    "dateDeparture": "2027-01-01",
+    "timeDeparture": "09:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380802929",
+    "dateDeparture": "2027-01-01",
+    "timeDeparture": "19:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380802931",
+    "dateDeparture": "2027-01-01",
+    "timeDeparture": "15:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380802932",
+    "dateDeparture": "2027-01-01",
+    "timeDeparture": "16:30"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380802933",
+    "dateDeparture": "2027-01-01",
+    "timeDeparture": "18:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380802936",
+    "dateDeparture": "2027-01-02",
+    "timeDeparture": "00:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380802937",
+    "dateDeparture": "2027-01-02",
+    "timeDeparture": "02:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380802938",
+    "dateDeparture": "2027-01-02",
+    "timeDeparture": "04:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380802939",
+    "dateDeparture": "2027-01-02",
+    "timeDeparture": "06:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380802940",
+    "dateDeparture": "2027-01-02",
+    "timeDeparture": "08:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380802941",
+    "dateDeparture": "2027-01-02",
+    "timeDeparture": "10:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380802942",
+    "dateDeparture": "2027-01-02",
+    "timeDeparture": "12:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380802943",
+    "dateDeparture": "2027-01-02",
+    "timeDeparture": "14:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380802944",
+    "dateDeparture": "2027-01-02",
+    "timeDeparture": "16:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380802945",
+    "dateDeparture": "2027-01-02",
+    "timeDeparture": "18:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380802946",
+    "dateDeparture": "2027-01-02",
+    "timeDeparture": "20:00"
+   },
+   {
+    "routeId": "26",
+    "scheduleId": "2627160930380802947",
+    "dateDeparture": "2027-01-02",
+    "timeDeparture": "22:00"
+   }
+  ]
+ }
+}

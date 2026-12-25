@@ -1,0 +1,26 @@
+{
+ "ResponseCode": "200",
+ "ResponseMessage": "HomePage HpHpOriginRf - Success",
+ "ResponseReferenceNo": "c687c9082c26401c834b2d216caa6db8",
+ "originHarbour": {
+  "id": "origin",
+  "name": "Origin",
+  "data": [
+   {
+    "harbourId": "198",
+    "harbourName": "Lembar",
+    "province": "Nusa Tenggara Barat"
+   },
+   {
+    "harbourId": "196",
+    "harbourName": "Padang Bai",
+    "province": "Bali"
+   },
+   {
+    "harbourId": "601",
+    "harbourName": "Tanjung Wangi",
+    "province": "Jawa Timur"
+   }
+  ]
+ }
+}
