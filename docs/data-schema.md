@@ -13,7 +13,7 @@ The `data` branch holds only scraped data. The GitHub Pages site reads these fil
   "query": {
     "origin": "Banyuwangi", "destination": "Lombok",
     "passengers": { "adult": 2, "child": 0, "infant": 0 },
-    "vehicle_class": "IV A", "passenger_class": null
+    "vehicle_class": "IVA", "passenger_class": null
   },
   "providers": {
     "alp":    { "name": "ALP (alp.co.id)", "status": "ok", "error": null,

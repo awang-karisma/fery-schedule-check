@@ -1,0 +1,17 @@
+{
+  "_comment": "Discord webhook (POST JSON to DISCORD_WEBHOOK_URL). payload_important is used when tickets became bookable.",
+  "max_message_length": 4096,
+  "payload": {
+    "username": "Ferry check",
+    "embeds": [
+      { "title": "{{title}}", "description": "{{message}}", "url": "{{url}}", "color": 5533306 }
+    ]
+  },
+  "payload_important": {
+    "username": "Ferry check",
+    "content": "Tickets are bookable!",
+    "embeds": [
+      { "title": "{{title}}", "description": "{{message}}", "url": "{{url}}", "color": 3046706 }
+    ]
+  }
+}

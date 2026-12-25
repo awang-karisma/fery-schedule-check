@@ -1,7 +1,7 @@
 # ferry-check
 
 Watches ferry ticket availability on **alp.co.id** and **trip.ferizy.com** every 10 minutes
-in GitHub Actions. It sends a Pushover notification when the schedule changes, keeps the
+in GitHub Actions. It notifies you (Pushover, Discord, Slack or any webhook) when the schedule changes, keeps the
 scraped data on a separate `data` branch, and publishes a GitHub Pages site with the next 7
 days of departures.
 
@@ -42,29 +42,88 @@ fingerprint.
 5. Run **Actions → Ferry ticket check → Run workflow** once. The first run creates the `data`
    branch and sends one notification listing everything it found.
 
-### Secrets
+A minimal setup is four secrets: `ORIGIN`, `DESTINATION`, `VEHICLE_CLASS` (or none for foot
+passengers) and one notification URL such as `DISCORD_WEBHOOK_URL`.
+
+### Secrets: trip
 
 | Secret | Example | Notes |
 | --- | --- | --- |
-| `ORIGIN`, `DESTINATION` | `Banyuwangi`, `Lombok` | Shared default for both providers |
-| `ALP_ORIGIN`, `ALP_DESTINATION` | `Surabaya`, `Makassar` | ALP uses city names from its route URLs |
-| `ALP_ROUTE` | `banyuwangi-ke-lombok-63` | Optional: skip route lookup |
-| `FERIZY_ORIGIN`, `FERIZY_DESTINATION` | `Padang Bai`, `Lembar` | Ferizy uses port names |
-| `FERIZY_ROUTE_ID` | `26` | Optional: skip route lookup |
-| `FERIZY_EMAIL` | | Optional: sent in the schedule query like the website does when logged in |
-| `PROVIDERS` | `alp,ferizy` | Default: both |
+| `ORIGIN`, `DESTINATION` | `Banyuwangi`, `Lombok` | A location from the list below. The checker maps it to each provider's own route. |
+| `VEHICLE_CLASS` | `IVA` | A code from the table below. Empty means foot passengers only. |
 | `PASSENGERS_ADULT` / `_CHILD` / `_INFANT` | `2` / `0` / `0` | Default 1 / 0 / 0 |
-| `VEHICLE_CLASS` | `IV A` | Empty means foot passenger. Accepts `IV A`, `4A`, `Gol IV A`, `Golongan IV Penumpang`; `IV` alone matches IV A and IV B |
-| `PASSENGER_CLASS` | `Eco` | Optional substring to choose among adult ticket types |
+| `PASSENGER_CLASS` | `Eco` | Optional: only adult ticket types whose name contains this text |
+| `PROVIDERS` | `alp,ferizy` | Default: both. A provider that does not sell your route is skipped automatically. |
 | `WINDOW_DAYS` | `7` | Days shown and checked, starting today |
-| `PUSHOVER_WEBHOOK_URL` | | A Pushover webhook URL. JSON body: `title`, `message`, `url`, `url_title` |
-| `PUSHOVER_TOKEN` + `PUSHOVER_USER` | | Alternative: Pushover Messages API |
-| `PUSHOVER_DEVICE`, `PUSHOVER_PRIORITY` | | Optional, Messages API only |
-| `NOTIFY_ON_PROVIDER_ERROR` | `false` | Also notify when a provider starts or stops failing |
-| `PAGES_URL` | | Link in notifications. Default `https://<owner>.github.io/<repo>/` |
+| `FERIZY_EMAIL` | | Optional: sent in the Ferizy schedule query, like the website does when logged in |
 
-An unknown origin, destination or vehicle class fails that provider with an error that lists
-the valid values. Check the run summary or the provider chip on the page.
+#### Locations
+
+Use one of these names (case does not matter). An area name checks every port in it; a port
+name (for example `Padang Bai` or `Lembar`) checks only that port. The full list of routes,
+with the ports behind each name, is in [docs/routes.md](docs/routes.md).
+
+- **ALP and Ferizy:** Banyuwangi ⇄ Lombok, Bitung ⇄ Ternate
+- **ALP only:** Surabaya ⇄ Lombok, Surabaya ⇄ Makassar, Bitung ⇄ Sofifi, Cilegon ⇄ Lampung
+- **Ferizy:** Adonara, Aimere, Ambon, Ampana, Babang, Bahaur, Bajoe, Bakalang, Bali, Balikpapan,
+  Banda Aceh, Bangka, Banyuwangi, Baranusa, Batam, Batang Dua, Batulicin, Baubau, Bawean, Biak,
+  Bintan, Bitung, Bulukumba, Calang, Dabo, Ende, Garongkong, Gorontalo, Gresik, Hansisi, Jampea,
+  Jepara, Kalabahi, Kangean, Kariangau, Karimun Jawa, Kayoa, Kendari, Kolaka, Kuala Tungkal,
+  Kupang, Labuan Bajo, Langara, Larantuka, Letung, Lewoleba, Lombok, Madura, Makian, Mamuju,
+  Manokwari, Matak, Melonguane, Mengkapan, Moti, Nabire, Naikliu, Namlea, Ndao, Nias, Nunukan,
+  Nusa Penida, Paciran, Padang, Pagimana, Palembang, Patimban, Penajam, Pontianak, Probolinggo,
+  Pulau Rinca, Pura, Raas, Raijua, Rote, Rum, Sabang, Sabu, Samosir, Sapudi, Sebawang, Selayar,
+  Sibolga, Sidangole, Sinabang, Situbondo, Siwa, Sofifi, Solor, Sumbawa, Surabaya, Tambelan,
+  Tanjung Balai Karimun, Tanjung Serdang, Tarakan, Teluk Gurita, Ternate, Toba, Tobelo,
+  Toli Toli, Tua Pejat, Waara, Waikelo, Waingapu, Waipirit, Waiwerang, Wakai
+
+Not every pair is a route: the run stops with a clear error if no provider sells it.
+Merak ⇄ Bakauheni and Ketapang ⇄ Gilimanuk are not sold on either site.
+
+#### Vehicle classes (`VEHICLE_CLASS`)
+
+| Code | Vehicle |
+| --- | --- |
+| `I` | Bicycle |
+| `II` | Motorcycle under 500 cc |
+| `III` | Motorcycle 500 cc or more, three-wheeler |
+| `IVA` | Car, jeep, MPV up to 5 m (passenger) |
+| `IVB` | Pickup or small box truck up to 5 m (goods) |
+| `VA` | Minibus 5–7 m (passenger) |
+| `VB` | Truck 5–7 m (goods) |
+| `VIA` | Bus 7–10 m (passenger) |
+| `VIB` | Truck 7–10 m (goods) |
+| `VII` | Tractor-trailer or tanker 10–12 m |
+| `VIII` | Tractor-trailer or tanker 12–16 m |
+| `IX` | Tractor-trailer over 16 m, heavy equipment |
+
+`IV A`, `iv-a` and `Gol IV A` are accepted too. `IV` alone is rejected because it does not say
+passenger or goods.
+
+### Secrets: notifications
+
+Pick channels with `NOTIFY_TYPE` (comma-separated: `pushover`, `discord`, `slack`, `webhook`).
+Leave it empty to use every channel whose secrets are set, or set `none` to turn notifications
+off. Notifications are only sent when the schedule differs from the stored one.
+
+| Channel | Secrets |
+| --- | --- |
+| `pushover` | `PUSHOVER_WEBHOOK_URL`, or `PUSHOVER_TOKEN` + `PUSHOVER_USER` (optional `PUSHOVER_DEVICE`, `PUSHOVER_PRIORITY`) |
+| `discord` | `DISCORD_WEBHOOK_URL` (channel settings → Integrations → Webhooks) |
+| `slack` | `SLACK_WEBHOOK_URL` (incoming webhook; Mattermost works too) |
+| `webhook` | `WEBHOOK_URL`, optional `WEBHOOK_HEADERS` as JSON, e.g. `{"Authorization": "Bearer …"}` |
+
+Other secrets:
+- `NOTIFY_ON_PROVIDER_ERROR`: also notify when a provider starts or stops failing (default `false`).
+- `PAGES_URL`: the link in notifications (default `https://<owner>.github.io/<repo>/`).
+
+**Message wording and payloads are files, not secrets:** edit `templates/notify/*.json` and push.
+See [templates/README.md](templates/README.md) for the placeholders. A typo in a template
+stops the run before anything is fetched. A channel that fails to deliver turns the run red,
+but the data is still saved.
+
+Invalid settings stop the run with an error that lists the valid values. Check the run log
+under Actions.
 
 ## Workflows
 
@@ -84,8 +143,13 @@ python -m venv .venv && .venv/bin/pip install -e '.[dev]'
 .venv/bin/python -m pytest
 
 # fetch and print, write nothing
-ORIGIN=Banyuwangi DESTINATION=Lombok FERIZY_ORIGIN="Padang Bai" FERIZY_DESTINATION=Lembar \
-  PASSENGERS_ADULT=2 VEHICLE_CLASS="IV A" .venv/bin/python -m ferry_check probe
+ORIGIN=Banyuwangi DESTINATION=Lombok PASSENGERS_ADULT=2 VEHICLE_CLASS=IVA \
+  .venv/bin/python -m ferry_check probe
+
+# list routes; re-download them from both sites (then commit routes.json and docs/routes.md)
+.venv/bin/python -m ferry_check catalog
+.venv/bin/python -m ferry_check catalog --refresh
+.venv/bin/python -m ferry_check catalog --markdown   # body of docs/routes.md
 
 # full run into a plain folder (no git), then preview the site
 ... .venv/bin/python -m ferry_check run --no-git --data-dir /tmp/fc-data --site-dir /tmp/fc-site
@@ -99,13 +163,15 @@ src/ferry_check/
   cli.py           entry point: run / build-site / probe
   config.py        environment → Config
   pipeline.py      fetch → merge → diff → store → notify
+  catalog/         routes.json (both providers' routes) + locations.py (names you type)
   providers/       alp.py, ferizy.py (+ ferizy_api.py signing client), base.py
   diff.py          what counts as a schedule difference
   snapshot.py      schedules.json / changes.json content
   store.py         data-branch files
   gitdata.py       data branch as an orphan git worktree
   site.py          Pages site assembly
-  notify/          Pushover message and delivery
+  notify/          channels (Pushover, Discord, Slack, webhook) rendered from templates
+templates/notify/  editable notification templates (JSON)
 web/               static Pages front end (vanilla JS, `?sample=1` for sample data)
 docs/data-schema.md
 ```

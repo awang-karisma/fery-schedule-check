@@ -1,0 +1,12 @@
+{
+  "_comment": "Generic JSON webhook (POST to WEBHOOK_URL with WEBHOOK_HEADERS). Reshape freely for your receiver.",
+  "max_message_length": null,
+  "payload": {
+    "title": "{{title}}",
+    "message": "{{message}}",
+    "url": "{{url}}",
+    "important": "{{important}}",
+    "summary": "{{summary}}",
+    "event": "{{event}}"
+  }
+}

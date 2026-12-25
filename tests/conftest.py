@@ -20,10 +20,8 @@ def fixture_json(*parts: str):
 BASE_ENV = {
     "ORIGIN": "Banyuwangi",
     "DESTINATION": "Lombok",
-    "FERIZY_ORIGIN": "Padang Bai",
-    "FERIZY_DESTINATION": "Lembar",
     "PASSENGERS_ADULT": "2",
-    "VEHICLE_CLASS": "IV A",
+    "VEHICLE_CLASS": "IVA",
 }
 
 

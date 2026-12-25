@@ -43,19 +43,53 @@ def vehicle_key(text: str) -> tuple[str, str] | None:
     return _TO_ROMAN[value], suffix
 
 
+# Valid VEHICLE_CLASS values: official Indonesian ferry vehicle classes ("golongan").
+# A = passenger vehicle, B = goods vehicle (only IV, V and VI are split).
+VEHICLE_CLASSES: dict[str, str] = {
+    "I": "Bicycle",
+    "II": "Motorcycle under 500 cc",
+    "III": "Motorcycle 500 cc or more, three-wheeler",
+    "IVA": "Car, jeep, MPV up to 5 m (passenger)",
+    "IVB": "Pickup or small box truck up to 5 m (goods)",
+    "VA": "Minibus 5–7 m (passenger)",
+    "VB": "Truck 5–7 m (goods)",
+    "VIA": "Bus 7–10 m (passenger)",
+    "VIB": "Truck 7–10 m (goods)",
+    "VII": "Tractor-trailer / tanker 10–12 m",
+    "VIII": "Tractor-trailer / tanker 12–16 m",
+    "IX": "Tractor-trailer over 16 m, heavy equipment",
+}
+_CODE_RE = re.compile(r"^(?:GOL(?:ONGAN)?\.?)?\s*(IX|VIII|VII|VI|V|IV|III|II|I)\s*-?\s*(A|B)?$")
+
+
+def parse_vehicle_class(value: str) -> str:
+    """Normalise a VEHICLE_CLASS setting to its code (``"iv a"`` → ``"IVA"``); "" stays ""."""
+    raw = (value or "").strip()
+    if not raw:
+        return ""
+    m = _CODE_RE.match(raw.upper())
+    code = (m.group(1) + (m.group(2) or "")) if m else ""
+    if code not in VEHICLE_CLASSES:
+        raise ValueError(
+            f"Invalid VEHICLE_CLASS {value!r}. Use one of: {', '.join(VEHICLE_CLASSES)} (empty for foot passengers)"
+        )
+    return code
+
+
+def _code_key(code: str) -> tuple[str, str]:
+    return (code[:-1], code[-1]) if code[-1] in "AB" else (code, "")
+
+
 def is_vehicle_name(name: str) -> bool:
     return bool(re.match(r"^\s*gol(?:ongan)?\b", name, re.IGNORECASE))
 
 
 def vehicle_matches(wanted: str, candidate: str) -> bool:
-    """True if the provider class ``candidate`` is the vehicle class the user ``wanted``."""
-    w, c = vehicle_key(wanted), vehicle_key(candidate)
-    if not w or not c or not is_vehicle_name(candidate):
+    """True if the provider class ``candidate`` (e.g. "Gol IV A: Sedan…") is the code ``wanted`` ("IVA")."""
+    c = vehicle_key(candidate)
+    if not wanted or not c or not is_vehicle_name(candidate):
         return False
-    if w[0] != c[0]:
-        return False
-    # "IV" without A/B matches both IV A and IV B; "IV A" only matches IV A.
-    return not w[1] or w[1] == c[1]
+    return _code_key(parse_vehicle_class(wanted)) == c
 
 
 PASSENGER_KINDS = {

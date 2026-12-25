@@ -3,6 +3,7 @@
     python -m ferry_check run          # check, store on the data branch, notify, build the site
     python -m ferry_check build-site   # build the Pages site from the data branch only
     python -m ferry_check probe        # fetch and print, write nothing (development)
+    python -m ferry_check catalog      # list supported routes; --refresh to re-download them
 """
 
 from __future__ import annotations
@@ -17,6 +18,7 @@ from pathlib import Path
 
 from ferry_check.config import ConfigError, load_config
 from ferry_check.gitdata import DataBranch
+from ferry_check.notify import TemplateError
 from ferry_check.pipeline import fetch_all, run_check
 from ferry_check.site import build_site
 from ferry_check.store import DataStore
@@ -77,6 +79,9 @@ def cmd_run(args) -> int:
     print("\n".join(lines))
     _summary("\n".join(lines))
     _set_outputs(changed=not outcome.diff.empty, committed=committed, deploy=outcome.written or args.always_deploy)
+    if outcome.notify_errors:
+        log.error("Notification failed: %s", "; ".join(outcome.notify_errors))
+        return 1  # data was saved; a red run makes the broken channel visible
     if args.fail_on_error and all(not r.ok for r in outcome.results):
         return 1
     return 0
@@ -95,6 +100,26 @@ def cmd_probe(args) -> int:
     config = load_config()
     for r in fetch_all(config):
         print(json.dumps({**r.info(), "schedules": [s.to_dict() for s in r.schedules]}, ensure_ascii=False, indent=2))
+    return 0
+
+
+def cmd_catalog(args) -> int:
+    from ferry_check import catalog
+
+    if args.refresh:
+        from ferry_check.catalog.refresh import refresh
+
+        catalog.load_routes.cache_clear()
+        catalog.locations.cache_clear()
+        refresh(catalog.routes_path())
+    rows = catalog.routes_table()
+    if args.markdown:
+        print("| From | To | ALP | Ferizy (port → port) |\n| --- | --- | --- | --- |")
+        for o, d, alp, fz in rows:
+            print(f"| {o} | {d} | {alp} | {fz} |")
+    else:
+        for o, d, alp, fz in rows:
+            print(f"{o} → {d}: " + "; ".join(x for x in (f"ALP" if alp else "", f"Ferizy {fz}" if fz else "") if x))
     return 0
 
 
@@ -127,6 +152,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     probe = sub.add_parser("probe", help="fetch and print without writing")
     probe.set_defaults(func=cmd_probe)
+
+    cat = sub.add_parser("catalog", help="list supported routes (ORIGIN/DESTINATION values)")
+    cat.add_argument("--refresh", action="store_true", help="re-download routes.json from both providers")
+    cat.add_argument("--markdown", action="store_true", help="print the README route table")
+    cat.set_defaults(func=cmd_catalog)
     return p
 
 
@@ -136,7 +166,7 @@ def main(argv: list[str] | None = None) -> int:
                         format="%(levelname)s %(name)s: %(message)s")
     try:
         return args.func(args)
-    except ConfigError as exc:
+    except (ConfigError, TemplateError) as exc:
         log.error("Configuration error: %s", exc)
         return 2
 

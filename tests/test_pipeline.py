@@ -1,7 +1,9 @@
 import copy
+from pathlib import Path
 from datetime import datetime, timedelta
 
 from ferry_check.config import WIB
+from ferry_check.notify.templates import load_template
 from ferry_check.models import ProviderResult, Schedule, TicketClass
 from ferry_check.pipeline import run_check
 from ferry_check.store import DataStore
@@ -9,12 +11,15 @@ from ferry_check.store import DataStore
 
 class FakeNotifier:
     enabled = True
+    errors: list = []
+    texts = load_template(Path(__file__).resolve().parents[1] / "templates" / "notify", "message")
 
     def __init__(self):
         self.sent = []
 
-    def send(self, title, message, url=""):
-        self.sent.append((title, message))
+    def send(self, notification):
+        self.sent.append((notification.title, notification.text()))
+        return True
 
 
 def sched(sid, dep, available=True, provider="alp", quota=None, price=100):

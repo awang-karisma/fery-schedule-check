@@ -1,0 +1,1107 @@
+{
+ "alp": [
+  {
+   "route_id": "63",
+   "slug": "banyuwangi-ke-lombok",
+   "origin": "Banyuwangi",
+   "destination": "Lombok"
+  },
+  {
+   "route_id": "24",
+   "slug": "bitung-ke-sofifi",
+   "origin": "Bitung",
+   "destination": "Sofifi"
+  },
+  {
+   "route_id": "25",
+   "slug": "bitung-ke-ternate",
+   "origin": "Bitung",
+   "destination": "Ternate"
+  },
+  {
+   "route_id": "31",
+   "slug": "lombok-ke-banyuwangi",
+   "origin": "Lombok",
+   "destination": "Banyuwangi"
+  },
+  {
+   "route_id": "27",
+   "slug": "sofifi-ke-bitung",
+   "origin": "Sofifi",
+   "destination": "Bitung"
+  },
+  {
+   "route_id": "64",
+   "slug": "ternate-ke-bitung",
+   "origin": "Ternate",
+   "destination": "Bitung"
+  },
+  {
+   "route_id": "48",
+   "slug": "surabaya-ke-makassar",
+   "origin": "Surabaya",
+   "destination": "Makassar"
+  },
+  {
+   "route_id": "36",
+   "slug": "makassar-ke-surabaya",
+   "origin": "Makassar",
+   "destination": "Surabaya"
+  },
+  {
+   "route_id": "46",
+   "slug": "surabaya-ke-lombok",
+   "origin": "Surabaya",
+   "destination": "Lombok"
+  },
+  {
+   "route_id": "29",
+   "slug": "lombok-ke-surabaya",
+   "origin": "Lombok",
+   "destination": "Surabaya"
+  },
+  {
+   "route_id": "113",
+   "slug": "cilegon-ke-lampung",
+   "origin": "Cilegon",
+   "destination": "Lampung"
+  },
+  {
+   "route_id": "114",
+   "slug": "lampung-ke-cilegon",
+   "origin": "Lampung",
+   "destination": "Cilegon"
+  }
+ ],
+ "ferizy": [
+  {
+   "route_id": "5488",
+   "origin": "Aimere",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Kupang",
+   "destination_province": "Nusa Tenggara Timur"
+  },
+  {
+   "route_id": "5439",
+   "origin": "Aimere",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Waingapu",
+   "destination_province": "Nusa Tenggara Timur"
+  },
+  {
+   "route_id": "5510",
+   "origin": "Ajibata",
+   "origin_province": "Sumatera Utara",
+   "destination": "Ambarita",
+   "destination_province": "Sumatera Utara"
+  },
+  {
+   "route_id": "5511",
+   "origin": "Ambarita",
+   "origin_province": "Sumatera Utara",
+   "destination": "Ajibata",
+   "destination_province": "Sumatera Utara"
+  },
+  {
+   "route_id": "203202",
+   "origin": "Bajoe",
+   "origin_province": "Sulawesi Selatan",
+   "destination": "Kolaka",
+   "destination_province": "Sulawesi Tenggara"
+  },
+  {
+   "route_id": "1516",
+   "origin": "Balohan",
+   "origin_province": "Aceh",
+   "destination": "Ulee Lheue",
+   "destination_province": "Aceh"
+  },
+  {
+   "route_id": "106521",
+   "origin": "Bastiong",
+   "origin_province": "Maluku Utara",
+   "destination": "Bitung",
+   "destination_province": "Sulawesi Utara"
+  },
+  {
+   "route_id": "106113",
+   "origin": "Bastiong",
+   "origin_province": "Maluku Utara",
+   "destination": "Kayoa",
+   "destination_province": "Maluku Utara"
+  },
+  {
+   "route_id": "58",
+   "origin": "Bastiong",
+   "origin_province": "Maluku Utara",
+   "destination": "Babang",
+   "destination_province": "Maluku Utara"
+  },
+  {
+   "route_id": "46",
+   "origin": "Bastiong",
+   "origin_province": "Maluku Utara",
+   "destination": "Makian",
+   "destination_province": "Maluku Utara"
+  },
+  {
+   "route_id": "42",
+   "origin": "Bastiong",
+   "origin_province": "Maluku Utara",
+   "destination": "Batang Dua",
+   "destination_province": "Maluku Utara"
+  },
+  {
+   "route_id": "40",
+   "origin": "Bastiong",
+   "origin_province": "Maluku Utara",
+   "destination": "Moti",
+   "destination_province": "Maluku Utara"
+  },
+  {
+   "route_id": "38",
+   "origin": "Bastiong",
+   "origin_province": "Maluku Utara",
+   "destination": "Sofifi",
+   "destination_province": "Maluku Utara"
+  },
+  {
+   "route_id": "36",
+   "origin": "Bastiong",
+   "origin_province": "Maluku Utara",
+   "destination": "Sidangole",
+   "destination_province": "Maluku Utara"
+  },
+  {
+   "route_id": "33",
+   "origin": "Bastiong",
+   "origin_province": "Maluku Utara",
+   "destination": "Rum",
+   "destination_province": "Maluku Utara"
+  },
+  {
+   "route_id": "83313",
+   "origin": "Batulicin",
+   "origin_province": "Kalimantan Selatan",
+   "destination": "Garongkong",
+   "destination_province": "Sulawesi Selatan"
+  },
+  {
+   "route_id": "8384",
+   "origin": "Batulicin",
+   "origin_province": "Kalimantan Selatan",
+   "destination": "Tanjung Serdang",
+   "destination_province": "Kalimantan Selatan"
+  },
+  {
+   "route_id": "208211",
+   "origin": "Baubau",
+   "origin_province": "Sulawesi Tenggara",
+   "destination": "Waara",
+   "destination_province": "Sulawesi Tenggara"
+  },
+  {
+   "route_id": "21",
+   "origin": "Bawean",
+   "origin_province": "Jawa Timur",
+   "destination": "Paciran",
+   "destination_province": "Jawa Timur"
+  },
+  {
+   "route_id": "18",
+   "origin": "Bawean",
+   "origin_province": "Jawa Timur",
+   "destination": "Gresik",
+   "destination_province": "Jawa Timur"
+  },
+  {
+   "route_id": "296300",
+   "origin": "Biak",
+   "origin_province": "Papua",
+   "destination": "Nabire",
+   "destination_province": "Papua Tengah"
+  },
+  {
+   "route_id": "296284",
+   "origin": "Biak",
+   "origin_province": "Papua",
+   "destination": "Manokwari",
+   "destination_province": "Papua Barat"
+  },
+  {
+   "route_id": "120",
+   "origin": "Bira",
+   "origin_province": "Sulawesi Selatan",
+   "destination": "Pamatata",
+   "destination_province": "Sulawesi Selatan"
+  },
+  {
+   "route_id": "96",
+   "origin": "Bitung",
+   "origin_province": "Sulawesi Utara",
+   "destination": "Tobelo",
+   "destination_province": "Maluku Utara"
+  },
+  {
+   "route_id": "93",
+   "origin": "Bitung",
+   "origin_province": "Sulawesi Utara",
+   "destination": "Ternate",
+   "destination_province": "Maluku Utara"
+  },
+  {
+   "route_id": "91",
+   "origin": "Bitung",
+   "origin_province": "Sulawesi Utara",
+   "destination": "Melonguane",
+   "destination_province": "Sulawesi Utara"
+  },
+  {
+   "route_id": "47344",
+   "origin": "Calang",
+   "origin_province": "Aceh",
+   "destination": "Sinabang",
+   "destination_province": "Aceh"
+  },
+  {
+   "route_id": "605601",
+   "origin": "Celukan Bawang",
+   "origin_province": "Bali",
+   "destination": "Tanjung Wangi",
+   "destination_province": "Jawa Timur"
+  },
+  {
+   "route_id": "605564",
+   "origin": "Celukan Bawang",
+   "origin_province": "Bali",
+   "destination": "Jangkar",
+   "destination_province": "Jawa Timur"
+  },
+  {
+   "route_id": "429427",
+   "origin": "Dwikora Pontianak",
+   "origin_province": "Kalimantan Barat",
+   "destination": "Patimban",
+   "destination_province": "Jawa Barat"
+  },
+  {
+   "route_id": "5486",
+   "origin": "Galala",
+   "origin_province": "Maluku",
+   "destination": "Namlea",
+   "destination_province": "Maluku"
+  },
+  {
+   "route_id": "31383",
+   "origin": "Garongkong",
+   "origin_province": "Sulawesi Selatan",
+   "destination": "Batulicin",
+   "destination_province": "Kalimantan Selatan"
+  },
+  {
+   "route_id": "228234",
+   "origin": "Gorontalo",
+   "origin_province": "Gorontalo",
+   "destination": "Pagimana",
+   "destination_province": "Sulawesi Tengah"
+  },
+  {
+   "route_id": "228229",
+   "origin": "Gorontalo",
+   "origin_province": "Gorontalo",
+   "destination": "Wakai",
+   "destination_province": "Sulawesi Tengah"
+  },
+  {
+   "route_id": "228225",
+   "origin": "Gorontalo",
+   "origin_province": "Gorontalo",
+   "destination": "Ampana",
+   "destination_province": "Sulawesi Tengah"
+  },
+  {
+   "route_id": "19",
+   "origin": "Gresik",
+   "origin_province": "Jawa Timur",
+   "destination": "Bawean",
+   "destination_province": "Jawa Timur"
+  },
+  {
+   "route_id": "4140",
+   "origin": "Gunungsitoli",
+   "origin_province": "Sumatera Utara",
+   "destination": "Sibolga",
+   "destination_province": "Sumatera Utara"
+  },
+  {
+   "route_id": "5484",
+   "origin": "Hunimua",
+   "origin_province": "Maluku",
+   "destination": "Waipirit",
+   "destination_province": "Maluku"
+  },
+  {
+   "route_id": "5641005",
+   "origin": "Jangkar",
+   "origin_province": "Jawa Timur",
+   "destination": "Raas",
+   "destination_province": "Jawa Timur"
+  },
+  {
+   "route_id": "5641004",
+   "origin": "Jangkar",
+   "origin_province": "Jawa Timur",
+   "destination": "Sapudi",
+   "destination_province": "Jawa Timur"
+  },
+  {
+   "route_id": "5641003",
+   "origin": "Jangkar",
+   "origin_province": "Jawa Timur",
+   "destination": "Kangean",
+   "destination_province": "Jawa Timur"
+  },
+  {
+   "route_id": "5641002",
+   "origin": "Jangkar",
+   "origin_province": "Jawa Timur",
+   "destination": "Kalianget",
+   "destination_province": "Jawa Timur"
+  },
+  {
+   "route_id": "564605",
+   "origin": "Jangkar",
+   "origin_province": "Jawa Timur",
+   "destination": "Celukan Bawang",
+   "destination_province": "Bali"
+  },
+  {
+   "route_id": "564565",
+   "origin": "Jangkar",
+   "origin_province": "Jawa Timur",
+   "destination": "Lembar",
+   "destination_province": "Nusa Tenggara Barat"
+  },
+  {
+   "route_id": "3002",
+   "origin": "Jepara",
+   "origin_province": "Jawa Tengah",
+   "destination": "Karimun Jawa",
+   "destination_province": "Jawa Tengah"
+  },
+  {
+   "route_id": "174531",
+   "origin": "Kalabahi",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Pura",
+   "destination_province": "Nusa Tenggara Timur"
+  },
+  {
+   "route_id": "174191",
+   "origin": "Kalabahi",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Naikliu",
+   "destination_province": "Nusa Tenggara Timur"
+  },
+  {
+   "route_id": "5471",
+   "origin": "Kalabahi",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Bakalang",
+   "destination_province": "Nusa Tenggara Timur"
+  },
+  {
+   "route_id": "5438",
+   "origin": "Kalabahi",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Baranusa",
+   "destination_province": "Nusa Tenggara Timur"
+  },
+  {
+   "route_id": "5437",
+   "origin": "Kalabahi",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Lewoleba",
+   "destination_province": "Nusa Tenggara Timur"
+  },
+  {
+   "route_id": "5436",
+   "origin": "Kalabahi",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Solor",
+   "destination_province": "Nusa Tenggara Timur"
+  },
+  {
+   "route_id": "5426",
+   "origin": "Kalabahi",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Larantuka",
+   "destination_province": "Nusa Tenggara Timur"
+  },
+  {
+   "route_id": "5418",
+   "origin": "Kalabahi",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Teluk Gurita",
+   "destination_province": "Nusa Tenggara Timur"
+  },
+  {
+   "route_id": "5417",
+   "origin": "Kalabahi",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Adonara",
+   "destination_province": "Nusa Tenggara Timur"
+  },
+  {
+   "route_id": "5409",
+   "origin": "Kalabahi",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Kupang",
+   "destination_province": "Nusa Tenggara Timur"
+  },
+  {
+   "route_id": "441442",
+   "origin": "Kalianget",
+   "origin_province": "Jawa Timur",
+   "destination": "Kangean",
+   "destination_province": "Jawa Timur"
+  },
+  {
+   "route_id": "441440",
+   "origin": "Kalianget",
+   "origin_province": "Jawa Timur",
+   "destination": "Jangkar",
+   "destination_province": "Jawa Timur"
+  },
+  {
+   "route_id": "23",
+   "origin": "Kamal",
+   "origin_province": "Jawa Timur",
+   "destination": "Ujung",
+   "destination_province": "Jawa Timur"
+  },
+  {
+   "route_id": "2003",
+   "origin": "Karimun Jawa",
+   "origin_province": "Jawa Tengah",
+   "destination": "Jepara",
+   "destination_province": "Jawa Tengah"
+  },
+  {
+   "route_id": "29",
+   "origin": "Kayangan",
+   "origin_province": "Nusa Tenggara Barat",
+   "destination": "Pototano",
+   "destination_province": "Nusa Tenggara Barat"
+  },
+  {
+   "route_id": "217218",
+   "origin": "Kendari",
+   "origin_province": "Sulawesi Tenggara",
+   "destination": "Langara",
+   "destination_province": "Sulawesi Tenggara"
+  },
+  {
+   "route_id": "202204",
+   "origin": "Kolaka",
+   "origin_province": "Sulawesi Tenggara",
+   "destination": "Siwa",
+   "destination_province": "Sulawesi Selatan"
+  },
+  {
+   "route_id": "202203",
+   "origin": "Kolaka",
+   "origin_province": "Sulawesi Tenggara",
+   "destination": "Bajoe",
+   "destination_province": "Sulawesi Selatan"
+  },
+  {
+   "route_id": "5435",
+   "origin": "Kupang",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Raijua",
+   "destination_province": "Nusa Tenggara Timur"
+  },
+  {
+   "route_id": "5430",
+   "origin": "Kupang",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Naikliu",
+   "destination_province": "Nusa Tenggara Timur"
+  },
+  {
+   "route_id": "5422",
+   "origin": "Kupang",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Hansisi",
+   "destination_province": "Nusa Tenggara Timur"
+  },
+  {
+   "route_id": "5414",
+   "origin": "Kupang",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Waingapu",
+   "destination_province": "Nusa Tenggara Timur"
+  },
+  {
+   "route_id": "5412",
+   "origin": "Kupang",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Aimere",
+   "destination_province": "Nusa Tenggara Timur"
+  },
+  {
+   "route_id": "5410",
+   "origin": "Kupang",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Sabu",
+   "destination_province": "Nusa Tenggara Timur"
+  },
+  {
+   "route_id": "5408",
+   "origin": "Kupang",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Kalabahi",
+   "destination_province": "Nusa Tenggara Timur"
+  },
+  {
+   "route_id": "5378",
+   "origin": "Kupang",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Ende",
+   "destination_province": "Nusa Tenggara Timur"
+  },
+  {
+   "route_id": "5373",
+   "origin": "Kupang",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Ndao",
+   "destination_province": "Nusa Tenggara Timur"
+  },
+  {
+   "route_id": "5369",
+   "origin": "Kupang",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Adonara",
+   "destination_province": "Nusa Tenggara Timur"
+  },
+  {
+   "route_id": "5363",
+   "origin": "Kupang",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Lewoleba",
+   "destination_province": "Nusa Tenggara Timur"
+  },
+  {
+   "route_id": "5355",
+   "origin": "Kupang",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Rote",
+   "destination_province": "Nusa Tenggara Timur"
+  },
+  {
+   "route_id": "1406",
+   "origin": "Kupang",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Larantuka",
+   "destination_province": "Nusa Tenggara Timur"
+  },
+  {
+   "route_id": "199559",
+   "origin": "Labuan Bajo",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Pulau Rinca",
+   "destination_province": "Nusa Tenggara Timur"
+  },
+  {
+   "route_id": "199478",
+   "origin": "Labuan Bajo",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Bira",
+   "destination_province": "Sulawesi Selatan"
+  },
+  {
+   "route_id": "199477",
+   "origin": "Labuan Bajo",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Jampea",
+   "destination_province": "Sulawesi Selatan"
+  },
+  {
+   "route_id": "199436",
+   "origin": "Labuan Bajo",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Waingapu",
+   "destination_province": "Nusa Tenggara Timur"
+  },
+  {
+   "route_id": "5514",
+   "origin": "Labuan Bajo",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Sape",
+   "destination_province": "Nusa Tenggara Barat"
+  },
+  {
+   "route_id": "218217",
+   "origin": "Langara",
+   "origin_province": "Sulawesi Tenggara",
+   "destination": "Kendari",
+   "destination_province": "Sulawesi Tenggara"
+  },
+  {
+   "route_id": "5476",
+   "origin": "Larantuka",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Waiwerang",
+   "destination_province": "Nusa Tenggara Timur"
+  },
+  {
+   "route_id": "5434",
+   "origin": "Larantuka",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Lewoleba",
+   "destination_province": "Nusa Tenggara Timur"
+  },
+  {
+   "route_id": "5433",
+   "origin": "Larantuka",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Baranusa",
+   "destination_province": "Nusa Tenggara Timur"
+  },
+  {
+   "route_id": "5432",
+   "origin": "Larantuka",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Solor",
+   "destination_province": "Nusa Tenggara Timur"
+  },
+  {
+   "route_id": "5431",
+   "origin": "Larantuka",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Adonara",
+   "destination_province": "Nusa Tenggara Timur"
+  },
+  {
+   "route_id": "5427",
+   "origin": "Larantuka",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Kalabahi",
+   "destination_province": "Nusa Tenggara Timur"
+  },
+  {
+   "route_id": "1407",
+   "origin": "Larantuka",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Kupang",
+   "destination_province": "Nusa Tenggara Timur"
+  },
+  {
+   "route_id": "198568",
+   "origin": "Lembar",
+   "origin_province": "Nusa Tenggara Barat",
+   "destination": "Probolinggo",
+   "destination_province": "Jawa Timur"
+  },
+  {
+   "route_id": "198563",
+   "origin": "Lembar",
+   "origin_province": "Nusa Tenggara Barat",
+   "destination": "Jangkar",
+   "destination_province": "Jawa Timur"
+  },
+  {
+   "route_id": "25",
+   "origin": "Lembar",
+   "origin_province": "Nusa Tenggara Barat",
+   "destination": "Padang Bai",
+   "destination_province": "Bali"
+  },
+  {
+   "route_id": "344049",
+   "origin": "Mamuju",
+   "origin_province": "Sulawesi Barat",
+   "destination": "Balikpapan",
+   "destination_province": "Kalimantan Timur"
+  },
+  {
+   "route_id": "284296",
+   "origin": "Manokwari",
+   "origin_province": "Papua Barat",
+   "destination": "Biak",
+   "destination_province": "Papua"
+  },
+  {
+   "route_id": "5487",
+   "origin": "Namlea",
+   "origin_province": "Maluku",
+   "destination": "Galala",
+   "destination_province": "Maluku"
+  },
+  {
+   "route_id": "182439",
+   "origin": "Paciran",
+   "origin_province": "Jawa Timur",
+   "destination": "Bahaur",
+   "destination_province": "Kalimantan Tengah"
+  },
+  {
+   "route_id": "20",
+   "origin": "Paciran",
+   "origin_province": "Jawa Timur",
+   "destination": "Bawean",
+   "destination_province": "Jawa Timur"
+  },
+  {
+   "route_id": "122",
+   "origin": "Padang",
+   "origin_province": "Sumatera Barat",
+   "destination": "Tua Pejat",
+   "destination_province": "Sumatera Barat"
+  },
+  {
+   "route_id": "27",
+   "origin": "Padang Bai",
+   "origin_province": "Bali",
+   "destination": "Nusa Penida",
+   "destination_province": "Bali"
+  },
+  {
+   "route_id": "26",
+   "origin": "Padang Bai",
+   "origin_province": "Bali",
+   "destination": "Lembar",
+   "destination_province": "Nusa Tenggara Barat"
+  },
+  {
+   "route_id": "234228",
+   "origin": "Pagimana",
+   "origin_province": "Sulawesi Tengah",
+   "destination": "Gorontalo",
+   "destination_province": "Gorontalo"
+  },
+  {
+   "route_id": "121",
+   "origin": "Pamatata",
+   "origin_province": "Sulawesi Selatan",
+   "destination": "Bira",
+   "destination_province": "Sulawesi Selatan"
+  },
+  {
+   "route_id": "427429",
+   "origin": "Patimban",
+   "origin_province": "Jawa Barat",
+   "destination": "Dwikora Pontianak",
+   "destination_province": "Kalimantan Barat"
+  },
+  {
+   "route_id": "602604",
+   "origin": "Peltra Lembar",
+   "origin_province": "Nusa Tenggara Barat",
+   "destination": "Tanjung Wangi",
+   "destination_province": "Jawa Timur"
+  },
+  {
+   "route_id": "5489",
+   "origin": "Penajam",
+   "origin_province": "Kalimantan Timur",
+   "destination": "Kariangau",
+   "destination_province": "Kalimantan Timur"
+  },
+  {
+   "route_id": "30",
+   "origin": "Pototano",
+   "origin_province": "Nusa Tenggara Barat",
+   "destination": "Kayangan",
+   "destination_province": "Nusa Tenggara Barat"
+  },
+  {
+   "route_id": "201027",
+   "origin": "Probolinggo",
+   "origin_province": "Jawa Timur",
+   "destination": "Lembar",
+   "destination_province": "Nusa Tenggara Barat"
+  },
+  {
+   "route_id": "5425",
+   "origin": "Rote",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Hansisi",
+   "destination_province": "Nusa Tenggara Timur"
+  },
+  {
+   "route_id": "5354",
+   "origin": "Rote",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Kupang",
+   "destination_province": "Nusa Tenggara Timur"
+  },
+  {
+   "route_id": "5350",
+   "origin": "Rote",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Ndao",
+   "destination_province": "Nusa Tenggara Timur"
+  },
+  {
+   "route_id": "34",
+   "origin": "Rum",
+   "origin_province": "Maluku Utara",
+   "destination": "Bastiong",
+   "destination_province": "Maluku Utara"
+  },
+  {
+   "route_id": "200436",
+   "origin": "Sape",
+   "origin_province": "Nusa Tenggara Barat",
+   "destination": "Waingapu",
+   "destination_province": "Nusa Tenggara Timur"
+  },
+  {
+   "route_id": "200201",
+   "origin": "Sape",
+   "origin_province": "Nusa Tenggara Barat",
+   "destination": "Waikelo",
+   "destination_province": "Nusa Tenggara Timur"
+  },
+  {
+   "route_id": "5513",
+   "origin": "Sape",
+   "origin_province": "Nusa Tenggara Barat",
+   "destination": "Labuan Bajo",
+   "destination_province": "Nusa Tenggara Timur"
+  },
+  {
+   "route_id": "4041",
+   "origin": "Sibolga",
+   "origin_province": "Sumatera Utara",
+   "destination": "Gunungsitoli",
+   "destination_province": "Sumatera Utara"
+  },
+  {
+   "route_id": "35",
+   "origin": "Sidangole",
+   "origin_province": "Maluku Utara",
+   "destination": "Bastiong",
+   "destination_province": "Maluku Utara"
+  },
+  {
+   "route_id": "44473",
+   "origin": "Sinabang",
+   "origin_province": "Aceh",
+   "destination": "Calang",
+   "destination_province": "Aceh"
+  },
+  {
+   "route_id": "569570",
+   "origin": "Tanjung Api Api",
+   "origin_province": "Sumatera Selatan",
+   "destination": "Tanjung Kalian",
+   "destination_province": "Bangka Belitung"
+  },
+  {
+   "route_id": "3537",
+   "origin": "Tanjung Kalian",
+   "origin_province": "Bangka Belitung",
+   "destination": "Tanjung Api Api",
+   "destination_province": "Sumatera Selatan"
+  },
+  {
+   "route_id": "8483",
+   "origin": "Tanjung Serdang",
+   "origin_province": "Kalimantan Selatan",
+   "destination": "Batulicin",
+   "destination_province": "Kalimantan Selatan"
+  },
+  {
+   "route_id": "261032",
+   "origin": "Tanjung Uban",
+   "origin_province": "Kepulauan Riau",
+   "destination": "Letung",
+   "destination_province": "Kepulauan Riau"
+  },
+  {
+   "route_id": "5516",
+   "origin": "Tanjung Uban",
+   "origin_province": "Kepulauan Riau",
+   "destination": "Tambelan",
+   "destination_province": "Kepulauan Riau"
+  },
+  {
+   "route_id": "5515",
+   "origin": "Tanjung Uban",
+   "origin_province": "Kepulauan Riau",
+   "destination": "Matak",
+   "destination_province": "Kepulauan Riau"
+  },
+  {
+   "route_id": "5505",
+   "origin": "Tanjung Uban",
+   "origin_province": "Kepulauan Riau",
+   "destination": "Telaga Punggur",
+   "destination_province": "Kepulauan Riau"
+  },
+  {
+   "route_id": "601605",
+   "origin": "Tanjung Wangi",
+   "origin_province": "Jawa Timur",
+   "destination": "Celukan Bawang",
+   "destination_province": "Bali"
+  },
+  {
+   "route_id": "601603",
+   "origin": "Tanjung Wangi",
+   "origin_province": "Jawa Timur",
+   "destination": "Peltra Lembar",
+   "destination_province": "Nusa Tenggara Barat"
+  },
+  {
+   "route_id": "55059",
+   "origin": "Tarakan",
+   "origin_province": "Kalimantan Utara",
+   "destination": "Toli Toli",
+   "destination_province": "Sulawesi Tengah"
+  },
+  {
+   "route_id": "55057",
+   "origin": "Tarakan",
+   "origin_province": "Kalimantan Utara",
+   "destination": "Nunukan",
+   "destination_province": "Kalimantan Utara"
+  },
+  {
+   "route_id": "55052",
+   "origin": "Tarakan",
+   "origin_province": "Kalimantan Utara",
+   "destination": "Sebawang",
+   "destination_province": "Kalimantan Utara"
+  },
+  {
+   "route_id": "198014",
+   "origin": "Telaga Punggur",
+   "origin_province": "Kepulauan Riau",
+   "destination": "Kuala Tungkal",
+   "destination_province": "Jambi"
+  },
+  {
+   "route_id": "5496",
+   "origin": "Telaga Punggur",
+   "origin_province": "Kepulauan Riau",
+   "destination": "Mengkapan",
+   "destination_province": "Riau"
+  },
+  {
+   "route_id": "5493",
+   "origin": "Telaga Punggur",
+   "origin_province": "Kepulauan Riau",
+   "destination": "Dabo",
+   "destination_province": "Kepulauan Riau"
+  },
+  {
+   "route_id": "5492",
+   "origin": "Telaga Punggur",
+   "origin_province": "Kepulauan Riau",
+   "destination": "Tanjung Balai Karimun",
+   "destination_province": "Kepulauan Riau"
+  },
+  {
+   "route_id": "5491",
+   "origin": "Telaga Punggur",
+   "origin_province": "Kepulauan Riau",
+   "destination": "Tanjung Uban",
+   "destination_province": "Kepulauan Riau"
+  },
+  {
+   "route_id": "127",
+   "origin": "Tua Pejat",
+   "origin_province": "Sumatera Barat",
+   "destination": "Padang",
+   "destination_province": "Sumatera Barat"
+  },
+  {
+   "route_id": "22",
+   "origin": "Ujung",
+   "origin_province": "Jawa Timur",
+   "destination": "Kamal",
+   "destination_province": "Jawa Timur"
+  },
+  {
+   "route_id": "1514",
+   "origin": "Ulee Lheue",
+   "origin_province": "Aceh",
+   "destination": "Balohan",
+   "destination_province": "Aceh"
+  },
+  {
+   "route_id": "211208",
+   "origin": "Waara",
+   "origin_province": "Sulawesi Tenggara",
+   "destination": "Baubau",
+   "destination_province": "Sulawesi Tenggara"
+  },
+  {
+   "route_id": "201200",
+   "origin": "Waikelo",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Sape",
+   "destination_province": "Nusa Tenggara Barat"
+  },
+  {
+   "route_id": "436200",
+   "origin": "Waingapu",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Sape",
+   "destination_province": "Nusa Tenggara Barat"
+  },
+  {
+   "route_id": "436199",
+   "origin": "Waingapu",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Labuan Bajo",
+   "destination_province": "Nusa Tenggara Timur"
+  },
+  {
+   "route_id": "177342",
+   "origin": "Waingapu",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Raijua",
+   "destination_province": "Nusa Tenggara Timur"
+  },
+  {
+   "route_id": "5443",
+   "origin": "Waingapu",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Ende",
+   "destination_province": "Nusa Tenggara Timur"
+  },
+  {
+   "route_id": "5442",
+   "origin": "Waingapu",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Aimere",
+   "destination_province": "Nusa Tenggara Timur"
+  },
+  {
+   "route_id": "5415",
+   "origin": "Waingapu",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Kupang",
+   "destination_province": "Nusa Tenggara Timur"
+  },
+  {
+   "route_id": "5335",
+   "origin": "Waingapu",
+   "origin_province": "Nusa Tenggara Timur",
+   "destination": "Sabu",
+   "destination_province": "Nusa Tenggara Timur"
+  },
+  {
+   "route_id": "5485",
+   "origin": "Waipirit",
+   "origin_province": "Maluku",
+   "destination": "Hunimua",
+   "destination_province": "Maluku"
+  }
+ ]
+}

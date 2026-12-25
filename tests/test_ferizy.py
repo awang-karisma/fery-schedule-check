@@ -41,21 +41,17 @@ def test_aes_roundtrip_and_signature():
     assert sign("GET", "/p", "tok", "", "ts", "secret") == expected
 
 
-def test_resolve_route():
-    r = fz.resolve_route(FakeApi(), "padang bai", "lembar")
-    assert (r.route_id, r.origin, r.destination) == ("26", "Padang Bai", "Lembar")
-    with pytest.raises(ProviderError, match="Available"):
-        fz.resolve_route(FakeApi(), "Merak", "Bakauheni")
-
-
 def test_build_services_vehicle():
-    q = Query("a", "b", Passengers(adult=2, child=1), vehicle_class="IV A")
+    q = Query("a", "b", Passengers(adult=2, child=1), vehicle_class="IVA")
     passengers, vehicle_id, label = fz.build_services(FakeApi().service_types("26"), q)
     # this route has no ANAK service: the child is booked as an adult
     assert passengers == [{"serviceId": "7", "capacity": 3}]
     assert vehicle_id == "14" and label == "Golongan IV - Penumpang"
+    types = FakeApi().service_types("26")
+    for group in types:
+        group["detail"] = [d for d in group["detail"] if d.get("serviceCode") != "GOL IX"]
     with pytest.raises(ProviderError, match="not on this Ferizy route"):
-        fz.build_services(FakeApi().service_types("26"), Query("a", "b", Passengers(), vehicle_class="X"))
+        fz.build_services(types, Query("a", "b", Passengers(), vehicle_class="IX"))
 
 
 def test_parse_ship_schedule():
@@ -68,7 +64,7 @@ def test_parse_ship_schedule():
 def test_provider_window(monkeypatch, make_config):
     api = FakeApi()
     monkeypatch.setattr(fz, "FerizyApi", lambda *a, **k: api)
-    cfg = make_config(PROVIDERS="ferizy")
+    cfg = make_config(PROVIDERS="ferizy", ORIGIN="Padang Bai", DESTINATION="Lembar")
     result = fz.FerizyProvider(cfg).run()
     assert result.ok, result.error
     deps = [s.departure for s in result.schedules]
@@ -82,8 +78,28 @@ def test_provider_window(monkeypatch, make_config):
 
 def test_provider_error_is_reported(monkeypatch, make_config):
     class Broken(FakeApi):
-        def origins(self):
+        def service_types(self, route_id):
             raise RuntimeError("HTTP 500 blocked")
     monkeypatch.setattr(fz, "FerizyApi", lambda *a, **k: Broken())
-    result = fz.FerizyProvider(make_config(PROVIDERS="ferizy")).run()
+    result = fz.FerizyProvider(make_config(PROVIDERS="ferizy", ORIGIN="Padang Bai", DESTINATION="Lembar")).run()
     assert result.status == "error" and "blocked" in result.error
+
+
+def test_route_without_schedule_is_empty_not_error(monkeypatch, make_config):
+    class NoSlots(FakeApi):
+        def check_in_slots(self, route_id):
+            return []
+
+        def service_types(self, route_id):
+            raise AssertionError("not needed without slots")
+    monkeypatch.setattr(fz, "FerizyApi", lambda *a, **k: NoSlots())
+    result = fz.FerizyProvider(make_config(PROVIDERS="ferizy", ORIGIN="Padang Bai", DESTINATION="Lembar")).run()
+    assert result.ok and result.schedules == []
+
+
+def test_check_in_404_means_no_slots():
+    from ferry_check.providers.ferizy_api import FerizyApi
+
+    api = FerizyApi.__new__(FerizyApi)
+    api.call = lambda *a, **k: {"responseCode": "404", "responseMessage": "Data not found"}
+    assert api.check_in_slots("601603") == []

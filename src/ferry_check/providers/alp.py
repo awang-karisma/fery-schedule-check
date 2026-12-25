@@ -15,7 +15,7 @@ from ferry_check.config import Query
 from ferry_check.http import check, new_session
 from ferry_check.matching import passenger_matches, vehicle_matches
 from ferry_check.models import Schedule, TicketClass
-from ferry_check.providers.base import Provider, ProviderError
+from ferry_check.providers.base import Provider
 from ferry_check.timeutil import iso, parse_id_datetime
 
 BASE = "https://alp.co.id"
@@ -31,10 +31,6 @@ _FREE_RE = re.compile(r"Gratis\s*(?:<span>)?\s*(\d+)", re.I)
 
 def _text(fragment: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", fragment))).strip()
-
-
-def _slugify(text: str) -> str:
-    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
 
 
 @dataclass
@@ -61,18 +57,6 @@ def find_routes(*pages: str) -> list[AlpRoute]:
         for slug, rid in _ROUTE_LINK_RE.findall(page):
             seen.setdefault(f"{slug}-{rid}", AlpRoute(slug, rid))
     return list(seen.values())
-
-
-def pick_route(routes: list[AlpRoute], origin: str, destination: str) -> AlpRoute:
-    o, d = _slugify(origin), _slugify(destination)
-    for exact in (True, False):
-        for r in routes:
-            if exact and r.origin == o and r.destination == d:
-                return r
-            if not exact and o in r.origin and d in r.destination:
-                return r
-    available = ", ".join(sorted({r.slug.replace("-ke-", " → ") for r in routes})) or "none"
-    raise ProviderError(f"No ALP route for {origin} → {destination}. Available: {available}")
 
 
 def parse_route_page(page: str, query: Query, url: str) -> tuple[str, list[Schedule]]:
@@ -174,23 +158,13 @@ class AlpProvider(Provider):
 
     def fetch_schedules(self):
         session = self.session or new_session(self.config.timeout)
-        settings = self.config.alp
-        if settings.route:
-            path = settings.route
-            if path.startswith("http"):
-                path = "/" + path.split("://", 1)[1].split("/", 1)[1]
-            elif not path.startswith("/"):
-                path = f"/lintasan/{path}"
-        else:
-            pages = []
-            for p in ("/lintasan", "/"):
-                r = session.get(BASE + p)
-                check(r, f"ALP {p}")
-                pages.append(r.text)
-            path = pick_route(find_routes(*pages), settings.origin, settings.destination).path
-        self.url = BASE + path
-        r = session.get(self.url)
-        check(r, f"ALP {path}")
-        route, schedules = parse_route_page(r.text, self.config.query, self.url)
-        return route, [s for s in schedules if self.in_window(datetime.fromisoformat(s.departure))]
-
+        labels, schedules = [], []
+        for route in self.config.routes.get(self.key, []):
+            path = f"/lintasan/{route.slug}-{route.route_id}"
+            self.url = BASE + path
+            r = session.get(self.url)
+            check(r, f"ALP {path}")
+            label, found = parse_route_page(r.text, self.config.query, self.url)
+            labels.append(label)
+            schedules += [s for s in found if self.in_window(datetime.fromisoformat(s.departure))]
+        return ", ".join(labels), schedules

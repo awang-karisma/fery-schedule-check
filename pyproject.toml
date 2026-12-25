@@ -21,5 +21,8 @@ ferry-check = "ferry_check.cli:main"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+ferry_check = ["catalog/*.json"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]

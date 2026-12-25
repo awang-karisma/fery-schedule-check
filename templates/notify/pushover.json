@@ -1,0 +1,10 @@
+{
+  "_comment": "Pushover. Sent as form fields to the Messages API (token, user, device and priority are added from secrets), or as JSON to PUSHOVER_WEBHOOK_URL.",
+  "max_message_length": 1024,
+  "payload": {
+    "title": "{{title}}",
+    "message": "{{message}}",
+    "url": "{{url}}",
+    "url_title": "{{url_title}}"
+  }
+}

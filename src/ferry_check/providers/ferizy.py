@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import logging
-from dataclasses import dataclass
 from datetime import datetime
 
 from ferry_check.config import Query
@@ -16,44 +15,6 @@ from ferry_check.timeutil import format_id, iso, zone_for_province
 log = logging.getLogger(__name__)
 
 BOOKING_URL = "https://trip.ferizy.com/"
-
-
-@dataclass
-class FerizyRoute:
-    route_id: str
-    origin: str
-    destination: str
-    province: str | None  # origin province, for the local time zone
-
-
-def _norm(s: str) -> str:
-    return " ".join((s or "").lower().split())
-
-
-def _pick(items: list[dict], key: str, wanted: str) -> dict | None:
-    w = _norm(wanted)
-    for exact in (True, False):
-        for item in items:
-            v = _norm(item.get(key, ""))
-            if (exact and v == w) or (not exact and w and w in v):
-                return item
-    return None
-
-
-def resolve_route(api: FerizyApi, origin: str, destination: str, route_id: str = "") -> FerizyRoute:
-    origins = api.origins()
-    o = _pick(origins, "harbourName", origin) if origin else None
-    if route_id:
-        return FerizyRoute(route_id, o["harbourName"] if o else origin, destination, o.get("province") if o else None)
-    if not o:
-        names = ", ".join(sorted({x["harbourName"] for x in origins}))
-        raise ProviderError(f"Unknown Ferizy origin {origin!r}. Available: {names}")
-    dests = api.destinations(o["harbourId"])
-    d = _pick(dests, "destination", destination)
-    if not d:
-        names = ", ".join(x["destination"] for x in dests) or "none"
-        raise ProviderError(f"No Ferizy route {o['harbourName']} → {destination!r}. Available: {names}")
-    return FerizyRoute(str(d["routeId"]), o["harbourName"], d["destination"], o.get("province"))
 
 
 def build_services(service_types: list[dict], query: Query) -> tuple[list[dict], str, str]:
@@ -122,11 +83,15 @@ class FerizyProvider(Provider):
     def fetch_schedules(self):
         cfg = self.config.ferizy
         api = FerizyApi(self.session, self.config.timeout, cfg.request_delay)
-        route = resolve_route(api, cfg.origin, cfg.destination, cfg.route_id)
-        tz = zone_for_province(route.province)
-        passengers, vehicle_id, label = build_services(api.service_types(route.route_id), self.config.query)
-        label_route = f"{route.origin} → {route.destination}"
+        labels, schedules = [], []
+        for route in self.config.routes.get(self.key, []):
+            labels.append(route.label)
+            schedules += self._route_schedules(api, route)
+        return ", ".join(labels), schedules
 
+    def _route_schedules(self, api: FerizyApi, route) -> list[Schedule]:
+        cfg = self.config.ferizy
+        tz = zone_for_province(route.origin_province)
         slots = []
         for slot in api.check_in_slots(route.route_id):
             try:
@@ -137,8 +102,11 @@ class FerizyProvider(Provider):
                 slots.append((dt, slot))
         slots.sort(key=lambda x: x[0])
         if len(slots) > cfg.max_slots:
-            log.warning("Ferizy: %d slots in window, checking the first %d", len(slots), cfg.max_slots)
+            log.warning("Ferizy %s: %d slots in window, checking the first %d", route.label, len(slots), cfg.max_slots)
             slots = slots[: cfg.max_slots]
+        if not slots:
+            return []  # nothing published in the window yet
+        passengers, vehicle_id, label = build_services(api.service_types(route.route_id), self.config.query)
 
         schedules = []
         for dt, slot in slots:
@@ -157,7 +125,7 @@ class FerizyProvider(Provider):
                 Schedule(
                     id=f"ferizy:{route.route_id}:{slot['scheduleId']}",
                     provider="ferizy",
-                    route=label_route,
+                    route=route.label,
                     origin_port=route.origin,
                     destination_port=route.destination,
                     departure=iso(dt),
@@ -167,4 +135,4 @@ class FerizyProvider(Provider):
                     match_available=ok,
                 )
             )
-        return label_route, schedules
+        return schedules

@@ -129,7 +129,10 @@ class FerizyApi:
 
     def check_in_slots(self, route_id: str) -> list[dict]:
         device_time = datetime.now(WIB).isoformat(timespec="seconds")
-        res = self.call("GET", CHECK_IN_PATH, {"AIFRouteId": str(route_id), "AIFDeviceTime": device_time})
+        res = self.call("GET", CHECK_IN_PATH, {"AIFRouteId": str(route_id), "AIFDeviceTime": device_time},
+                        accept_status=(404,))
+        if str(res.get("responseCode") or res.get("ResponseCode")) == "404":
+            return []  # "Data not found": no schedule published for this route yet
         return (res.get("jadwalMasukPelabuhan") or {}).get("data") or []
 
     def ship_schedule(self, body: dict) -> dict:

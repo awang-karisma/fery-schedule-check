@@ -1,0 +1,13 @@
+{
+  "_comment": "Wording shared by every channel. Placeholders: see templates/README.md.",
+  "title_available": "🎫 Tickets available: {{route}}",
+  "title_changed": "⛴️ Schedule changed: {{route}}",
+  "title_provider_status": "⚠️ Ferry checker provider status",
+  "line_added": "➕ {{mark}} {{provider}} {{departure}}{{ship}}",
+  "line_changed": "✏️ {{mark}} {{provider}} {{departure}}{{ship}}: {{details}}",
+  "line_removed": "➖ {{provider}} {{departure}}{{ship}}",
+  "mark_available": "✅",
+  "mark_unavailable": "❌",
+  "url_title": "Open schedule",
+  "more": "… and {{count}} more"
+}

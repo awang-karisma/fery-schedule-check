@@ -1,26 +1,17 @@
 from ferry_check.config import Passengers, Query
-from ferry_check.providers.alp import find_routes, parse_route_page, pick_route
+from ferry_check.providers.alp import find_routes, parse_route_page
 
 from conftest import fixture_text
 
-QUERY = Query("Banyuwangi", "Lombok", Passengers(adult=2), vehicle_class="IV A")
+QUERY = Query("Banyuwangi", "Lombok", Passengers(adult=2), vehicle_class="IVA")
 
 
 def test_route_discovery():
     routes = find_routes(fixture_text("alp", "lintasan.html"), fixture_text("alp", "home.html"))
     slugs = {r.slug for r in routes}
     assert "banyuwangi-ke-lombok" in slugs and "surabaya-ke-makassar" in slugs
-    r = pick_route(routes, "Banyuwangi", "Lombok")
-    assert r.path == "/lintasan/banyuwangi-ke-lombok-63"
-    assert pick_route(routes, "lombok", "banyu").slug == "lombok-ke-banyuwangi"
-
-
-def test_unknown_route_lists_available():
-    import pytest
-
-    from ferry_check.providers import ProviderError
-    with pytest.raises(ProviderError, match="Available"):
-        pick_route(find_routes(fixture_text("alp", "lintasan.html")), "Jakarta", "Bali")
+    r = next(r for r in routes if r.slug == "banyuwangi-ke-lombok")
+    assert r.path == "/lintasan/banyuwangi-ke-lombok-63" and (r.origin, r.destination) == ("banyuwangi", "lombok")
 
 
 def test_parse_schedules():

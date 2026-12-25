@@ -9,7 +9,7 @@ from datetime import timedelta
 from ferry_check.config import Config
 from ferry_check.diff import Diff, diff_schedules
 from ferry_check.models import ProviderResult
-from ferry_check.notify import PushoverNotifier, format_message
+from ferry_check.notify import Dispatcher, build_dispatcher, build_notification, provider_status_notification
 from ferry_check.providers import REGISTRY
 from ferry_check.snapshot import build_event, build_snapshot, merge_schedules, provider_infos
 from ferry_check.store import DataStore
@@ -26,6 +26,7 @@ class Outcome:
     written: bool
     notified: bool
     status_changes: list[str]
+    notify_errors: list[str]
 
 
 def fetch_all(config: Config) -> list[ProviderResult]:
@@ -50,9 +51,11 @@ def provider_status_changes(old_snapshot: dict | None, results: list[ProviderRes
     return changes
 
 
-def run_check(config: Config, store: DataStore, notifier: PushoverNotifier | None = None,
+def run_check(config: Config, store: DataStore, notifier: Dispatcher | None = None,
               heartbeat: timedelta | None = None, results: list[ProviderResult] | None = None) -> Outcome:
-    notifier = notifier or PushoverNotifier(config.pushover, config.timeout)
+    if notifier is None:
+        notifier = build_dispatcher(config.notify, config.templates_dir, config.timeout)
+        notifier.validate()  # fail before fetching if a template is broken
     old_snapshot = store.load_snapshot()
     previous = store.load_schedules()
     results = fetch_all(config) if results is None else results
@@ -69,19 +72,18 @@ def run_check(config: Config, store: DataStore, notifier: PushoverNotifier | Non
         store.save_snapshot(snapshot)
         written = True
     store.ensure_files()
-    if not diff.empty:
-        store.append_event(build_event(config, diff, results))
+    event = build_event(config, diff, results) if not diff.empty else None
+    if event:
+        store.append_event(event)
 
     notified = False
     route = next((r.route for r in results if r.ok and r.route), None) or \
         f"{config.query.origin} → {config.query.destination}"
-    if not diff.empty:
-        title, message = format_message(diff, route)
-        notifier.send(title, message, url=config.pages_url)
-        notified = notifier.enabled
+    if event:
+        notified = notifier.send(build_notification(diff, route, notifier.texts, config.pages_url, event))
     elif status_changes and config.notify_on_provider_error:
-        notifier.send("⚠️ Ferry checker provider status", "\n".join(status_changes), url=config.pages_url)
-        notified = notifier.enabled
+        notified = notifier.send(provider_status_notification(status_changes, notifier.texts, config.pages_url))
     else:
         log.info("No schedule differences; no notification")
-    return Outcome(results, diff, snapshot, written, notified, status_changes)
+    return Outcome(results, diff, snapshot, written, notified, status_changes,
+                   list(getattr(notifier, 'errors', [])))

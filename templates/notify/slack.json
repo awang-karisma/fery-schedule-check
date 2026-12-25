@@ -1,0 +1,7 @@
+{
+  "_comment": "Slack (or Mattermost) incoming webhook (POST JSON to SLACK_WEBHOOK_URL).",
+  "max_message_length": 3000,
+  "payload": {
+    "text": "*{{title}}*\n{{message}}\n<{{url}}|{{url_title}}>"
+  }
+}

@@ -37,39 +37,40 @@ jobs:
         id: run
         run: python -m ferry_check run --data-dir data --site-dir _site
         env:
+          # Trip (see README for valid values)
           ORIGIN: ${{ secrets.ORIGIN }}
           DESTINATION: ${{ secrets.DESTINATION }}
-          ALP_ORIGIN: ${{ secrets.ALP_ORIGIN }}
-          ALP_DESTINATION: ${{ secrets.ALP_DESTINATION }}
-          ALP_ROUTE: ${{ secrets.ALP_ROUTE }}
-          FERIZY_ORIGIN: ${{ secrets.FERIZY_ORIGIN }}
-          FERIZY_DESTINATION: ${{ secrets.FERIZY_DESTINATION }}
-          FERIZY_ROUTE_ID: ${{ secrets.FERIZY_ROUTE_ID }}
-          FERIZY_EMAIL: ${{ secrets.FERIZY_EMAIL }}
-          PROVIDERS: ${{ secrets.PROVIDERS }}
           PASSENGERS_ADULT: ${{ secrets.PASSENGERS_ADULT }}
           PASSENGERS_CHILD: ${{ secrets.PASSENGERS_CHILD }}
           PASSENGERS_INFANT: ${{ secrets.PASSENGERS_INFANT }}
           VEHICLE_CLASS: ${{ secrets.VEHICLE_CLASS }}
           PASSENGER_CLASS: ${{ secrets.PASSENGER_CLASS }}
+          PROVIDERS: ${{ secrets.PROVIDERS }}
           WINDOW_DAYS: ${{ secrets.WINDOW_DAYS }}
+          FERIZY_EMAIL: ${{ secrets.FERIZY_EMAIL }}
+          # Notifications (message wording lives in templates/notify/*.json)
+          NOTIFY_TYPE: ${{ secrets.NOTIFY_TYPE }}
           PUSHOVER_WEBHOOK_URL: ${{ secrets.PUSHOVER_WEBHOOK_URL }}
           PUSHOVER_TOKEN: ${{ secrets.PUSHOVER_TOKEN }}
           PUSHOVER_USER: ${{ secrets.PUSHOVER_USER }}
           PUSHOVER_DEVICE: ${{ secrets.PUSHOVER_DEVICE }}
           PUSHOVER_PRIORITY: ${{ secrets.PUSHOVER_PRIORITY }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+          WEBHOOK_HEADERS: ${{ secrets.WEBHOOK_HEADERS }}
           NOTIFY_ON_PROVIDER_ERROR: ${{ secrets.NOTIFY_ON_PROVIDER_ERROR }}
           PAGES_URL: ${{ secrets.PAGES_URL }}
 
       - name: Upload Pages artifact
-        if: steps.run.outputs.deploy == 'true'
+        if: ${{ !cancelled() && steps.run.outputs.deploy == 'true' }}
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
 
   deploy:
     needs: check
-    if: needs.check.outputs.deploy == 'true'
+    if: ${{ !cancelled() && needs.check.outputs.deploy == 'true' }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
