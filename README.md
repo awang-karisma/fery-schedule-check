@@ -299,8 +299,8 @@ access to the repository or the Actions permission. Runs queue (the workflow all
 time), so an occasional overlap with a manual run is harmless. When the token expires the checks
 stop silently: renew it before then.
 
-All logic lives in the Python package. The workflows only install it and call
-`python -m ferry_check …`.
+All logic lives in the Python package. The workflows build the front end
+(`pnpm --dir web build`), install the package and call `python -m ferry_check …`.
 
 ## Development
 
@@ -318,9 +318,16 @@ TRIPS="Banyuwangi - Bali; Bali - Lombok" PASSENGERS_ADULT=2 VEHICLE_CLASS=IVA \
 .venv/bin/python -m ferry_check catalog --refresh
 .venv/bin/python -m ferry_check catalog --update-docs
 
+# front end (SolidJS 2 + Vite, Node 22.12+ and pnpm): build it before `run` or `build-site`,
+# which copy web/dist into the site
+pnpm --dir web install
+pnpm --dir web dev            # http://localhost:5173/?sample=1 shows the sample data
+pnpm --dir web build          # -> web/dist
+pnpm --dir web typecheck
+
 # full run into a plain folder (no git), then preview the site
 ... .venv/bin/python -m ferry_check run --no-git --data-dir /tmp/fc-data --site-dir /tmp/fc-site
-python -m http.server -d /tmp/fc-site 8000      # or open web/index.html?sample=1
+python -m http.server -d /tmp/fc-site 8000
 ```
 
 Layout:
@@ -339,7 +346,7 @@ src/ferry_check/
   site.py          Pages site assembly
   notify/          channels (Pushover, Discord, Slack, webhook) rendered from templates
 templates/notify/  editable notification templates (JSON)
-web/               static Pages front end (vanilla JS, `?sample=1` for sample data)
+web/               Pages front end: SolidJS 2 + Vite (src/), built to web/dist; `?sample=1` loads public/sample
 docs/data-schema.md
 ```
 

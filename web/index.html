@@ -4,106 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <title>Ferry ticket availability</title>
-  <link rel="stylesheet" href="./style.css">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+  <title>Ferry availability</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛴</text></svg>">
 </head>
 <body>
-  <a class="skip-link" href="#results">Skip to departures</a>
-
-  <header class="top page">
-    <div class="top-title">
-      <h1 id="title">Ferry availability</h1>
-      <p id="query-summary" class="muted"></p>
-      <span id="sample-tag" class="tag" hidden>Sample data</span>
-    </div>
-    <div class="top-status">
-      <span id="last-update" class="muted" title="The checker runs every 10 minutes; this page updates only when ticket data changes.">Loading…</span>
-      <details id="health" class="health">
-        <summary id="health-summary" aria-label="Provider status"></summary>
-        <div id="health-panel" class="health-panel"></div>
-      </details>
-      <button type="button" id="refresh-btn" class="icon-btn" title="Reload the data now">
-        <span aria-hidden="true">↻</span><span class="visually-hidden">Refresh data</span>
-      </button>
-    </div>
-    <p id="fetch-status" class="fetch-status" role="status" aria-live="polite"></p>
-    <p id="stale-warning" class="stale-warning" hidden></p>
-    <p id="pages-note" class="pages-note muted" hidden></p>
-  </header>
-
-  <main>
-    <section class="page" aria-labelledby="overview-heading">
-      <h2 id="overview-heading" class="visually-hidden">Overview</h2>
-      <div id="overview" class="overview"></div>
-    </section>
-
-    <form id="filterbar" class="filterbar" role="search" aria-label="Filter departures" onsubmit="return false">
-      <div class="page fb-row">
-        <label class="fb-field fb-trip" id="fb-trip-wrap">
-          <span class="visually-hidden">Trip</span>
-          <select id="f-trip"><option value="all">All trips</option></select>
-        </label>
-        <label class="toggle">
-          <input type="checkbox" id="f-match">
-          <span>Bookable<span class="hide-narrow"> only</span></span>
-        </label>
-        <button type="button" id="fb-more-btn" class="fb-more-btn" aria-expanded="false" aria-controls="fb-more">
-          <svg class="fb-icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 5h14M6 10h8M8.5 15h3" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
-          <span class="fb-more-text">Filters</span><span id="fb-more-count" class="fb-badge" hidden></span>
-        </button>
-        <div id="fb-more" class="fb-more">
-          <label class="fb-field">
-            <span class="fb-label">Provider</span>
-            <select id="f-provider"><option value="all">All providers</option></select>
-          </label>
-          <label class="fb-field">
-            <span class="fb-label">Day</span>
-            <select id="f-day"><option value="all">Any day</option></select>
-          </label>
-          <label class="fb-field">
-            <span class="fb-label">Time</span>
-            <select id="f-time">
-              <option value="all">Any time</option>
-              <option value="morning">Morning (00–12)</option>
-              <option value="afternoon">Afternoon (12–18)</option>
-              <option value="evening">Evening (18–24)</option>
-            </select>
-          </label>
-          <label class="fb-field fb-search">
-            <span class="fb-label">Search</span>
-            <input type="search" id="f-q" placeholder="Ship, class or port" autocomplete="off" spellcheck="false">
-          </label>
-          <button type="button" id="fb-done" class="fb-done">Done</button>
-        </div>
-        <p class="fb-count">
-          <span id="fb-count"></span>
-          <button type="button" id="fb-clear" class="linklike" hidden>Clear filters</button>
-        </p>
-      </div>
-    </form>
-
-    <section id="results" class="page results" aria-labelledby="results-heading" tabindex="-1">
-      <div class="results-head">
-        <h2 id="results-heading">Departures <span id="window-range" class="muted"></span></h2>
-        <p class="results-count muted"><span id="results-count"></span>
-          <button type="button" id="results-clear" class="linklike" hidden>Clear filters</button></p>
-      </div>
-      <div id="results-body"></div>
-    </section>
-
-    <section class="page changes-section" aria-label="Recent changes">
-      <details id="changes-box" class="changes-box">
-        <summary><span class="changes-title">Recent changes</span> <span id="changes-meta" class="muted"></span></summary>
-        <div id="changes"></div>
-      </details>
-    </section>
-  </main>
-
-  <footer class="page site-footer muted">
-    <p>Scraped every ~10 minutes from the providers' public websites; this page reloads its data every 5 minutes. Always confirm on the provider's site before booking.</p>
-  </footer>
-
-  <noscript><p class="page">This page needs JavaScript to display the schedules.</p></noscript>
-  <script src="./app.js"></script>
+  <div id="app"></div>
+  <noscript><p>This page needs JavaScript to display the schedules.</p></noscript>
+  <script type="module" src="/src/main.tsx"></script>
 </body>
 </html>

@@ -135,7 +135,7 @@ def build_parser() -> argparse.ArgumentParser:
         sp.add_argument("--repo", default=".", help="main repository checkout")
         sp.add_argument("--data-dir", default="data", help="where the data branch is checked out")
         sp.add_argument("--branch", default=os.environ.get("DATA_BRANCH", "data"))
-        sp.add_argument("--web-dir", default="web")
+        sp.add_argument("--web-dir", default="web/dist", help="built front end (pnpm --dir web build)")
         sp.add_argument("--site-dir", default="_site")
         sp.add_argument("--no-git", action="store_true", help="use --data-dir as a plain folder")
 
