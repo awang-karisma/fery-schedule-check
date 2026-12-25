@@ -1,5 +1,73 @@
 [
   {
+    "at": "2026-12-25T21:00:38+07:00",
+    "summary": "Bali → Banyuwangi: Ferizy 5 changed",
+    "added": [],
+    "removed": [],
+    "changed": [
+      {
+        "id": "ferizycom:4-5:1:2026-12-25T23:00",
+        "provider": "ferizycom",
+        "departure": "2026-12-25T23:00:00+08:00",
+        "departure_text": "25 Des 2026 23:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi",
+        "details": [
+          "Dewasa: Kuota 274 → Kuota 253"
+        ]
+      },
+      {
+        "id": "ferizycom:4-5:1:2026-12-26T00:00",
+        "provider": "ferizycom",
+        "departure": "2026-12-26T00:00:00+08:00",
+        "departure_text": "26 Des 2026 00:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi",
+        "details": [
+          "Dewasa: Kuota 379 → Kuota 375"
+        ]
+      },
+      {
+        "id": "ferizycom:4-5:1:2026-12-26T01:00",
+        "provider": "ferizycom",
+        "departure": "2026-12-26T01:00:00+08:00",
+        "departure_text": "26 Des 2026 01:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi",
+        "details": [
+          "Dewasa: Kuota 394 → Kuota 393"
+        ]
+      },
+      {
+        "id": "ferizycom:4-5:1:2026-12-26T07:00",
+        "provider": "ferizycom",
+        "departure": "2026-12-26T07:00:00+08:00",
+        "departure_text": "26 Des 2026 07:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi",
+        "details": [
+          "Dewasa: Kuota 396 → Kuota 394"
+        ]
+      },
+      {
+        "id": "ferizycom:4-5:1:2026-12-26T18:00",
+        "provider": "ferizycom",
+        "departure": "2026-12-26T18:00:00+08:00",
+        "departure_text": "26 Des 2026 18:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi",
+        "details": [
+          "Dewasa: Kuota 399 → Kuota 398"
+        ]
+      }
+    ]
+  },
+  {
     "at": "2026-12-25T20:50:33+07:00",
     "summary": "Bali → Banyuwangi: Ferizy 23 changed",
     "added": [],
