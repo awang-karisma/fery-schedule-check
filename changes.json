@@ -1,5 +1,25 @@
 [
   {
+    "at": "2026-12-26T21:50:40+07:00",
+    "summary": "Lombok → Banyuwangi: ALP 1 changed",
+    "added": [],
+    "removed": [],
+    "changed": [
+      {
+        "id": "alp:01manf52wq6gmxdqqxwsr4a6gh",
+        "provider": "alp",
+        "departure": "2026-12-26T23:00:00+08:00",
+        "departure_text": "26 Des 2026 23:00 WITA",
+        "ship": "KM MUTIARA BARAT",
+        "match_available": false,
+        "trip": "lombok-banyuwangi",
+        "details": [
+          "Gol II: Sepeda Motor: Tersedia → Hampir Habis"
+        ]
+      }
+    ]
+  },
+  {
     "at": "2026-12-26T21:10:47+07:00",
     "summary": "Lombok → Bali: Ferizy Trip 1 removed",
     "added": [],
