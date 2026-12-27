@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-27T07:50:46+07:00",
+  "generated_at": "2026-12-27T08:00:45+07:00",
   "last_run": {
-    "at": "2026-12-27T07:50:46+07:00",
-    "run_number": "214",
-    "url": "https://github.com/awang-karisma/fery-schedule-check/actions/runs/52033973999"
+    "at": "2026-12-27T08:00:45+07:00",
+    "run_number": "215",
+    "url": "https://github.com/awang-karisma/fery-schedule-check/actions/runs/52035056072"
   },
   "window": {
     "from": "2026-12-27",
@@ -115,68 +115,34 @@
       "name": "ALP (alp.co.id)",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-27T07:50:46+07:00",
+      "fetched_at": "2026-12-27T08:00:45+07:00",
       "route": "Lombok → Banyuwangi",
       "url": "https://alp.co.id/",
-      "last_success_at": "2026-12-27T07:50:46+07:00",
+      "last_success_at": "2026-12-27T08:00:45+07:00",
       "last_changed_at": "2026-12-26T22:10:50+07:00"
     },
     "ferizy": {
       "name": "Ferizy Trip (trip.ferizy.com)",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-27T07:50:46+07:00",
+      "fetched_at": "2026-12-27T08:00:45+07:00",
       "route": "Lembar → Padang Bai, Celukan Bawang → Tanjung Wangi, Celukan Bawang → Jangkar, Peltra Lembar → Tanjung Wangi, Lembar → Jangkar",
       "url": "https://trip.ferizy.com/",
-      "last_success_at": "2026-12-27T07:50:46+07:00",
-      "last_changed_at": "2026-12-27T07:50:46+07:00"
+      "last_success_at": "2026-12-27T08:00:45+07:00",
+      "last_changed_at": "2026-12-27T08:00:45+07:00"
     },
     "ferizycom": {
       "name": "Ferizy (ferizy.com)",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-27T07:50:46+07:00",
+      "fetched_at": "2026-12-27T08:00:45+07:00",
       "route": "Gilimanuk → Ketapang",
       "url": "https://ferizy.com/",
-      "last_success_at": "2026-12-27T07:50:46+07:00",
-      "last_changed_at": "2026-12-27T07:50:46+07:00"
+      "last_success_at": "2026-12-27T08:00:45+07:00",
+      "last_changed_at": "2026-12-27T08:00:45+07:00"
     }
   },
   "schedules": [
-    {
-      "id": "ferizycom:4-5:1:2026-12-27T09:00",
-      "provider": "ferizycom",
-      "route": "Gilimanuk → Ketapang",
-      "departure": "2026-12-27T09:00:00+08:00",
-      "departure_text": "27 Des 2026 09:00 WITA",
-      "classes": [
-        {
-          "name": "GOLONGAN II",
-          "status": "Kuota 132",
-          "available": true,
-          "price": 18900,
-          "quota": 132,
-          "matches": true
-        },
-        {
-          "name": "Dewasa",
-          "status": "Kuota 132",
-          "available": true,
-          "price": 0,
-          "quota": 132,
-          "matches": true
-        }
-      ],
-      "origin_port": "Gilimanuk",
-      "destination_port": "Ketapang",
-      "ship": "Reguler",
-      "arrival": null,
-      "arrival_text": null,
-      "booking_url": "https://ferizy.com/",
-      "stale": false,
-      "match_available": true,
-      "trip": "bali-banyuwangi"
-    },
     {
       "id": "ferizycom:4-5:1:2026-12-27T10:00",
       "provider": "ferizycom",
@@ -186,18 +152,18 @@
       "classes": [
         {
           "name": "GOLONGAN II",
-          "status": "Kuota 250",
+          "status": "Kuota 237",
           "available": true,
           "price": 18900,
-          "quota": 250,
+          "quota": 237,
           "matches": true
         },
         {
           "name": "Dewasa",
-          "status": "Kuota 250",
+          "status": "Kuota 237",
           "available": true,
           "price": 0,
-          "quota": 250,
+          "quota": 237,
           "matches": true
         }
       ],
@@ -220,18 +186,18 @@
       "classes": [
         {
           "name": "GOLONGAN II",
-          "status": "Kuota 352",
+          "status": "Kuota 341",
           "available": true,
           "price": 18900,
-          "quota": 352,
+          "quota": 341,
           "matches": true
         },
         {
           "name": "Dewasa",
-          "status": "Kuota 352",
+          "status": "Kuota 341",
           "available": true,
           "price": 0,
-          "quota": 352,
+          "quota": 341,
           "matches": true
         }
       ],
@@ -254,10 +220,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 103",
+          "status": "Kuota 102",
           "available": true,
           "price": 148400,
-          "quota": 103,
+          "quota": 102,
           "matches": true
         }
       ],
@@ -414,10 +380,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 126",
+          "status": "Kuota 124",
           "available": true,
           "price": 148400,
-          "quota": 126,
+          "quota": 124,
           "matches": true
         }
       ],
@@ -474,10 +440,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 141",
+          "status": "Kuota 142",
           "available": true,
           "price": 148400,
-          "quota": 141,
+          "quota": 142,
           "matches": true
         }
       ],
