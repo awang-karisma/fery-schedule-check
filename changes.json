@@ -1,5 +1,22 @@
 [
   {
+    "at": "2026-12-28T21:11:10+07:00",
+    "summary": "Lombok → Bali: Ferizy Trip 1 removed",
+    "added": [],
+    "removed": [
+      {
+        "id": "ferizy:25:2627160930380793657",
+        "provider": "ferizy",
+        "departure": "2026-12-28T22:30:00+08:00",
+        "departure_text": "28 Des 2026 22:30 WITA",
+        "ship": null,
+        "match_available": true,
+        "trip": "lombok-bali"
+      }
+    ],
+    "changed": []
+  },
+  {
     "at": "2026-12-28T19:50:52+07:00",
     "summary": "Lombok → Bali: Ferizy Trip 1 removed",
     "added": [],
