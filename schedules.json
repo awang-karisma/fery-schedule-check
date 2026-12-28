@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-28T11:11:07+07:00",
+  "generated_at": "2026-12-28T11:20:45+07:00",
   "last_run": {
-    "at": "2026-12-28T11:11:07+07:00",
-    "run_number": "378",
-    "url": "https://github.com/awang-karisma/fery-schedule-check/actions/runs/52222125880"
+    "at": "2026-12-28T11:20:45+07:00",
+    "run_number": "379",
+    "url": "https://github.com/awang-karisma/fery-schedule-check/actions/runs/52223389607"
   },
   "window": {
     "from": "2026-12-28",
@@ -38,9 +38,7 @@
           "label": "Lembar → Padang Bai"
         }
       ],
-      "errors": {
-        "ferizy": "Lembar → Padang Bai: Timeout: Failed to perform, curl: (28) Connection timed out after 30000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
-      },
+      "errors": {},
       "notes": {}
     },
     {
@@ -58,10 +56,10 @@
           "label": "Gilimanuk → Ketapang"
         }
       ],
-      "errors": {
-        "ferizy": "Celukan Bawang → Tanjung Wangi: Timeout: Failed to perform, curl: (28) Connection timed out after 30000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
-      },
-      "notes": {}
+      "errors": {},
+      "notes": {
+        "ferizy": "Celukan Bawang → Tanjung Wangi: vehicle class II not offered (only GOL V B (Golongan V - Barang))"
+      }
     },
     {
       "id": "bali-situbondo",
@@ -74,10 +72,10 @@
           "label": "Celukan Bawang → Jangkar"
         }
       ],
-      "errors": {
-        "ferizy": "Celukan Bawang → Jangkar: Timeout: Failed to perform, curl: (28) Connection timed out after 30001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
-      },
-      "notes": {}
+      "errors": {},
+      "notes": {
+        "ferizy": "Celukan Bawang → Jangkar: vehicle class II not offered (only GOL V B (Golongan V - Barang), GOL VI B (Golongan VI - Barang))"
+      }
     },
     {
       "id": "lombok-banyuwangi",
@@ -117,31 +115,31 @@
       "name": "ALP (alp.co.id)",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-28T11:11:07+07:00",
+      "fetched_at": "2026-12-28T11:20:45+07:00",
       "route": "Lombok → Banyuwangi",
       "url": "https://alp.co.id/",
-      "last_success_at": "2026-12-28T11:11:07+07:00",
+      "last_success_at": "2026-12-28T11:20:45+07:00",
       "last_changed_at": "2026-12-28T09:20:44+07:00"
     },
     "ferizy": {
       "name": "Ferizy Trip (trip.ferizy.com)",
       "status": "ok",
-      "error": "Lembar → Padang Bai: Timeout: Failed to perform, curl: (28) Connection timed out after 30000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.; Celukan Bawang → Tanjung Wangi: Timeout: Failed to perform, curl: (28) Connection timed out after 30000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.; Celukan Bawang → Jangkar: Timeout: Failed to perform, curl: (28) Connection timed out after 30001 milliseconds. See https://c",
-      "fetched_at": "2026-12-28T11:11:07+07:00",
+      "error": null,
+      "fetched_at": "2026-12-28T11:20:45+07:00",
       "route": "Lembar → Padang Bai, Celukan Bawang → Tanjung Wangi, Celukan Bawang → Jangkar, Peltra Lembar → Tanjung Wangi, Lembar → Jangkar",
       "url": "https://trip.ferizy.com/",
-      "last_success_at": "2026-12-28T11:11:07+07:00",
-      "last_changed_at": "2026-12-28T11:11:07+07:00"
+      "last_success_at": "2026-12-28T11:20:45+07:00",
+      "last_changed_at": "2026-12-28T11:20:45+07:00"
     },
     "ferizycom": {
       "name": "Ferizy (ferizy.com)",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-28T11:11:07+07:00",
+      "fetched_at": "2026-12-28T11:20:45+07:00",
       "route": "Gilimanuk → Ketapang",
       "url": "https://ferizy.com/",
-      "last_success_at": "2026-12-28T11:11:07+07:00",
-      "last_changed_at": "2026-12-28T11:11:07+07:00"
+      "last_success_at": "2026-12-28T11:20:45+07:00",
+      "last_changed_at": "2026-12-28T11:20:45+07:00"
     }
   },
   "schedules": [
@@ -154,18 +152,18 @@
       "classes": [
         {
           "name": "GOLONGAN II",
-          "status": "Kuota 259",
+          "status": "Kuota 256",
           "available": true,
           "price": 18900,
-          "quota": 259,
+          "quota": 256,
           "matches": true
         },
         {
           "name": "Dewasa",
-          "status": "Kuota 259",
+          "status": "Kuota 256",
           "available": true,
           "price": 0,
-          "quota": 259,
+          "quota": 256,
           "matches": true
         }
       ],
@@ -188,10 +186,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 123",
+          "status": "Kuota 122",
           "available": true,
           "price": 148400,
-          "quota": 123,
+          "quota": 122,
           "matches": true
         }
       ],
@@ -201,7 +199,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "lombok-bali"
     },
@@ -214,18 +212,18 @@
       "classes": [
         {
           "name": "GOLONGAN II",
-          "status": "Kuota 335",
+          "status": "Kuota 332",
           "available": true,
           "price": 18900,
-          "quota": 335,
+          "quota": 332,
           "matches": true
         },
         {
           "name": "Dewasa",
-          "status": "Kuota 335",
+          "status": "Kuota 332",
           "available": true,
           "price": 0,
-          "quota": 335,
+          "quota": 332,
           "matches": true
         }
       ],
@@ -248,10 +246,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 134",
+          "status": "Kuota 127",
           "available": true,
           "price": 148400,
-          "quota": 134,
+          "quota": 127,
           "matches": true
         }
       ],
@@ -261,7 +259,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "lombok-bali"
     },
@@ -274,18 +272,18 @@
       "classes": [
         {
           "name": "GOLONGAN II",
-          "status": "Kuota 365",
+          "status": "Kuota 364",
           "available": true,
           "price": 18900,
-          "quota": 365,
+          "quota": 364,
           "matches": true
         },
         {
           "name": "Dewasa",
-          "status": "Kuota 365",
+          "status": "Kuota 364",
           "available": true,
           "price": 0,
-          "quota": 365,
+          "quota": 364,
           "matches": true
         }
       ],
@@ -342,10 +340,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 150",
+          "status": "Kuota 149",
           "available": true,
           "price": 148400,
-          "quota": 150,
+          "quota": 149,
           "matches": true
         }
       ],
@@ -355,7 +353,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "lombok-bali"
     },
@@ -368,18 +366,18 @@
       "classes": [
         {
           "name": "GOLONGAN II",
-          "status": "Kuota 392",
+          "status": "Kuota 391",
           "available": true,
           "price": 18900,
-          "quota": 392,
+          "quota": 391,
           "matches": true
         },
         {
           "name": "Dewasa",
-          "status": "Kuota 392",
+          "status": "Kuota 391",
           "available": true,
           "price": 0,
-          "quota": 392,
+          "quota": 391,
           "matches": true
         }
       ],
@@ -415,7 +413,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "lombok-bali"
     },
@@ -509,7 +507,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "lombok-bali"
     },
@@ -643,7 +641,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "lombok-bali"
     },
@@ -737,7 +735,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "lombok-bali"
     },
@@ -797,7 +795,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "lombok-bali"
     },
@@ -891,7 +889,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "lombok-bali"
     },
@@ -985,7 +983,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "lombok-bali"
     },
@@ -1113,7 +1111,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "lombok-bali"
     },
@@ -1207,7 +1205,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "lombok-bali"
     },
@@ -1322,10 +1320,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 149",
+          "status": "Kuota 148",
           "available": true,
           "price": 148400,
-          "quota": 149,
+          "quota": 148,
           "matches": true
         }
       ],
@@ -1335,7 +1333,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "lombok-bali"
     },
@@ -1503,7 +1501,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "lombok-bali"
     },
@@ -1563,7 +1561,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "lombok-bali"
     },
@@ -1657,7 +1655,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "lombok-bali"
     },
@@ -1717,7 +1715,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "lombok-bali"
     },
@@ -1811,7 +1809,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "lombok-bali"
     },
@@ -1871,7 +1869,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "lombok-bali"
     },
@@ -1965,7 +1963,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "lombok-bali"
     },
@@ -2025,7 +2023,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "lombok-bali"
     },
@@ -2119,7 +2117,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "lombok-bali"
     },
@@ -2213,7 +2211,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "lombok-bali"
     },
@@ -2341,7 +2339,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "lombok-bali"
     },
@@ -2435,7 +2433,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "lombok-bali"
     },
@@ -2563,7 +2561,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "lombok-bali"
     },
@@ -2657,7 +2655,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "lombok-bali"
     },
@@ -2717,7 +2715,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "lombok-bali"
     },
@@ -2811,7 +2809,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "lombok-bali"
     },
@@ -2871,7 +2869,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "lombok-bali"
     },
@@ -2965,7 +2963,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "lombok-bali"
     },
@@ -3025,7 +3023,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "lombok-bali"
     },
@@ -3119,7 +3117,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "lombok-bali"
     },
@@ -3179,7 +3177,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "lombok-bali"
     },
@@ -3273,7 +3271,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "lombok-bali"
     },
@@ -3367,7 +3365,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "lombok-bali"
     },
@@ -3495,7 +3493,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "lombok-bali"
     },
@@ -3589,7 +3587,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "lombok-bali"
     },
@@ -3717,7 +3715,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "lombok-bali"
     },
@@ -3811,7 +3809,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "lombok-bali"
     },
@@ -3871,7 +3869,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "lombok-bali"
     },
@@ -3965,7 +3963,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "lombok-bali"
     },
@@ -4025,7 +4023,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "lombok-bali"
     },
@@ -4119,7 +4117,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "lombok-bali"
     },
@@ -4179,7 +4177,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "lombok-bali"
     },
@@ -4273,7 +4271,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "lombok-bali"
     },
