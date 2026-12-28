@@ -1,5 +1,229 @@
 [
   {
+    "at": "2026-12-29T00:00:43+07:00",
+    "summary": "Bali → Banyuwangi: Ferizy 24 new",
+    "added": [
+      {
+        "id": "ferizycom:4-5:1:2027-01-04T00:00",
+        "provider": "ferizycom",
+        "departure": "2027-01-04T00:00:00+08:00",
+        "departure_text": "04 Jan 2027 00:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi"
+      },
+      {
+        "id": "ferizycom:4-5:1:2027-01-04T01:00",
+        "provider": "ferizycom",
+        "departure": "2027-01-04T01:00:00+08:00",
+        "departure_text": "04 Jan 2027 01:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi"
+      },
+      {
+        "id": "ferizycom:4-5:1:2027-01-04T02:00",
+        "provider": "ferizycom",
+        "departure": "2027-01-04T02:00:00+08:00",
+        "departure_text": "04 Jan 2027 02:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi"
+      },
+      {
+        "id": "ferizycom:4-5:1:2027-01-04T03:00",
+        "provider": "ferizycom",
+        "departure": "2027-01-04T03:00:00+08:00",
+        "departure_text": "04 Jan 2027 03:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi"
+      },
+      {
+        "id": "ferizycom:4-5:1:2027-01-04T04:00",
+        "provider": "ferizycom",
+        "departure": "2027-01-04T04:00:00+08:00",
+        "departure_text": "04 Jan 2027 04:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi"
+      },
+      {
+        "id": "ferizycom:4-5:1:2027-01-04T05:00",
+        "provider": "ferizycom",
+        "departure": "2027-01-04T05:00:00+08:00",
+        "departure_text": "04 Jan 2027 05:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi"
+      },
+      {
+        "id": "ferizycom:4-5:1:2027-01-04T06:00",
+        "provider": "ferizycom",
+        "departure": "2027-01-04T06:00:00+08:00",
+        "departure_text": "04 Jan 2027 06:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi"
+      },
+      {
+        "id": "ferizycom:4-5:1:2027-01-04T07:00",
+        "provider": "ferizycom",
+        "departure": "2027-01-04T07:00:00+08:00",
+        "departure_text": "04 Jan 2027 07:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi"
+      },
+      {
+        "id": "ferizycom:4-5:1:2027-01-04T08:00",
+        "provider": "ferizycom",
+        "departure": "2027-01-04T08:00:00+08:00",
+        "departure_text": "04 Jan 2027 08:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi"
+      },
+      {
+        "id": "ferizycom:4-5:1:2027-01-04T09:00",
+        "provider": "ferizycom",
+        "departure": "2027-01-04T09:00:00+08:00",
+        "departure_text": "04 Jan 2027 09:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi"
+      },
+      {
+        "id": "ferizycom:4-5:1:2027-01-04T10:00",
+        "provider": "ferizycom",
+        "departure": "2027-01-04T10:00:00+08:00",
+        "departure_text": "04 Jan 2027 10:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi"
+      },
+      {
+        "id": "ferizycom:4-5:1:2027-01-04T11:00",
+        "provider": "ferizycom",
+        "departure": "2027-01-04T11:00:00+08:00",
+        "departure_text": "04 Jan 2027 11:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi"
+      },
+      {
+        "id": "ferizycom:4-5:1:2027-01-04T12:00",
+        "provider": "ferizycom",
+        "departure": "2027-01-04T12:00:00+08:00",
+        "departure_text": "04 Jan 2027 12:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi"
+      },
+      {
+        "id": "ferizycom:4-5:1:2027-01-04T13:00",
+        "provider": "ferizycom",
+        "departure": "2027-01-04T13:00:00+08:00",
+        "departure_text": "04 Jan 2027 13:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi"
+      },
+      {
+        "id": "ferizycom:4-5:1:2027-01-04T14:00",
+        "provider": "ferizycom",
+        "departure": "2027-01-04T14:00:00+08:00",
+        "departure_text": "04 Jan 2027 14:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi"
+      },
+      {
+        "id": "ferizycom:4-5:1:2027-01-04T15:00",
+        "provider": "ferizycom",
+        "departure": "2027-01-04T15:00:00+08:00",
+        "departure_text": "04 Jan 2027 15:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi"
+      },
+      {
+        "id": "ferizycom:4-5:1:2027-01-04T16:00",
+        "provider": "ferizycom",
+        "departure": "2027-01-04T16:00:00+08:00",
+        "departure_text": "04 Jan 2027 16:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi"
+      },
+      {
+        "id": "ferizycom:4-5:1:2027-01-04T17:00",
+        "provider": "ferizycom",
+        "departure": "2027-01-04T17:00:00+08:00",
+        "departure_text": "04 Jan 2027 17:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi"
+      },
+      {
+        "id": "ferizycom:4-5:1:2027-01-04T18:00",
+        "provider": "ferizycom",
+        "departure": "2027-01-04T18:00:00+08:00",
+        "departure_text": "04 Jan 2027 18:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi"
+      },
+      {
+        "id": "ferizycom:4-5:1:2027-01-04T19:00",
+        "provider": "ferizycom",
+        "departure": "2027-01-04T19:00:00+08:00",
+        "departure_text": "04 Jan 2027 19:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi"
+      },
+      {
+        "id": "ferizycom:4-5:1:2027-01-04T20:00",
+        "provider": "ferizycom",
+        "departure": "2027-01-04T20:00:00+08:00",
+        "departure_text": "04 Jan 2027 20:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi"
+      },
+      {
+        "id": "ferizycom:4-5:1:2027-01-04T21:00",
+        "provider": "ferizycom",
+        "departure": "2027-01-04T21:00:00+08:00",
+        "departure_text": "04 Jan 2027 21:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi"
+      },
+      {
+        "id": "ferizycom:4-5:1:2027-01-04T22:00",
+        "provider": "ferizycom",
+        "departure": "2027-01-04T22:00:00+08:00",
+        "departure_text": "04 Jan 2027 22:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi"
+      },
+      {
+        "id": "ferizycom:4-5:1:2027-01-04T23:00",
+        "provider": "ferizycom",
+        "departure": "2027-01-04T23:00:00+08:00",
+        "departure_text": "04 Jan 2027 23:00 WITA",
+        "ship": "Reguler",
+        "match_available": true,
+        "trip": "bali-banyuwangi"
+      }
+    ],
+    "removed": [],
+    "changed": []
+  },
+  {
     "at": "2026-12-28T22:40:42+07:00",
     "summary": "Lombok → Bali: Ferizy Trip 1 removed",
     "added": [],
