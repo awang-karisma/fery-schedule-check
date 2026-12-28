@@ -1,5 +1,31 @@
 [
   {
+    "at": "2026-12-28T09:20:44+07:00",
+    "summary": "Lombok → Banyuwangi: ALP 2 new",
+    "added": [
+      {
+        "id": "alp:01matrwfcy1g8qy1e57hbrdq42",
+        "provider": "alp",
+        "departure": "2026-12-28T21:00:00+08:00",
+        "departure_text": "28 Des 2026 21:00 WITA",
+        "ship": "KM MUTIARA BARAT",
+        "match_available": true,
+        "trip": "lombok-banyuwangi"
+      },
+      {
+        "id": "alp:01max72wpmgex7jnf34e3h6vmf",
+        "provider": "alp",
+        "departure": "2026-12-29T12:00:00+08:00",
+        "departure_text": "29 Des 2026 12:00 WITA",
+        "ship": "KM MUTIARA FERINDO I",
+        "match_available": true,
+        "trip": "lombok-banyuwangi"
+      }
+    ],
+    "removed": [],
+    "changed": []
+  },
+  {
     "at": "2026-12-28T09:00:42+07:00",
     "summary": "Lombok → Banyuwangi: ALP 2 removed",
     "added": [],
