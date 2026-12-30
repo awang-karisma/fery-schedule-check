@@ -1,5 +1,47 @@
 [
   {
+    "at": "2026-12-30T09:50:41+07:00",
+    "summary": "Lombok → Banyuwangi: ALP 1 new, 2 changed",
+    "added": [
+      {
+        "id": "alp:01mazta75c1zfps9cmqswadxcs",
+        "provider": "alp",
+        "departure": "2026-12-31T23:00:00+08:00",
+        "departure_text": "31 Des 2026 23:00 WITA",
+        "ship": "KM MUTIARA FERINDO II",
+        "match_available": true,
+        "trip": "lombok-banyuwangi"
+      }
+    ],
+    "removed": [],
+    "changed": [
+      {
+        "id": "alp:01matrzjarcgkhxy9eem16xrx0",
+        "provider": "alp",
+        "departure": "2026-12-30T21:00:00+08:00",
+        "departure_text": "30 Des 2026 21:00 WITA",
+        "ship": "KM MUTIARA BARAT",
+        "match_available": true,
+        "trip": "lombok-banyuwangi",
+        "details": [
+          "departure 30 Des 2026 19:00 WITA → 30 Des 2026 21:00 WITA"
+        ]
+      },
+      {
+        "id": "alp:01maztagk5mnhbqh79e19qt2tx",
+        "provider": "alp",
+        "departure": "2026-12-31T12:00:00+08:00",
+        "departure_text": "31 Des 2026 12:00 WITA",
+        "ship": "KM MUTIARA FERINDO I",
+        "match_available": true,
+        "trip": "lombok-banyuwangi",
+        "details": [
+          "departure 31 Des 2026 08:00 WITA → 31 Des 2026 12:00 WITA"
+        ]
+      }
+    ]
+  },
+  {
     "at": "2026-12-30T07:50:52+07:00",
     "summary": "Lombok → Bali: Ferizy Trip 64 changed",
     "added": [],
