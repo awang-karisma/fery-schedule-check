@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-30T07:40:52+07:00",
+  "generated_at": "2026-12-30T07:50:52+07:00",
   "last_run": {
-    "at": "2026-12-30T07:40:52+07:00",
-    "run_number": "645",
-    "url": "https://github.com/awang-karisma/fery-schedule-check/actions/runs/52647774350"
+    "at": "2026-12-30T07:50:52+07:00",
+    "run_number": "646",
+    "url": "https://github.com/awang-karisma/fery-schedule-check/actions/runs/52649260587"
   },
   "window": {
     "from": "2026-12-30",
@@ -113,31 +113,31 @@
       "name": "ALP (alp.co.id)",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-30T07:40:52+07:00",
+      "fetched_at": "2026-12-30T07:50:52+07:00",
       "route": "Lombok → Banyuwangi",
       "url": "https://alp.co.id/",
-      "last_success_at": "2026-12-30T07:40:52+07:00",
+      "last_success_at": "2026-12-30T07:50:52+07:00",
       "last_changed_at": "2026-12-29T17:00:48+07:00"
     },
     "ferizy": {
       "name": "Ferizy Trip (trip.ferizy.com)",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-30T07:40:52+07:00",
+      "fetched_at": "2026-12-30T07:50:52+07:00",
       "route": "Lembar → Padang Bai, Celukan Bawang → Tanjung Wangi, Celukan Bawang → Jangkar, Peltra Lembar → Tanjung Wangi, Lembar → Jangkar",
       "url": "https://trip.ferizy.com/",
-      "last_success_at": "2026-12-30T07:40:52+07:00",
-      "last_changed_at": "2026-12-30T07:40:52+07:00"
+      "last_success_at": "2026-12-30T07:50:52+07:00",
+      "last_changed_at": "2026-12-30T07:50:52+07:00"
     },
     "ferizycom": {
       "name": "Ferizy (ferizy.com)",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-30T07:40:52+07:00",
+      "fetched_at": "2026-12-30T07:50:52+07:00",
       "route": "Gilimanuk → Ketapang",
       "url": "https://ferizy.com/",
-      "last_success_at": "2026-12-30T07:40:52+07:00",
-      "last_changed_at": "2026-12-30T07:40:52+07:00"
+      "last_success_at": "2026-12-30T07:50:52+07:00",
+      "last_changed_at": "2026-12-30T07:50:52+07:00"
     }
   },
   "schedules": [
@@ -150,18 +150,18 @@
       "classes": [
         {
           "name": "GOLONGAN II",
-          "status": "Kuota 168",
+          "status": "Kuota 159",
           "available": true,
           "price": 18900,
-          "quota": 168,
+          "quota": 159,
           "matches": true
         },
         {
           "name": "Dewasa",
-          "status": "Kuota 168",
+          "status": "Kuota 159",
           "available": true,
           "price": 0,
-          "quota": 168,
+          "quota": 159,
           "matches": true
         }
       ],
@@ -184,18 +184,18 @@
       "classes": [
         {
           "name": "GOLONGAN II",
-          "status": "Kuota 282",
+          "status": "Kuota 265",
           "available": true,
           "price": 18900,
-          "quota": 282,
+          "quota": 265,
           "matches": true
         },
         {
           "name": "Dewasa",
-          "status": "Kuota 282",
+          "status": "Kuota 265",
           "available": true,
           "price": 0,
-          "quota": 282,
+          "quota": 265,
           "matches": true
         }
       ],
@@ -218,18 +218,18 @@
       "classes": [
         {
           "name": "GOLONGAN II",
-          "status": "Kuota 357",
+          "status": "Kuota 350",
           "available": true,
           "price": 18900,
-          "quota": 357,
+          "quota": 350,
           "matches": true
         },
         {
           "name": "Dewasa",
-          "status": "Kuota 357",
+          "status": "Kuota 350",
           "available": true,
           "price": 0,
-          "quota": 357,
+          "quota": 350,
           "matches": true
         }
       ],
@@ -252,10 +252,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 135",
+          "status": "Kuota 126",
           "available": true,
           "price": 148400,
-          "quota": 135,
+          "quota": 126,
           "matches": true
         }
       ],
@@ -278,18 +278,18 @@
       "classes": [
         {
           "name": "GOLONGAN II",
-          "status": "Kuota 391",
+          "status": "Kuota 390",
           "available": true,
           "price": 18900,
-          "quota": 391,
+          "quota": 390,
           "matches": true
         },
         {
           "name": "Dewasa",
-          "status": "Kuota 391",
+          "status": "Kuota 390",
           "available": true,
           "price": 0,
-          "quota": 391,
+          "quota": 390,
           "matches": true
         }
       ],
@@ -466,18 +466,18 @@
       "classes": [
         {
           "name": "GOLONGAN II",
-          "status": "Kuota 392",
+          "status": "Kuota 391",
           "available": true,
           "price": 18900,
-          "quota": 392,
+          "quota": 391,
           "matches": true
         },
         {
           "name": "Dewasa",
-          "status": "Kuota 392",
+          "status": "Kuota 391",
           "available": true,
           "price": 0,
-          "quota": 392,
+          "quota": 391,
           "matches": true
         }
       ],
@@ -788,10 +788,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 147",
+          "status": "Kuota 146",
           "available": true,
           "price": 148400,
-          "quota": 147,
+          "quota": 146,
           "matches": true
         }
       ],
@@ -2170,10 +2170,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -2184,7 +2184,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -2264,10 +2264,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -2278,7 +2278,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -2358,10 +2358,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -2372,7 +2372,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -2486,10 +2486,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -2500,7 +2500,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -2580,10 +2580,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -2594,7 +2594,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -2708,10 +2708,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -2722,7 +2722,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -2802,10 +2802,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -2816,7 +2816,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -2862,10 +2862,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -2876,7 +2876,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -2956,10 +2956,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -2970,7 +2970,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -3016,10 +3016,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -3030,7 +3030,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -3110,10 +3110,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -3124,7 +3124,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -3170,10 +3170,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -3184,7 +3184,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -3264,10 +3264,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -3278,7 +3278,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -3324,10 +3324,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -3338,7 +3338,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -3418,10 +3418,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -3432,7 +3432,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -3512,10 +3512,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -3526,7 +3526,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -3640,10 +3640,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -3654,7 +3654,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -3734,10 +3734,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -3748,7 +3748,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -3862,10 +3862,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -3876,7 +3876,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -3956,10 +3956,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -3970,7 +3970,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -4016,10 +4016,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -4030,7 +4030,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -4110,10 +4110,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -4124,7 +4124,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -4170,10 +4170,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -4184,7 +4184,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -4264,10 +4264,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -4278,7 +4278,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -4324,10 +4324,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -4338,7 +4338,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -4418,10 +4418,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -4432,7 +4432,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -4478,10 +4478,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -4492,7 +4492,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -4572,10 +4572,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -4586,7 +4586,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -4666,10 +4666,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -4680,7 +4680,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -4794,10 +4794,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -4808,7 +4808,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -4888,10 +4888,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -4902,7 +4902,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -5016,10 +5016,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -5030,7 +5030,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -5110,10 +5110,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -5124,7 +5124,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -5170,10 +5170,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -5184,7 +5184,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -5264,10 +5264,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -5278,7 +5278,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -5324,10 +5324,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -5338,7 +5338,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -5418,10 +5418,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -5432,7 +5432,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -5478,10 +5478,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -5492,7 +5492,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -5572,10 +5572,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -5586,7 +5586,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -5632,10 +5632,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -5646,7 +5646,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -5726,10 +5726,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -5740,7 +5740,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -5820,10 +5820,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -5834,7 +5834,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -5948,10 +5948,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -5962,7 +5962,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -6042,10 +6042,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -6056,7 +6056,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -6170,10 +6170,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -6184,7 +6184,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -6264,10 +6264,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -6278,7 +6278,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -6324,10 +6324,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -6338,7 +6338,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -6418,10 +6418,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -6432,7 +6432,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -6478,10 +6478,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -6492,7 +6492,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -6572,10 +6572,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -6586,7 +6586,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -6632,10 +6632,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -6646,7 +6646,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -6726,10 +6726,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -6740,7 +6740,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -6786,10 +6786,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -6800,7 +6800,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -6880,10 +6880,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -6894,7 +6894,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -6974,10 +6974,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -6988,7 +6988,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -7102,10 +7102,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -7116,7 +7116,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -7196,10 +7196,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -7210,7 +7210,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -7324,10 +7324,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -7338,7 +7338,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -7478,10 +7478,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -7492,7 +7492,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -7572,10 +7572,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -7586,7 +7586,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -7632,10 +7632,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -7646,7 +7646,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -7726,10 +7726,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -7740,7 +7740,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -7786,10 +7786,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -7800,7 +7800,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
@@ -7880,10 +7880,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 0 (kurang dari 1)",
-          "available": false,
+          "status": "Kuota 200",
+          "available": true,
           "price": 148400,
-          "quota": 0,
+          "quota": 200,
           "matches": true
         }
       ],
@@ -7894,7 +7894,7 @@
       "arrival_text": null,
       "booking_url": "https://trip.ferizy.com/",
       "stale": false,
-      "match_available": false,
+      "match_available": true,
       "trip": "lombok-bali"
     },
     {
