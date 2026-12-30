@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-31T01:50:45+07:00",
+  "generated_at": "2026-12-31T02:00:50+07:00",
   "last_run": {
-    "at": "2026-12-31T01:50:45+07:00",
-    "run_number": "754",
-    "url": "https://github.com/awang-karisma/fery-schedule-check/actions/runs/52817014173"
+    "at": "2026-12-31T02:00:50+07:00",
+    "run_number": "755",
+    "url": "https://github.com/awang-karisma/fery-schedule-check/actions/runs/52818693990"
   },
   "window": {
     "from": "2026-12-31",
@@ -111,68 +111,34 @@
       "name": "ALP (alp.co.id)",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-31T01:50:45+07:00",
+      "fetched_at": "2026-12-31T02:00:50+07:00",
       "route": "Lombok → Banyuwangi",
       "url": "https://alp.co.id/",
-      "last_success_at": "2026-12-31T01:50:45+07:00",
+      "last_success_at": "2026-12-31T02:00:50+07:00",
       "last_changed_at": "2026-12-30T20:01:08+07:00"
     },
     "ferizy": {
       "name": "Ferizy Trip (trip.ferizy.com)",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-31T01:50:45+07:00",
+      "fetched_at": "2026-12-31T02:00:50+07:00",
       "route": "Lembar → Padang Bai, Celukan Bawang → Tanjung Wangi, Celukan Bawang → Jangkar, Peltra Lembar → Tanjung Wangi, Lembar → Jangkar",
       "url": "https://trip.ferizy.com/",
-      "last_success_at": "2026-12-31T01:50:45+07:00",
-      "last_changed_at": "2026-12-31T01:50:45+07:00"
+      "last_success_at": "2026-12-31T02:00:50+07:00",
+      "last_changed_at": "2026-12-31T02:00:50+07:00"
     },
     "ferizycom": {
       "name": "Ferizy (ferizy.com)",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-31T01:50:45+07:00",
+      "fetched_at": "2026-12-31T02:00:50+07:00",
       "route": "Gilimanuk → Ketapang",
       "url": "https://ferizy.com/",
-      "last_success_at": "2026-12-31T01:50:45+07:00",
-      "last_changed_at": "2026-12-31T01:50:45+07:00"
+      "last_success_at": "2026-12-31T02:00:50+07:00",
+      "last_changed_at": "2026-12-31T02:00:50+07:00"
     }
   },
   "schedules": [
-    {
-      "id": "ferizycom:4-5:1:2026-12-31T03:00",
-      "provider": "ferizycom",
-      "route": "Gilimanuk → Ketapang",
-      "departure": "2026-12-31T03:00:00+08:00",
-      "departure_text": "31 Des 2026 03:00 WITA",
-      "classes": [
-        {
-          "name": "GOLONGAN II",
-          "status": "Kuota 23",
-          "available": true,
-          "price": 18900,
-          "quota": 23,
-          "matches": true
-        },
-        {
-          "name": "Dewasa",
-          "status": "Kuota 23",
-          "available": true,
-          "price": 0,
-          "quota": 23,
-          "matches": true
-        }
-      ],
-      "origin_port": "Gilimanuk",
-      "destination_port": "Ketapang",
-      "ship": "Reguler",
-      "arrival": null,
-      "arrival_text": null,
-      "booking_url": "https://ferizy.com/",
-      "stale": false,
-      "match_available": true,
-      "trip": "bali-banyuwangi"
-    },
     {
       "id": "ferizy:25:2627160930380793686",
       "provider": "ferizy",
@@ -182,10 +148,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 117",
+          "status": "Kuota 116",
           "available": true,
           "price": 148400,
-          "quota": 117,
+          "quota": 116,
           "matches": true
         }
       ],
@@ -208,18 +174,18 @@
       "classes": [
         {
           "name": "GOLONGAN II",
-          "status": "Kuota 125",
+          "status": "Kuota 80",
           "available": true,
           "price": 18900,
-          "quota": 125,
+          "quota": 80,
           "matches": true
         },
         {
           "name": "Dewasa",
-          "status": "Kuota 125",
+          "status": "Kuota 80",
           "available": true,
           "price": 0,
-          "quota": 125,
+          "quota": 80,
           "matches": true
         }
       ],
@@ -242,18 +208,18 @@
       "classes": [
         {
           "name": "GOLONGAN II",
-          "status": "Kuota 329",
+          "status": "Kuota 311",
           "available": true,
           "price": 18900,
-          "quota": 329,
+          "quota": 311,
           "matches": true
         },
         {
           "name": "Dewasa",
-          "status": "Kuota 329",
+          "status": "Kuota 311",
           "available": true,
           "price": 0,
-          "quota": 329,
+          "quota": 311,
           "matches": true
         }
       ],
