@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-30T18:40:39+07:00",
+  "generated_at": "2026-12-30T18:50:40+07:00",
   "last_run": {
-    "at": "2026-12-30T18:40:39+07:00",
-    "run_number": "711",
-    "url": "https://github.com/awang-karisma/fery-schedule-check/actions/runs/52742375422"
+    "at": "2026-12-30T18:50:40+07:00",
+    "run_number": "712",
+    "url": "https://github.com/awang-karisma/fery-schedule-check/actions/runs/52743939390"
   },
   "window": {
     "from": "2026-12-30",
@@ -111,31 +111,31 @@
       "name": "ALP (alp.co.id)",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-30T18:40:39+07:00",
+      "fetched_at": "2026-12-30T18:50:40+07:00",
       "route": "Lombok → Banyuwangi",
       "url": "https://alp.co.id/",
-      "last_success_at": "2026-12-30T18:40:39+07:00",
+      "last_success_at": "2026-12-30T18:50:40+07:00",
       "last_changed_at": "2026-12-30T11:00:44+07:00"
     },
     "ferizy": {
       "name": "Ferizy Trip (trip.ferizy.com)",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-30T18:40:39+07:00",
+      "fetched_at": "2026-12-30T18:50:40+07:00",
       "route": "Lembar → Padang Bai, Celukan Bawang → Tanjung Wangi, Celukan Bawang → Jangkar, Peltra Lembar → Tanjung Wangi, Lembar → Jangkar",
       "url": "https://trip.ferizy.com/",
-      "last_success_at": "2026-12-30T18:40:39+07:00",
-      "last_changed_at": "2026-12-30T18:40:39+07:00"
+      "last_success_at": "2026-12-30T18:50:40+07:00",
+      "last_changed_at": "2026-12-30T18:50:40+07:00"
     },
     "ferizycom": {
       "name": "Ferizy (ferizy.com)",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-30T18:40:39+07:00",
+      "fetched_at": "2026-12-30T18:50:40+07:00",
       "route": "Gilimanuk → Ketapang",
       "url": "https://ferizy.com/",
-      "last_success_at": "2026-12-30T18:40:39+07:00",
-      "last_changed_at": "2026-12-30T18:40:39+07:00"
+      "last_success_at": "2026-12-30T18:50:40+07:00",
+      "last_changed_at": "2026-12-30T18:50:40+07:00"
     }
   },
   "schedules": [
@@ -148,18 +148,18 @@
       "classes": [
         {
           "name": "GOLONGAN II",
-          "status": "Kuota 60",
+          "status": "Kuota 41",
           "available": true,
           "price": 18900,
-          "quota": 60,
+          "quota": 41,
           "matches": true
         },
         {
           "name": "Dewasa",
-          "status": "Kuota 60",
+          "status": "Kuota 41",
           "available": true,
           "price": 0,
-          "quota": 60,
+          "quota": 41,
           "matches": true
         }
       ],
@@ -256,10 +256,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 104",
+          "status": "Kuota 97",
           "available": true,
           "price": 148400,
-          "quota": 104,
+          "quota": 97,
           "matches": true
         }
       ],
@@ -282,18 +282,18 @@
       "classes": [
         {
           "name": "GOLONGAN II",
-          "status": "Kuota 197",
+          "status": "Kuota 158",
           "available": true,
           "price": 18900,
-          "quota": 197,
+          "quota": 158,
           "matches": true
         },
         {
           "name": "Dewasa",
-          "status": "Kuota 197",
+          "status": "Kuota 158",
           "available": true,
           "price": 0,
-          "quota": 197,
+          "quota": 158,
           "matches": true
         }
       ],
@@ -316,18 +316,18 @@
       "classes": [
         {
           "name": "GOLONGAN II",
-          "status": "Kuota 347",
+          "status": "Kuota 335",
           "available": true,
           "price": 18900,
-          "quota": 347,
+          "quota": 335,
           "matches": true
         },
         {
           "name": "Dewasa",
-          "status": "Kuota 347",
+          "status": "Kuota 335",
           "available": true,
           "price": 0,
-          "quota": 347,
+          "quota": 335,
           "matches": true
         }
       ],
@@ -350,10 +350,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 140",
+          "status": "Kuota 138",
           "available": true,
           "price": 148400,
-          "quota": 140,
+          "quota": 138,
           "matches": true
         }
       ],
@@ -376,18 +376,18 @@
       "classes": [
         {
           "name": "GOLONGAN II",
-          "status": "Kuota 383",
+          "status": "Kuota 381",
           "available": true,
           "price": 18900,
-          "quota": 383,
+          "quota": 381,
           "matches": true
         },
         {
           "name": "Dewasa",
-          "status": "Kuota 383",
+          "status": "Kuota 381",
           "available": true,
           "price": 0,
-          "quota": 383,
+          "quota": 381,
           "matches": true
         }
       ],
@@ -3342,18 +3342,18 @@
       "classes": [
         {
           "name": "GOLONGAN II",
-          "status": "Kuota 399",
+          "status": "Kuota 398",
           "available": true,
           "price": 18900,
-          "quota": 399,
+          "quota": 398,
           "matches": true
         },
         {
           "name": "Dewasa",
-          "status": "Kuota 399",
+          "status": "Kuota 398",
           "available": true,
           "price": 0,
-          "quota": 399,
+          "quota": 398,
           "matches": true
         }
       ],
@@ -3624,18 +3624,18 @@
       "classes": [
         {
           "name": "GOLONGAN II",
-          "status": "Kuota 395",
+          "status": "Kuota 394",
           "available": true,
           "price": 18900,
-          "quota": 395,
+          "quota": 394,
           "matches": true
         },
         {
           "name": "Dewasa",
-          "status": "Kuota 395",
+          "status": "Kuota 394",
           "available": true,
           "price": 0,
-          "quota": 395,
+          "quota": 394,
           "matches": true
         }
       ],
@@ -5556,18 +5556,18 @@
       "classes": [
         {
           "name": "GOLONGAN II",
-          "status": "Kuota 400",
+          "status": "Kuota 399",
           "available": true,
           "price": 18900,
-          "quota": 400,
+          "quota": 399,
           "matches": true
         },
         {
           "name": "Dewasa",
-          "status": "Kuota 400",
+          "status": "Kuota 399",
           "available": true,
           "price": 0,
-          "quota": 400,
+          "quota": 399,
           "matches": true
         }
       ],
