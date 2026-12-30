@@ -1,5 +1,22 @@
 [
   {
+    "at": "2026-12-30T14:00:48+07:00",
+    "summary": "Lombok → Situbondo: Ferizy Trip 1 new",
+    "added": [
+      {
+        "id": "ferizy:198563:2627160930380807691",
+        "provider": "ferizy",
+        "departure": "2026-12-31T00:00:00+08:00",
+        "departure_text": "31 Des 2026 00:00 WITA",
+        "ship": null,
+        "match_available": true,
+        "trip": "lombok-situbondo"
+      }
+    ],
+    "removed": [],
+    "changed": []
+  },
+  {
     "at": "2026-12-30T12:10:59+07:00",
     "summary": "Lombok → Bali: Ferizy Trip 1 removed",
     "added": [],
