@@ -1,5 +1,77 @@
 [
   {
+    "at": "2026-12-30T07:40:52+07:00",
+    "summary": "Lombok → Bali: Ferizy Trip 6 new, 1 removed",
+    "added": [
+      {
+        "id": "ferizy:25:2627160930380807603",
+        "provider": "ferizy",
+        "departure": "2027-01-05T15:00:00+08:00",
+        "departure_text": "05 Jan 2027 15:00 WITA",
+        "ship": null,
+        "match_available": false,
+        "trip": "lombok-bali"
+      },
+      {
+        "id": "ferizy:25:2627160930380807604",
+        "provider": "ferizy",
+        "departure": "2027-01-05T16:30:00+08:00",
+        "departure_text": "05 Jan 2027 16:30 WITA",
+        "ship": null,
+        "match_available": false,
+        "trip": "lombok-bali"
+      },
+      {
+        "id": "ferizy:25:2627160930380807605",
+        "provider": "ferizy",
+        "departure": "2027-01-05T18:00:00+08:00",
+        "departure_text": "05 Jan 2027 18:00 WITA",
+        "ship": null,
+        "match_available": false,
+        "trip": "lombok-bali"
+      },
+      {
+        "id": "ferizy:25:2627160930380807606",
+        "provider": "ferizy",
+        "departure": "2027-01-05T19:30:00+08:00",
+        "departure_text": "05 Jan 2027 19:30 WITA",
+        "ship": null,
+        "match_available": false,
+        "trip": "lombok-bali"
+      },
+      {
+        "id": "ferizy:25:2627160930380807607",
+        "provider": "ferizy",
+        "departure": "2027-01-05T21:00:00+08:00",
+        "departure_text": "05 Jan 2027 21:00 WITA",
+        "ship": null,
+        "match_available": false,
+        "trip": "lombok-bali"
+      },
+      {
+        "id": "ferizy:25:2627160930380807608",
+        "provider": "ferizy",
+        "departure": "2027-01-05T22:30:00+08:00",
+        "departure_text": "05 Jan 2027 22:30 WITA",
+        "ship": null,
+        "match_available": false,
+        "trip": "lombok-bali"
+      }
+    ],
+    "removed": [
+      {
+        "id": "ferizy:25:2627160930380793675",
+        "provider": "ferizy",
+        "departure": "2026-12-30T09:00:00+08:00",
+        "departure_text": "30 Des 2026 09:00 WITA",
+        "ship": null,
+        "match_available": true,
+        "trip": "lombok-bali"
+      }
+    ],
+    "changed": []
+  },
+  {
     "at": "2026-12-30T07:20:46+07:00",
     "summary": "Lombok → Bali: Ferizy Trip 20 new",
     "added": [
