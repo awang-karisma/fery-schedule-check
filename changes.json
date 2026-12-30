@@ -1,5 +1,22 @@
 [
   {
+    "at": "2026-12-30T11:00:44+07:00",
+    "summary": "Lombok → Banyuwangi: ALP 1 new",
+    "added": [
+      {
+        "id": "alp:01mb2f6yy10bhzff7gbs417e1m",
+        "provider": "alp",
+        "departure": "2027-01-01T23:00:00+08:00",
+        "departure_text": "1 Jan 2027 23:00 WITA",
+        "ship": "KM MUTIARA BARAT",
+        "match_available": true,
+        "trip": "lombok-banyuwangi"
+      }
+    ],
+    "removed": [],
+    "changed": []
+  },
+  {
     "at": "2026-12-30T10:21:08+07:00",
     "summary": "Lombok → Banyuwangi: ALP 1 changed",
     "added": [],
