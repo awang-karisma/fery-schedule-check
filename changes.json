@@ -1,5 +1,26 @@
 [
   {
+    "at": "2027-01-01T13:50:50+07:00",
+    "summary": "Bali → Banyuwangi: Ferizy 1 changed",
+    "added": [],
+    "removed": [],
+    "changed": [
+      {
+        "id": "ferizycom:4-5:1:2027-01-01T15:00",
+        "provider": "ferizycom",
+        "departure": "2027-01-01T15:00:00+08:00",
+        "departure_text": "01 Jan 2027 15:00 WITA",
+        "ship": "Reguler",
+        "match_available": false,
+        "trip": "bali-banyuwangi",
+        "details": [
+          "Dewasa: tersedia → Kuota Telah Habis",
+          "GOLONGAN II: tersedia → Kuota Telah Habis"
+        ]
+      }
+    ]
+  },
+  {
     "at": "2027-01-01T13:40:47+07:00",
     "summary": "Lombok → Bali: Ferizy Trip 1 removed; Lombok → Banyuwangi: ALP 1 changed",
     "added": [],
@@ -4460,32 +4481,6 @@
         "trip": "lombok-bali"
       }
     ],
-    "changed": []
-  },
-  {
-    "at": "2026-12-27T10:40:45+07:00",
-    "summary": "Lombok → Banyuwangi: ALP 2 new",
-    "added": [
-      {
-        "id": "alp:01matrwfcy1g8qy1e57hbrdq42",
-        "provider": "alp",
-        "departure": "2026-12-28T12:00:00+08:00",
-        "departure_text": "28 Des 2026 12:00 WITA",
-        "ship": "KM MUTIARA FERINDO II",
-        "match_available": true,
-        "trip": "lombok-banyuwangi"
-      },
-      {
-        "id": "alp:01matrzjarcgkhxy9eem16xrx0",
-        "provider": "alp",
-        "departure": "2026-12-28T23:00:00+08:00",
-        "departure_text": "28 Des 2026 23:00 WITA",
-        "ship": "KM MUTIARA BARAT",
-        "match_available": true,
-        "trip": "lombok-banyuwangi"
-      }
-    ],
-    "removed": [],
     "changed": []
   }
 ]
