@@ -1,5 +1,26 @@
 [
   {
+    "at": "2027-01-01T19:10:37+07:00",
+    "summary": "Bali → Banyuwangi: Ferizy 1 changed",
+    "added": [],
+    "removed": [],
+    "changed": [
+      {
+        "id": "ferizycom:4-5:1:2027-01-01T21:00",
+        "provider": "ferizycom",
+        "departure": "2027-01-01T21:00:00+08:00",
+        "departure_text": "01 Jan 2027 21:00 WITA",
+        "ship": "Reguler",
+        "match_available": false,
+        "trip": "bali-banyuwangi",
+        "details": [
+          "Dewasa: tersedia → Kuota Telah Habis",
+          "GOLONGAN II: tersedia → Kuota Telah Habis"
+        ]
+      }
+    ]
+  },
+  {
     "at": "2027-01-01T18:40:38+07:00",
     "summary": "Lombok → Situbondo: Ferizy Trip 1 removed",
     "added": [],
@@ -4272,23 +4293,6 @@
         "provider": "ferizy",
         "departure": "2026-12-28T06:30:00+08:00",
         "departure_text": "28 Des 2026 06:30 WITA",
-        "ship": null,
-        "match_available": true,
-        "trip": "lombok-bali"
-      }
-    ],
-    "changed": []
-  },
-  {
-    "at": "2026-12-28T02:40:42+07:00",
-    "summary": "Lombok → Bali: Ferizy Trip 1 removed",
-    "added": [],
-    "removed": [
-      {
-        "id": "ferizy:25:2627160930380793647",
-        "provider": "ferizy",
-        "departure": "2026-12-28T04:00:00+08:00",
-        "departure_text": "28 Des 2026 04:00 WITA",
         "ship": null,
         "match_available": true,
         "trip": "lombok-bali"
