@@ -1,5 +1,22 @@
 [
   {
+    "at": "2027-01-01T20:10:43+07:00",
+    "summary": "Lombok → Situbondo: Ferizy Trip 1 removed",
+    "added": [],
+    "removed": [
+      {
+        "id": "ferizy:198563:2627160930380808703",
+        "provider": "ferizy",
+        "departure": "2027-01-01T21:30:00+08:00",
+        "departure_text": "01 Jan 2027 21:30 WITA",
+        "ship": null,
+        "match_available": true,
+        "trip": "lombok-situbondo"
+      }
+    ],
+    "changed": []
+  },
+  {
     "at": "2027-01-01T19:40:36+07:00",
     "summary": "Lombok → Bali: Ferizy Trip 1 removed",
     "added": [],
@@ -4272,32 +4289,6 @@
       }
     ],
     "removed": [],
-    "changed": []
-  },
-  {
-    "at": "2026-12-28T09:00:42+07:00",
-    "summary": "Lombok → Banyuwangi: ALP 2 removed",
-    "added": [],
-    "removed": [
-      {
-        "id": "alp:01matrwfcy1g8qy1e57hbrdq42",
-        "provider": "alp",
-        "departure": "2026-12-28T12:00:00+08:00",
-        "departure_text": "28 Des 2026 12:00 WITA",
-        "ship": "KM MUTIARA FERINDO II",
-        "match_available": true,
-        "trip": "lombok-banyuwangi"
-      },
-      {
-        "id": "alp:01matrzjarcgkhxy9eem16xrx0",
-        "provider": "alp",
-        "departure": "2026-12-28T23:00:00+08:00",
-        "departure_text": "28 Des 2026 23:00 WITA",
-        "ship": "KM MUTIARA BARAT",
-        "match_available": true,
-        "trip": "lombok-banyuwangi"
-      }
-    ],
     "changed": []
   }
 ]
