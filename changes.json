@@ -1,5 +1,22 @@
 [
   {
+    "at": "2027-01-01T19:40:36+07:00",
+    "summary": "Lombok → Bali: Ferizy Trip 1 removed",
+    "added": [],
+    "removed": [
+      {
+        "id": "ferizy:25:2627160930380807553",
+        "provider": "ferizy",
+        "departure": "2027-01-01T21:00:00+08:00",
+        "departure_text": "01 Jan 2027 21:00 WITA",
+        "ship": null,
+        "match_available": true,
+        "trip": "lombok-bali"
+      }
+    ],
+    "changed": []
+  },
+  {
     "at": "2027-01-01T19:30:35+07:00",
     "summary": "Lombok → Situbondo: Ferizy Trip 1 new",
     "added": [
@@ -4279,23 +4296,6 @@
         "ship": "KM MUTIARA BARAT",
         "match_available": true,
         "trip": "lombok-banyuwangi"
-      }
-    ],
-    "changed": []
-  },
-  {
-    "at": "2026-12-28T07:40:45+07:00",
-    "summary": "Lombok → Bali: Ferizy Trip 1 removed",
-    "added": [],
-    "removed": [
-      {
-        "id": "ferizy:25:2627160930380793649",
-        "provider": "ferizy",
-        "departure": "2026-12-28T09:00:00+08:00",
-        "departure_text": "28 Des 2026 09:00 WITA",
-        "ship": null,
-        "match_available": true,
-        "trip": "lombok-bali"
       }
     ],
     "changed": []
