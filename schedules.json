@@ -1,9 +1,9 @@
 {
-  "generated_at": "2027-01-02T19:41:12+07:00",
+  "generated_at": "2027-01-02T19:50:42+07:00",
   "last_run": {
-    "at": "2027-01-02T19:41:12+07:00",
-    "run_number": "1149",
-    "url": "https://github.com/awang-karisma/fery-schedule-check/actions/runs/53298692731"
+    "at": "2027-01-02T19:50:42+07:00",
+    "run_number": "1150",
+    "url": "https://github.com/awang-karisma/fery-schedule-check/actions/runs/53299758233"
   },
   "window": {
     "from": "2027-01-02",
@@ -111,31 +111,31 @@
       "name": "ALP (alp.co.id)",
       "status": "ok",
       "error": null,
-      "fetched_at": "2027-01-02T19:41:12+07:00",
+      "fetched_at": "2027-01-02T19:50:42+07:00",
       "route": "Lombok → Banyuwangi",
       "url": "https://alp.co.id/",
-      "last_success_at": "2027-01-02T19:41:12+07:00",
+      "last_success_at": "2027-01-02T19:50:42+07:00",
       "last_changed_at": "2027-01-02T10:00:43+07:00"
     },
     "ferizy": {
       "name": "Ferizy Trip (trip.ferizy.com)",
       "status": "ok",
       "error": null,
-      "fetched_at": "2027-01-02T19:41:12+07:00",
+      "fetched_at": "2027-01-02T19:50:42+07:00",
       "route": "Lembar → Padang Bai, Celukan Bawang → Tanjung Wangi, Celukan Bawang → Jangkar, Peltra Lembar → Tanjung Wangi, Lembar → Jangkar",
       "url": "https://trip.ferizy.com/",
-      "last_success_at": "2027-01-02T19:41:12+07:00",
-      "last_changed_at": "2027-01-02T19:41:12+07:00"
+      "last_success_at": "2027-01-02T19:50:42+07:00",
+      "last_changed_at": "2027-01-02T19:50:42+07:00"
     },
     "ferizycom": {
       "name": "Ferizy (ferizy.com)",
-      "status": "error",
-      "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 10001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
-      "fetched_at": "2027-01-02T19:41:12+07:00",
+      "status": "ok",
+      "error": null,
+      "fetched_at": "2027-01-02T19:50:42+07:00",
       "route": "Gilimanuk → Ketapang",
       "url": "https://ferizy.com/",
-      "last_success_at": "2027-01-02T19:30:42+07:00",
-      "last_changed_at": "2027-01-02T19:30:42+07:00"
+      "last_success_at": "2027-01-02T19:50:42+07:00",
+      "last_changed_at": "2027-01-02T19:50:42+07:00"
     }
   },
   "schedules": [
@@ -148,18 +148,18 @@
       "classes": [
         {
           "name": "GOLONGAN II",
-          "status": "Kuota 81",
+          "status": "Kuota 57",
           "available": true,
           "price": 18900,
-          "quota": 81,
+          "quota": 57,
           "matches": true
         },
         {
           "name": "Dewasa",
-          "status": "Kuota 81",
+          "status": "Kuota 57",
           "available": true,
           "price": 0,
-          "quota": 81,
+          "quota": 57,
           "matches": true
         }
       ],
@@ -169,7 +169,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -182,18 +182,18 @@
       "classes": [
         {
           "name": "GOLONGAN II",
-          "status": "Kuota 281",
+          "status": "Kuota 246",
           "available": true,
           "price": 18900,
-          "quota": 281,
+          "quota": 246,
           "matches": true
         },
         {
           "name": "Dewasa",
-          "status": "Kuota 281",
+          "status": "Kuota 246",
           "available": true,
           "price": 0,
-          "quota": 281,
+          "quota": 246,
           "matches": true
         }
       ],
@@ -203,7 +203,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -216,10 +216,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 156",
+          "status": "Kuota 127",
           "available": true,
           "price": 148400,
-          "quota": 156,
+          "quota": 127,
           "matches": true
         }
       ],
@@ -242,18 +242,18 @@
       "classes": [
         {
           "name": "GOLONGAN II",
-          "status": "Kuota 399",
+          "status": "Kuota 374",
           "available": true,
           "price": 18900,
-          "quota": 399,
+          "quota": 374,
           "matches": true
         },
         {
           "name": "Dewasa",
-          "status": "Kuota 399",
+          "status": "Kuota 374",
           "available": true,
           "price": 0,
-          "quota": 399,
+          "quota": 374,
           "matches": true
         }
       ],
@@ -263,7 +263,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -276,10 +276,10 @@
       "classes": [
         {
           "name": "Golongan II",
-          "status": "Kuota 196",
+          "status": "Kuota 195",
           "available": true,
           "price": 148400,
-          "quota": 196,
+          "quota": 195,
           "matches": true
         }
       ],
@@ -302,18 +302,18 @@
       "classes": [
         {
           "name": "GOLONGAN II",
-          "status": "Kuota 493",
+          "status": "Kuota 491",
           "available": true,
           "price": 18900,
-          "quota": 493,
+          "quota": 491,
           "matches": true
         },
         {
           "name": "Dewasa",
-          "status": "Kuota 493",
+          "status": "Kuota 491",
           "available": true,
           "price": 0,
-          "quota": 493,
+          "quota": 491,
           "matches": true
         }
       ],
@@ -323,7 +323,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -357,7 +357,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -417,7 +417,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -451,7 +451,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -511,7 +511,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -545,7 +545,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -579,7 +579,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -639,7 +639,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -673,7 +673,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -733,7 +733,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -746,18 +746,18 @@
       "classes": [
         {
           "name": "GOLONGAN II",
-          "status": "Kuota 389",
+          "status": "Kuota 388",
           "available": true,
           "price": 18900,
-          "quota": 389,
+          "quota": 388,
           "matches": true
         },
         {
           "name": "Dewasa",
-          "status": "Kuota 389",
+          "status": "Kuota 388",
           "available": true,
           "price": 0,
-          "quota": 389,
+          "quota": 388,
           "matches": true
         }
       ],
@@ -767,7 +767,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -801,7 +801,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -861,7 +861,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -895,7 +895,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -934,18 +934,18 @@
       "classes": [
         {
           "name": "GOLONGAN II",
-          "status": "Kuota 395",
+          "status": "Kuota 394",
           "available": true,
           "price": 18900,
-          "quota": 395,
+          "quota": 394,
           "matches": true
         },
         {
           "name": "Dewasa",
-          "status": "Kuota 395",
+          "status": "Kuota 394",
           "available": true,
           "price": 0,
-          "quota": 395,
+          "quota": 394,
           "matches": true
         }
       ],
@@ -955,7 +955,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -1015,7 +1015,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -1049,7 +1049,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -1109,7 +1109,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -1169,7 +1169,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -1203,7 +1203,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -1263,7 +1263,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -1389,7 +1389,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -1423,7 +1423,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -1483,7 +1483,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -1543,7 +1543,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -1577,7 +1577,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -1637,7 +1637,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -1671,7 +1671,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -1731,7 +1731,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -1765,7 +1765,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -1799,7 +1799,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -1859,7 +1859,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -1893,7 +1893,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -1953,7 +1953,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -1987,7 +1987,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -2021,7 +2021,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -2081,7 +2081,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -2115,7 +2115,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -2175,7 +2175,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -2235,7 +2235,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -2269,7 +2269,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -2329,7 +2329,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -2389,7 +2389,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -2423,7 +2423,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -2483,7 +2483,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -2543,7 +2543,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -2577,7 +2577,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -2637,7 +2637,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -2697,7 +2697,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -2731,7 +2731,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -2791,7 +2791,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -2825,7 +2825,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -2885,7 +2885,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -2919,7 +2919,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -2953,7 +2953,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -3013,7 +3013,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -3047,7 +3047,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -3107,7 +3107,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -3141,7 +3141,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -3175,7 +3175,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -3235,7 +3235,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -3269,7 +3269,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -3329,7 +3329,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -3389,7 +3389,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -3423,7 +3423,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -3483,7 +3483,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -3543,7 +3543,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -3577,7 +3577,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -3637,7 +3637,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -3697,7 +3697,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -3731,7 +3731,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -3791,7 +3791,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -3851,7 +3851,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -3885,7 +3885,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -3945,7 +3945,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -3979,7 +3979,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -4039,7 +4039,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -4073,7 +4073,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -4107,7 +4107,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -4167,7 +4167,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -4201,7 +4201,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -4261,7 +4261,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -4295,7 +4295,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -4329,7 +4329,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -4389,7 +4389,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -4423,7 +4423,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -4483,7 +4483,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -4543,7 +4543,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -4577,7 +4577,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -4637,7 +4637,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -4697,7 +4697,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -4731,7 +4731,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -4791,7 +4791,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -4851,7 +4851,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -4885,7 +4885,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -4945,7 +4945,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -5005,7 +5005,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -5039,7 +5039,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -5099,7 +5099,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -5133,7 +5133,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -5193,7 +5193,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -5227,7 +5227,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -5261,7 +5261,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -5321,7 +5321,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -5355,7 +5355,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -5415,7 +5415,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -5449,7 +5449,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -5483,7 +5483,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -5543,7 +5543,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -5577,7 +5577,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -5637,7 +5637,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -5697,7 +5697,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -5731,7 +5731,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -5791,7 +5791,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -5851,7 +5851,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -5885,7 +5885,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -5945,7 +5945,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -6005,7 +6005,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -6039,7 +6039,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -6099,7 +6099,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -6159,7 +6159,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -6193,7 +6193,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -6253,7 +6253,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -6287,7 +6287,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -6347,7 +6347,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -6381,7 +6381,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -6415,7 +6415,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -6475,7 +6475,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -6509,7 +6509,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -6569,7 +6569,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -6603,7 +6603,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -6637,7 +6637,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -6697,7 +6697,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -6731,7 +6731,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -6791,7 +6791,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -6851,7 +6851,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -6885,7 +6885,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -6945,7 +6945,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -7005,7 +7005,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -7039,7 +7039,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -7099,7 +7099,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -7159,7 +7159,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -7193,7 +7193,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     },
@@ -7253,7 +7253,7 @@
       "arrival": null,
       "arrival_text": null,
       "booking_url": "https://ferizy.com/",
-      "stale": true,
+      "stale": false,
       "match_available": true,
       "trip": "bali-banyuwangi"
     }
